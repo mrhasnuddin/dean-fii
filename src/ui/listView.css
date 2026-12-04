@@ -90,14 +90,6 @@
   .lv-portrait { max-width: 280px; }
 }
 
-/* How I work (workflowSection.ts): the accordion beside the instrument on wide screens, the instrument above it below 960 px. */
-.lv-wf .wf-layout { --wf-top: 88px; }
-@media (min-width: 961px) {
-  .lv-wf .wf-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
-  .lv-wf .wf-fig { order: 0; padding: 0; background: none; }
-  .lv-wf .wf-fig .run-stage { max-width: min(100%, calc((100dvh - var(--wf-top) - 28px) * 1.404)); margin-inline: 0; }
-}
-
 /* Events hover image (hoverPeek.ts): the frame is moved with transform; the card eases in on opacity and scale from the side nearest the pointer. */
 .lv-peek { position: fixed; left: 0; top: 0; z-index: 3; width: clamp(240px, 22vw, 340px); aspect-ratio: 16 / 10; pointer-events: none; visibility: hidden; transition: visibility 0s linear 120ms; }
 .lv-peek.on { visibility: visible; transition-delay: 0s; will-change: transform; }

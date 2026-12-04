@@ -1,0 +1,554 @@
+/* How I work — FigJam-style interactive process canvas (uses site.css design tokens). */
+.wfc-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  min-width: 280px;
+  max-width: 1360px;
+  margin-inline: auto;
+  container-type: inline-size;
+  container-name: wfc;
+  pointer-events: auto;
+}
+
+.wfc-board {
+  position: relative;
+  width: 100%;
+  min-width: 280px;
+  max-width: 100%;
+  min-height: 280px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: #111217;
+  background-image:
+    radial-gradient(62% 58% at 50% 42%, rgb(228 207 159 / 0.035), transparent 72%),
+    radial-gradient(circle, rgb(236 232 223 / 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-position: 0 0, 11px 11px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035), 0 18px 48px rgb(0 0 0 / 0.36);
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-board,
+.wfc-wrap[data-mode='mobile'] .wfc-foot {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+/* Canvas connector layer (OpenBot-inspired discrete dotted-line pulses + arrival rings) */
+.wfc-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Circular junction badge (inspired by the Kayoo connector node) */
+.wfc-junction {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #353845;
+  background: #171820;
+  color: var(--muted);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.wfc-junction svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wfc-junction.is-lit {
+  border-color: rgb(228 207 159 / 0.8);
+  color: var(--champagne-light);
+  box-shadow: 0 0 18px rgb(228 207 159 / 0.25), 0 4px 12px rgb(0 0 0 / 0.45);
+}
+
+/* Node cards */
+.wfc-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border: 1px solid #2b2d36;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1b1d25 0%, #14151b 100%);
+  color: var(--ink-light);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.045),
+    0 10px 26px rgb(0 0 0 / 0.34);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 260ms var(--ease-out),
+    width 240ms var(--ease-out),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.wfc-node.is-bubble {
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 6px;
+  background: radial-gradient(circle at 50% 24%, #1d2029 0%, #13141a 100%);
+  border-color: #2b2d36;
+}
+
+.wfc-node.is-bubble.is-active {
+  border-color: rgb(228 207 159 / 0.72);
+  background: radial-gradient(circle at 50% 24%, rgb(228 207 159 / 0.14) 0%, #16171f 100%);
+}
+
+.wfc-node.is-bubble .wfc-title {
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+
+.wfc-node.is-bubble .wfc-face {
+  justify-content: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+
+.wfc-node.is-bubble .wfc-logo-tile {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+}
+
+.wfc-node.is-bubble .wfc-logo-tile img {
+  height: 11px;
+  max-width: 28px;
+}
+
+.wfc-node.is-bubble .wfc-logo-tile.is-square {
+  width: 22px;
+  padding: 0;
+}
+
+.wfc-node.is-bubble .wfc-logo-tile.is-square img {
+  width: 18px;
+  height: 18px;
+}
+
+.wfc-node.is-bubble .wfc-logo-tile.is-wordmark {
+  width: 32px;
+  padding: 0;
+}
+
+.wfc-node.is-bubble .wfc-logo-tile.is-wordmark img {
+  width: 30px;
+  height: 30px;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-title {
+  font-size: 11.5px;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-logo-tile {
+  height: 20px;
+  min-width: 20px;
+  padding: 0 3px;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-logo-tile img {
+  height: 10px;
+  max-width: 25px;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-logo-tile.is-square {
+  width: 20px;
+  padding: 0;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-logo-tile.is-square img {
+  width: 16px;
+  height: 16px;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-logo-tile.is-wordmark {
+  width: 28px;
+  padding: 0;
+}
+
+.wfc-wrap[data-mode='mobile'] .wfc-node.is-bubble .wfc-logo-tile.is-wordmark img {
+  width: 26px;
+  height: 26px;
+}
+
+.wfc-node:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wfc-node:hover {
+    border-color: rgb(228 207 159 / 0.42);
+  }
+}
+
+.wfc-node.is-active {
+  border-color: rgb(228 207 159 / 0.72);
+  background: linear-gradient(180deg, rgb(228 207 159 / 0.09) 0%, #16171f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(242 223 182 / 0.14),
+    0 0 0 1px rgb(228 207 159 / 0.16),
+    0 12px 30px rgb(0 0 0 / 0.48),
+    0 0 28px rgb(228 207 159 / 0.11);
+}
+
+/* Header inside each node */
+.wfc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wfc-head-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.wfc-titles {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.wfc-title {
+  margin: 0;
+  font: 500 13.5px/1.2 var(--font-ui);
+  color: var(--ink-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wfc-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #2e313c;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.wfc-toggle svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 220ms var(--ease-out);
+}
+
+.wfc-node.is-open .wfc-toggle {
+  border-color: rgb(228 207 159 / 0.45);
+  color: var(--champagne);
+  background: rgb(228 207 159 / 0.08);
+}
+
+.wfc-node.is-open .wfc-toggle svg {
+  transform: rotate(90deg);
+}
+
+/* Visual compact face: either official brand logos OR minimal status/meta strip */
+.wfc-face {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wfc-logo-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  background: #0e100f;
+  transition: border-color 160ms ease, transform 160ms var(--ease-out);
+}
+
+.wfc-logo-tile img {
+  display: block;
+  height: 15px;
+  width: auto;
+  max-width: 44px;
+  object-fit: contain;
+}
+
+.wfc-logo-tile.is-square {
+  width: 28px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.wfc-logo-tile.is-square img {
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.wfc-logo-tile.is-wordmark {
+  width: 46px;
+  padding: 0;
+  overflow: hidden;
+  background: #0e100f;
+}
+
+.wfc-logo-tile.is-wordmark img {
+  width: 44px;
+  height: 44px;
+  max-width: none;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wfc-logo-tile:hover {
+    border-color: rgb(228 207 159 / 0.5);
+    transform: translateY(-1px);
+  }
+}
+
+/* Hover label tooltip for image-only logo badges */
+.wfc-logo-tile[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 3px);
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0b0c10;
+  color: var(--ink-light);
+  font: 500 10px/1 var(--font-mono);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms var(--ease-out);
+  z-index: 12;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wfc-logo-tile[data-tip]:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.wfc-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  font: 500 10.5px/1 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.wfc-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(126 226 168 / 0.34);
+  background: rgb(126 226 168 / 0.09);
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7ee2a8;
+}
+
+.wfc-live-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgb(74 222 128 / 0.65);
+}
+
+/* Expandable detail drawer inside the node (animated with grid-template-rows) */
+.wfc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out);
+}
+
+.wfc-node.is-open .wfc-body {
+  grid-template-rows: 1fr;
+}
+
+.wfc-body-in {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.wfc-node.is-open .wfc-body-in {
+  opacity: 1;
+}
+
+.wfc-divider {
+  height: 1px;
+  margin: 2px 0 9px;
+  background: rgb(255 255 255 / 0.07);
+}
+
+.wfc-desc {
+  margin: 0;
+  font: 400 12.5px/1.48 var(--font-ui);
+  color: #d4d0c7;
+}
+
+.wfc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.wfc-tag {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid rgb(228 207 159 / 0.34);
+  background: rgb(228 207 159 / 0.09);
+  font: 500 10.5px/1 var(--font-mono);
+  color: var(--champagne-light);
+}
+
+/* Bottom readout strip outside or inside board footer */
+.wfc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #13141a;
+  font: 400 13px/1.4 var(--font-ui);
+  color: #cfcac0;
+}
+
+.wfc-foot-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wfc-foot-tag {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgb(228 207 159 / 0.32);
+  background: rgb(228 207 159 / 0.08);
+  font: 500 11px/1 var(--font-mono);
+  color: var(--champagne);
+}
+
+.wfc-foot-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wfc-foot-hint {
+  flex: none;
+  font: 500 11px/1 var(--font-mono);
+  color: var(--muted);
+}
+
+@container wfc (max-width: 640px) {
+  .wfc-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .wfc-foot-step {
+    flex-wrap: wrap;
+  }
+  .wfc-foot-text {
+    white-space: normal;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wfc-node,
+  .wfc-junction,
+  .wfc-body,
+  .wfc-body-in,
+  .wfc-toggle svg {
+    transition: none;
+  }
+}
+
+html.motion-off :is(.wfc-node, .wfc-junction, .wfc-body, .wfc-body-in, .wfc-toggle svg) {
+  transition: none;
+}
