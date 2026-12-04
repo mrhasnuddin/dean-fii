@@ -45,3 +45,14 @@ The weights in use: display 400 and 700; UI 400, 500 and 600; mono 400, 500 and 
 | `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | The default ease for UI motion |
 
 Changing the typography means changing these values and the imports in `main.ts`; see `docs/device-design.md` §38 for how the current pairing was chosen.
+
+## Project categories
+
+All works use one canonical project-type token (`ProjectCategory`, single source of truth in `src/content/portfolio.ts` via `PROJECT_CATEGORIES` and `PROJECT_CATEGORY_PLURALS`). Used consistently across the 3D device rows (`screen.ts`), detail header & Wallet Slab (`detail.ts`, `detailSections.ts`), List view groupings (`listView.ts`), and JSON-LD `genre` (`scripts/seo/generate.mjs`):
+
+| Token (`ProjectCategory`) | Group label (`List view`) | When to use |
+| --- | --- | --- |
+| `Landing Page` | `Landing pages` | Single-offer marketing, product launch, or protocol showcase pages |
+| `Web App` | `Web apps` | Interactive browser tools, searchable directories, or marketplace apps |
+| `Dapp` | `Dapps` | Wallet-connected on-chain applications (`· Mobile app` appended when `isApp`) |
+| `Website` | `Websites` | Multi-page brand, corporate, or general informational sites |

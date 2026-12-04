@@ -14,24 +14,24 @@ Site: https://www.dean-fi.my/
 
 ## How Dean works
 Six steps from a client's brief to a shipped site, with AI agents doing the building.
-- Brief: I start with the client: what the site is for, who it's for and the look they have in mind.
-- Ideation: I turn the brief into a direction, with references from Pinterest, open-source libraries and marketplaces, until a design and theme fit.
-- Framework: Before any code, I brief the AI agent (Claude, Codex or Antigravity) on the project.
-  - Skills: I install the skills.md files the build needs, before anything else.
-  - Design system: The agent sets up the design system and tokens first.
-  - Motion: I decide the motion, interactions and micro-interactions.
-  - Prompting: I prompt, review and refine, and repeat until it's right.
-- Prototype: A working build comes early, on localhost or deployed to free hosting such as Vercel, GitHub Pages or Netlify.
-- Iteration: Any change to ideas, design or direction happens here.
-- Ship: Once the design and functionality work as intended, it's complete and deployed for the client.
+- Brief: Client goals, audience, and the look and tone they have in mind.
+- Direction: Turn the brief into a visual direction through context, assets, and motion.
+  - Context: Visual references, open-source libraries, and UI patterns until a theme fits (Mobbin, Pinterest).
+  - Assets: Custom vectors, illustrations, imagery, and 3D assets built for the brand (Figma, Photoshop, Gemini).
+  - Motion: Scroll choreography, transitions, and tactile micro-interactions (GSAP, Motion).
+- System: Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).
+- Prototype: A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify).
+- Review: Agent self-review plus human eye-check and client refinements until it clicks.
+- Ship: Approved, verified, and deployed live—no design-to-dev handoff.
 Closing principle: "AI speeds up the work. A human still steers it."
 
 ## Works
 
 ### Kairma (Web)
-- Category: AI Workforce Platform
+- Category: Landing Page
 - Status: Live
 - Live: https://www.kairma.ai/
+- Case study: https://www.dean-fi.my/#/work/kairma
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis
@@ -43,9 +43,10 @@ Why this look: Built around a vault. Kairma sells a sealed, on-premise runtime, 
 How it was built: System first, then the build. Before I build anything, I set up the system: the selected skills.md files and the design system. Then I lay out the user journey and the information architecture, and only after that move on to the content structure and development. For Kairma, specific skill.md files guided the AI that produced the animated illustrations, and the footer image was edited with a dither effect using an open-source website. Consultations and MVPs refined the UI/UX and technical decisions first, and once the client was satisfied with the MVP I moved on to the build with minimal iteration.
 
 ### Hevium (Web)
-- Category: Multi-Chain Trading Terminal
+- Category: Landing Page
 - Status: Live
 - Live: https://hevium.xyz/
+- Case study: https://www.dean-fi.my/#/work/hevium
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Three.js, Rapier3D, GSAP
@@ -57,9 +58,10 @@ Why this look: Obsidian dark, with one mint accent that carries meaning. The can
 How it was built: Twenty AI skills across nine stages in five days. I started by planning the page structure, user flow and 3D scene before writing code, researching reference sites and the live app in a real browser, and locking in a 60-30-10 Obsidian design system with fluid typography. From there I broke the work into a twelve-task build plan and shipped section by section with tests written before the code: extruded 3D logos with physics in the hero, custom star-pixel visuals and an animated trust bento for the sections, glass navigation and motion polish. A final audit cleared out machine-made UI habits, with plain wording and minimal code changes kept in check throughout.
 
 ### FlowFi (Web)
-- Category: Treasury Protocol
+- Category: Landing Page
 - Status: Live
 - Live: https://www.flowfidao.com/
+- Case study: https://www.dean-fi.my/#/work/flowfi
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
 - Tech stack: Vite, Vanilla JS, GSAP
@@ -71,9 +73,10 @@ Why this look: Pale and open, not dark and neon. On-chain finance often defaults
 How it was built: Custom illustrations that resonate with the brand. After discussing it with the client, we agreed on a clean isometric set of assets. Using Pinterest references, I made the isometric SVGs in Figma, customised with FlowFi's branding and logos. The sections follow a clear structure down the page, so the protocol, its tokenomics and its roadmap each have a place of their own.
 
 ### NARO (Mobile app)
-- Category: On-chain Asset Launchpad
+- Category: Dapp
 - Status: Shipped
 - Live: https://naro-mu.vercel.app/
+- Case study: https://www.dean-fi.my/#/work/naro
 - Production app: https://naroradar.com/
 - Roles: UI/UX Designer, Frontend Developer
 - Tools: codex, figma
@@ -87,23 +90,24 @@ Why this look: Near-black with one mint accent. The theme and brand assets came 
 How it was built: Flows mapped, then built with AI. I mapped out the prototype flows, then used AI to execute the code and the BNB Testnet integration. After iterating on the interactions and test states, I handed over the build.
 
 ### ASEAN Labs (Web)
-- Category: Web3 Execution Layer
+- Category: Landing Page
 - Status: Live
 - Live: https://aseanlabs.io/
+- Case study: https://www.dean-fi.my/#/work/aseanlabs
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
-- Tools: claude, gemini, figma
+- Tools: claude, gemini
 - Tech stack: Next.js, React, Tailwind CSS, WebGL
 - Process: Ideation > Moodboard > MVPs > Build > Iteration
-ASEAN Labs is a Web3 project incubator that helps teams build on ENI across Southeast Asia. I designed and built the site on my own, with custom vector illustrations drawn in Figma, a design system set up in code so every page stays consistent, and motion and micro-interactions throughout.
-The problem: No professional landing page. Our team lacked a professional landing page to stand out in marketing and on social media. The site also needed to set out what the team offers, how it works with projects, and which projects belong to the ENI ecosystem.
-The idea: Simple, agency-style structure. This is the website for my team, a Web3 project incubator. I kept the direction simple: 2D animated vector illustrations in solid colours, with each section structured like an agency website. The sections follow what a visitor needs to know, from the capabilities and the process to the ecosystem.
-Why this look: A look that feels decisive. ASEAN Labs is an incubator whose promise is execution, so the site is built to look decisive. It has a solid yellow ground, black linework and flat vector illustrations, with no gradients or glow in the hero. Next to the dark neon pages many Web3 teams ship, it stands out in marketing and on social media, which was the gap the team had. Mono captions and a dot grid give it a builder's workshop feel, and agency-style sections keep it easy to scan.
-How it was built: Built with AI and a design system. Once the team agreed with the design direction, I moved on to development with AI. With the right skill.md files and design instructions, the AI agent executed it well. MVPs settled the look before the build, and iteration tuned it after. Some of the vectors are custom made by me in Figma, and the logos were made by our team. A design system set up in code keeps every page consistent, with motion and micro-interactions throughout.
+ASEAN Labs is a Web3 incubator helping teams launch and scale across SEA. The team needed a landing page that stood out in marketing and clearly laid out what we build, how we qualify projects, and who sits in the SEA ecosystem. I designed and shipped the site solo, pairing a solid yellow identity with custom animated SVGs and a token system in code.
+Hero and brand direction: Most Web3 sites default to dark backgrounds and neon glow. I anchored ASEAN Labs in solid amber yellow (#F4BF4B), black linework, and an indexed jump menu so founders can read our scope above the fold.
+Custom animated SVG system: Stock icons would have made an execution partner look generic. I gave my AI agent the concept for five custom vector emblems and directed it to build and animate them in code, tying them together with the same hairline weights, flat yellow ground, and cyan signal dot across every major section.
+Primary CTA hover interaction: Even the Primary CTA carries part of the brand story. When a visitor hovers over Work with us, the bottom-up ink fill and subtle arrow lift give immediate tactile feedback, setting expectations for a responsive, low-friction onboarding process.
 
 ### ENI Network (Web)
-- Category: Modular L1 Blockchain
+- Category: Website
 - Status: Live
 - Live: https://eni.top/
+- Case study: https://www.dean-fi.my/#/work/eni
 - Roles: UI/UX Designer, Frontend Developer
 - Tools: figma, gemini
 - Tech stack: Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem
@@ -114,9 +118,10 @@ Why this look: Serious infrastructure, Web3 language. ENI is a Layer 1 blockchai
 How it was built: Early team, first idea to version three. I was part of the early team, working with designers, a PM and developers. We worked together from the first ideas through to the third version of the build, before the project passed to another team.
 
 ### OpenCrew (Web)
-- Category: Global Web3 & AI Team
+- Category: Web App
 - Status: Shipped
 - Live: https://open-crew.vercel.app/
+- Case study: https://www.dean-fi.my/#/work/opencrew
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis, WebGL
@@ -126,9 +131,10 @@ The idea: Talent recruiting, marketplace style. A side project for talent recrui
 Why this look: Black and gold, premium first. OpenCrew places senior operators into real roles, so the first impression has to say premium before anyone reads a word. I proposed black and gold for that: a pure black ground, white type in a firm sans, and gold as a warm glow and the Contact button, so it reads as a signal rather than decoration. The team agreed with the direction.
 
 ### PayGo (Web)
-- Category: Machine-Native Payments
+- Category: Landing Page
 - Status: Live
 - Live: https://www.paygo.ac/
+- Case study: https://www.dean-fi.my/#/work/paygo
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: gemini
 - Tech stack: React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion
@@ -140,9 +146,10 @@ Why this look: Speaking in developer materials. PayGo's audience is developers, 
 How it was built: Refined with the client, then handed over. I consulted on and refined the UI/UX and technical decisions with the client. Once we agreed on the result, I handed the site over to the client's in-house team to run.
 
 ### Stashcube (Web)
-- Category: Curated Library
+- Category: Web App
 - Status: Shipped
 - Live: https://stashcube.vercel.app/
+- Case study: https://www.dean-fi.my/#/work/stashcube
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS
@@ -153,9 +160,10 @@ The idea: A library shared with the community. Stashcube started as a library of
 Why this look: Near-black, content first. A moodboard of references came first. Stashcube is a library, so the interface stays near-black and neutral and lets the content lead, with one lime accent to show what to click. I chose a partial-pixel theme for the character: a pixel texture that fades out toward the edge nods to builder culture without covering anything. A left sidebar grouped under Build, Create and Brand lets visitors move through the collection like a file explorer.
 
 ### Fortuna HK (Web)
-- Category: Professional Services
+- Category: Website
 - Status: Live
 - Live: https://www.fortunahkholding.com/
+- Case study: https://www.dean-fi.my/#/work/fortuna
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: figma, gemini, photoshop
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis
@@ -167,9 +175,10 @@ Why this look: Restraint that builds trust. Fortuna advises on wealth, education
 How it was built: Multilingual, with a world clock. The site is multilingual. The world clock in the footer was made at the client's request, and the imagery is AI-assisted.
 
 ### Nikola (Web)
-- Category: AI Coordination Layer
+- Category: Landing Page
 - Status: Live
 - Live: https://www.nikola.network/
+- Case study: https://www.dean-fi.my/#/work/nikola
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: gemini
 - Tech stack: React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion
@@ -247,16 +256,16 @@ Conclusion: For GameSpace, the session was a reminder that GameFi is best introd
 ## Quick answers (GEO)
 
 ### Who is behind Dean Studio?
-Dean is an AI-native UI/UX designer, frontend developer and creative designer who ships design straight into production code without handoffs. He also speaks, presents and teaches on Web3 and blockchain topics.
+Dean Studio is the independent practice of Dean, an AI-native UI/UX designer, frontend developer, and creative designer who ships design straight into production code without design-to-developer handoffs. Across 11 shipped projects spanning Web3, DeFi, AI, and corporate sites, Dean handles product architecture, visual direction, bespoke SVGs, 3D WebGL experiences, and live deployments end to end. Alongside studio client work, Dean is an active Web3 and blockchain speaker, host, and presenter with 9 industry appearances across Malaysia, China, and Indonesia.
 
 ### What services does Dean Studio offer?
-UI/UX design, frontend development, creative design, design systems, Web3 product design, landing pages and dapp prototyping.
+Dean Studio offers UI/UX design, frontend development, creative design, design systems, interactive motion engineering, landing pages, web apps, and Dapp prototyping for Web3, AI, and fintech teams. Projects are delivered solo without agency layers or handoff friction—moving from initial client brief and reference moodboards to reusable design tokens, GSAP or Three.js motion, and working Next.js or Vite builds deployed to production across Southeast Asia and worldwide.
 
 ### How does Dean use AI in design and frontend builds?
-Six steps from a client's brief to a shipped site, with AI agents doing the building. Steps: Brief > Ideation > Framework > Prototype > Iteration > Ship. Before writing code, Dean briefs AI agents (Claude, Codex or Antigravity) with skills.md files, sets up design tokens and systems first, directs motion and micro-interactions, and iterates through working prototypes. "AI speeds up the work. A human still steers it."
+Dean Studio follows a structured 6-step AI-native workflow: Brief, Direction, System, Prototype, Review, and Ship. During Direction, references from Mobbin and Pinterest guide custom assets (Figma, Photoshop, Gemini) and motion choreography (GSAP, Motion). Before writing application code in System, Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens and architecture. Early working builds ship quickly to preview URLs, followed by agent self-review and human eye-checking so AI speeds up execution while a human steers every decision.
 
-### What Web3 and AI projects has Dean shipped?
-11 portfolio works across Web3, DeFi, AI and corporate sites, including Kairma (AI Workforce Platform), Hevium (Multi-Chain Trading Terminal), FlowFi (Treasury Protocol), NARO (On-chain Asset Launchpad), ASEAN Labs (Web3 Execution Layer), plus ENI Network, OpenCrew, PayGo, Stashcube, Fortuna HK, Nikola.
+### What Web3 and AI projects has Dean Studio shipped?
+Dean Studio has shipped 11 production projects organized into four clear project types: six Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, ASEAN Labs Web3 incubator in SEA, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), two Web Apps (OpenCrew talent marketplace and Stashcube, a curated builder library cataloging 200+ links across 15 categories), one wallet-connected mobile-first Dapp (NARO on BSC Testnet), and two Websites (ENI Network and multilingual Fortuna HK).
 
 ### What languages does Dean speak and what speaking work has he done?
-Dean speaks English, Mandarin, Bahasa Melayu and has spoken, hosted or presented at 9 events across Malaysia, China and Indonesia, including the Selangor AI & Semiconductor Summit 2026, ENI DeFi Week World Tour (Changsha), Web3 + RWA Global Infrastructure Summit (Hangzhou) and Monster GameFi Soft Launch (Bali).
+Dean works fluently in English, Mandarin, and Bahasa Melayu, enabling cross-border collaboration and public speaking across Asia. He has spoken, hosted, or presented at 9 blockchain, AI, and digital-economy events across three countries: Kuala Lumpur and Selangor in Malaysia (Selangor AI & Semiconductor Summit 2026, Chain of Trust, Christmas Crypto Gala, PayGo × ENI Community Night, NOVA × MEXC Builders Session, and Blockchain Evolution 2025), Changsha and Hangzhou in China (ENI DeFi Week World Tour and Web3 + RWA Global Infrastructure Summit), and Bali in Indonesia (Monster GameFi Soft Launch).

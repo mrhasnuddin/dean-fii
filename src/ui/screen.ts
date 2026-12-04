@@ -215,7 +215,7 @@ export function createScreen(): Screen {
         const rowHtml = ({ item }: { item: WorkRow }) =>
           'sep' in item
             ? `<li class="sc-sep" aria-hidden="true"><span>Archived</span></li>`
-            : `<li data-index="${item.n}" class="${item.n === sel ? 'sel' : ''}"><span>${esc(item.project.title)}${item.project.flagship ? `${FLAG}<span class="sr"> Flagship</span>` : ''}</span><small>${esc(item.project.tags[0])}</small></li>`;
+            : `<li data-index="${item.n}" class="${item.n === sel ? 'sel' : ''}"><span>${esc(item.project.title)}${item.project.flagship ? `${FLAG}<span class="sr"> Flagship</span>` : ''}</span><small>${esc(item.project.category)}</small></li>`;
         html = `${softkeys()}
           <section class="ek-view sc-list">
             <figure class="sc-well"><img src="${p.eink}" alt="" draggable="false"><span class="sc-status" data-status="${/^live$/i.test(p.status) ? 'live' : 'shipped'}">${/^live$/i.test(p.status) ? '● LIVE' : '○ SHIPPED'}</span><figcaption>${esc(p.category)}</figcaption></figure>

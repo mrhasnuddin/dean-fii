@@ -4,27 +4,33 @@
 
 Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend developer. The site is an interactive 3D hardware-wallet-style device: its screen holds the works, events, about and contact; a plain List view shows the same content as a normal page. Site: https://www.dean-fi.my/
 
+## Key Facts
+- Model: Solo AI-native UI/UX design and frontend engineering (design goes straight to production with no handoff)
+- Portfolio: 11 shipped works (6 Landing Pages, 2 Web Apps, 1 Dapp, 2 Websites)
+- Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Ship ("AI speeds up the work. A human still steers it.")
+- Speaking: 9 events across 3 countries (Malaysia, China, Indonesia)
+- Languages: English, Mandarin, Bahasa Melayu
+- Contact: [LinkedIn](https://www.linkedin.com/in/hasnuddin/) or Get in touch on https://www.dean-fi.my/
+
 ## Profile & capabilities
 - Roles: AI Native UI/UX Designer, Frontend Developer, Creative Designer
 - Services: UI/UX design, Frontend development, Creative design, Design systems, Web3 product design, Landing pages, Dapp prototyping
 - Tools: Figma, Photoshop, Gemini, Claude, Codex
-- Languages: English, Mandarin, Bahasa Melayu
-- Workflow: Brief > Ideation > Framework > Prototype > Iteration > Ship ("AI speeds up the work. A human still steers it.")
 
 ## Selected works
-- [Kairma](https://www.kairma.ai/): AI Workforce Platform. Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis.
-- [Hevium](https://hevium.xyz/): Multi-Chain Trading Terminal. Next.js, React, Three.js, Rapier3D, GSAP.
-- [FlowFi](https://www.flowfidao.com/): Treasury Protocol. Vite, Vanilla JS, GSAP.
-- [NARO](https://naro-mu.vercel.app/): On-chain Asset Launchpad. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
-- [ASEAN Labs](https://aseanlabs.io/): Web3 Execution Layer. Next.js, React, Tailwind CSS, WebGL.
+- [Kairma](https://www.kairma.ai/) ([Case study](https://www.dean-fi.my/#/work/kairma)): Landing Page. Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis.
+- [Hevium](https://hevium.xyz/) ([Case study](https://www.dean-fi.my/#/work/hevium)): Landing Page. Next.js, React, Three.js, Rapier3D, GSAP.
+- [FlowFi](https://www.flowfidao.com/) ([Case study](https://www.dean-fi.my/#/work/flowfi)): Landing Page. Vite, Vanilla JS, GSAP.
+- [NARO](https://naro-mu.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/naro)): Dapp. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
+- [ASEAN Labs](https://aseanlabs.io/) ([Case study](https://www.dean-fi.my/#/work/aseanlabs)): Landing Page. Next.js, React, Tailwind CSS, WebGL.
 
 ## More projects
-- [ENI Network](https://eni.top/): Modular L1 Blockchain. Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem.
-- [OpenCrew](https://open-crew.vercel.app/): Global Web3 & AI Team. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis, WebGL.
-- [PayGo](https://www.paygo.ac/): Machine-Native Payments. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion.
-- [Stashcube](https://stashcube.vercel.app/): Curated Library. Next.js, React, Turbopack, Tailwind CSS.
-- [Fortuna HK](https://www.fortunahkholding.com/): Professional Services. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis.
-- [Nikola](https://www.nikola.network/): AI Coordination Layer. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion.
+- [ENI Network](https://eni.top/) ([Case study](https://www.dean-fi.my/#/work/eni)): Website. Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem.
+- [OpenCrew](https://open-crew.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/opencrew)): Web App. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis, WebGL.
+- [PayGo](https://www.paygo.ac/) ([Case study](https://www.dean-fi.my/#/work/paygo)): Landing Page. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion.
+- [Stashcube](https://stashcube.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/stashcube)): Web App. Next.js, React, Turbopack, Tailwind CSS.
+- [Fortuna HK](https://www.fortunahkholding.com/) ([Case study](https://www.dean-fi.my/#/work/fortuna)): Website. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis.
+- [Nikola](https://www.nikola.network/) ([Case study](https://www.dean-fi.my/#/work/nikola)): Landing Page. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion.
 
 ## Events
 - Selangor AI & Semiconductor Summit 2026 (Kuala Lumpur, Malaysia, Speaker): I spoke on the Fire Stage at the Selangor AI & Semiconductor Summit 2026.
@@ -40,4 +46,3 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 ## More
 - [Full detail of every work, workflow and event](https://www.dean-fi.my/llms-full.txt)
 - [LinkedIn](https://www.linkedin.com/in/hasnuddin/)
-- Contact: through the Get in touch section of https://www.dean-fi.my/

@@ -151,4 +151,361 @@
   .dt-duo-rule { display: block; background: var(--line); }
   .dt-duo-b { padding-top: 0; border-top: 0; }
   .dt-ov.solo .dt-detail { max-width: 70ch; }
+  .dt-hl-head { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+  .dt-sys { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: stretch; }
+}
+
+/* ============================================================================
+   02 OVERVIEW · DUAL-SURFACE WALLET SLAB (CONCEPT C)
+   Anodized hardware bezel framing a warm e-ink spec readout (#e3ded1) with
+   a tactile refresh button, live status LED, and champagne D-star medallion.
+   ============================================================================ */
+.dt-slab {
+  --paper: #e3ded1;
+  --ink: #1d1c1a;
+  --rule: #9a968c;
+  position: relative;
+  padding: 10px 12px 12px;
+  border-radius: 20px;
+  background: #16171b radial-gradient(120% 90% at 15% 0%, #22242c 0%, transparent 62%);
+  border: 1px solid rgb(228 207 159 / 0.28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 22px 46px rgb(0 0 0 / 0.55);
+}
+
+.dt-slab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 8px;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.dt-slab-grip {
+  display: inline-flex;
+  gap: 4px;
+}
+.dt-slab-grip i {
+  display: block;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: #3b3e48;
+}
+
+.dt-slab-screen {
+  border-radius: 11px;
+  padding: 14px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #090a0d;
+  font-family: var(--font-mono);
+  transition: filter 110ms steps(2);
+}
+.dt-slab[data-flash='true'] .dt-slab-screen {
+  filter: invert(1);
+}
+
+.dt-slab-sb {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.09em;
+}
+.dt-slab-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dt-slab-bat {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+.dt-slab-bat::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px 4px 1.5px 1.5px;
+  background: var(--ink);
+}
+
+.dt-slab-dl {
+  margin: 0;
+}
+.dt-slab-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--rule);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 240ms var(--ease-out) calc(var(--i, 0) * 55ms);
+}
+.dt-slab[data-entered='true'] .dt-slab-row {
+  clip-path: inset(0 0 0 0);
+}
+.dt-slab-row:first-child {
+  border-top: 0;
+}
+.dt-slab-row dt {
+  padding-top: 2px;
+  font: 600 10px/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b5850;
+}
+.dt-slab-row dd {
+  margin: 0;
+  min-width: 0;
+  font: 500 12px/1.45 var(--font-mono);
+  color: var(--ink);
+}
+
+.dt-slab-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dt-slab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid rgb(29 28 26 / 0.25);
+  border-radius: 4px;
+  background: rgb(29 28 26 / 0.05);
+  font: 500 11px/1.2 var(--font-mono);
+  color: var(--ink);
+}
+.dt-slab-chip img {
+  display: block;
+  object-fit: contain;
+}
+
+.dt-slab-chin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 6px 2px;
+}
+
+.dt-slab-refresh {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #3a3d47;
+  background: linear-gradient(145deg, #2a2d36 0%, #1c1e24 100%);
+  color: var(--ink-light);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out), border-color 160ms ease, color 160ms ease;
+}
+.dt-slab-refresh svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dt-slab-refresh:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dt-slab-refresh:hover {
+    border-color: var(--champagne);
+    color: var(--champagne);
+  }
+}
+
+.dt-slab-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+.dt-slab-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5b5e68;
+}
+.dt-slab-led.is-live {
+  background: #4ade80;
+  box-shadow: 0 0 8px rgb(74 222 128 / 0.65);
+}
+
+.dt-slab-medallion {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f2dfb6 0%, #c1a66c 100%);
+  color: #16171b;
+  box-shadow: 0 0 0 2px #16171b, 0 0 0 3.5px rgb(228 207 159 / 0.5);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms ease;
+}
+.dt-slab-medallion svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.dt-slab-medallion:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dt-slab-medallion:hover {
+    transform: translateY(-1px) scale(1.04);
+    box-shadow: 0 0 0 2px #16171b, 0 0 0 4px var(--champagne-light);
+  }
+}
+:is(.dt-slab-refresh, .dt-slab-medallion):focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .dt-slab-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* ============================================================================
+   03 HIGHLIGHTS · IMAN-STYLE SPLIT HEADER + MEDIA / 5-SVG CANVAS
+   ============================================================================ */
+.dt-hls {
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
+}
+.dt-hl {
+  display: grid;
+  gap: 22px;
+}
+.dt-hl + .dt-hl {
+  padding-top: clamp(40px, 5vw, 68px);
+  border-top: 1px dashed var(--line);
+}
+.dt-hl-head {
+  display: grid;
+  gap: 16px;
+}
+.dt-hl-t {
+  margin: 0;
+  font: 500 clamp(22px, 1.6vw + 10px, 30px)/1.18 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+}
+.dt-hl-copy {
+  margin: 0;
+  max-width: 58ch;
+  font: 400 clamp(15px, 0.45vw + 10px, 17px)/1.65 var(--font-ui);
+  color: #aeaaa1;
+}
+.dt-hl-media {
+  width: 100%;
+  margin-bottom: 0;
+}
+.dt-hl-media .dt-main {
+  border: 1px solid var(--line);
+}
+.dt-hl-canvas {
+  min-width: 0;
+}
+
+/* ============================================================================
+   04 VISUAL SYSTEM (ALT A) · INTERACTIVE TOKENS + LIVE TYPE SPECIMEN
+   ============================================================================ */
+.dt-sys {
+  display: grid;
+  gap: 24px;
+}
+.dt-spec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.dt-spec-row {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+.dt-spec-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.dt-spec-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font: 500 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dt-spec-meta b {
+  font-weight: 500;
+  color: var(--champagne);
+}
+.dt-spec-sample {
+  margin: 0;
+  color: var(--ink-light);
+  font-family: var(--spec-font, var(--font-ui)), var(--font-ui);
+}
+.dt-spec-row.is-display .dt-spec-sample {
+  font-size: clamp(20px, 1.4vw + 10px, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.dt-spec-row.is-body .dt-spec-sample {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #cfcac0;
+}
+.dt-spec-row.is-mono .dt-spec-sample {
+  font-family: var(--spec-font, var(--font-mono)), var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--champagne-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-slab-row {
+    clip-path: none;
+    transition: none;
+  }
+  .dt-slab-screen,
+  .dt-slab-refresh,
+  .dt-slab-medallion {
+    transition: none;
+  }
+  .dt-slab-refresh:active,
+  .dt-slab-medallion:active {
+    transform: none;
+  }
+}
+html.motion-off .dt-slab-row {
+  clip-path: none;
+  transition: none;
 }

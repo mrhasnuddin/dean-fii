@@ -1,5 +1,5 @@
 // SEO, AEO and GEO files, generated from the content so they never drift (docs/device-design.md §47, §62):
-//   index.html, between the seo markers     JSON-LD (@graph) + prerendered works/events/bio for non-JS crawlers
+//   index.html, between the seo markers     JSON-LD (@graph), prerendered links/bio, and full <noscript> case-study & FAQ fallback
 //   public/llms.txt, public/llms-full.txt   plain-text maps & Q&A for AI assistants and answer engines
 //   public/sitemap.xml                      the page and its key images, with today's date
 // Runs before every build (npm run build) and by hand: node scripts/seo/generate.mjs
@@ -55,21 +55,20 @@ const DEAN = {
   workflow: {
     intro: "Six steps from a client's brief to a shipped site, with AI agents doing the building.",
     steps: [
-      { title: 'Brief', text: "I start with the client: what the site is for, who it's for and the look they have in mind." },
-      { title: 'Ideation', text: 'I turn the brief into a direction, with references from Pinterest, open-source libraries and marketplaces, until a design and theme fit.' },
+      { title: 'Brief', text: 'Client goals, audience, and the look and tone they have in mind.' },
       {
-        title: 'Framework',
-        text: 'Before any code, I brief the AI agent (Claude, Codex or Antigravity) on the project.',
+        title: 'Direction',
+        text: 'Turn the brief into a visual direction through context, assets, and motion.',
         subs: [
-          { title: 'Skills', text: 'I install the skills.md files the build needs, before anything else.' },
-          { title: 'Design system', text: 'The agent sets up the design system and tokens first.' },
-          { title: 'Motion', text: 'I decide the motion, interactions and micro-interactions.' },
-          { title: 'Prompting', text: "I prompt, review and refine, and repeat until it's right." },
+          { title: 'Context', text: 'Visual references, open-source libraries, and UI patterns until a theme fits (Mobbin, Pinterest).' },
+          { title: 'Assets', text: 'Custom vectors, illustrations, imagery, and 3D assets built for the brand (Figma, Photoshop, Gemini).' },
+          { title: 'Motion', text: 'Scroll choreography, transitions, and tactile micro-interactions (GSAP, Motion).' },
         ],
       },
-      { title: 'Prototype', text: 'A working build comes early, on localhost or deployed to free hosting such as Vercel, GitHub Pages or Netlify.' },
-      { title: 'Iteration', text: 'Any change to ideas, design or direction happens here.' },
-      { title: 'Ship', text: "Once the design and functionality work as intended, it's complete and deployed for the client." },
+      { title: 'System', text: 'Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).' },
+      { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify).' },
+      { title: 'Review', text: 'Agent self-review plus human eye-check and client refinements until it clicks.' },
+      { title: 'Ship', text: 'Approved, verified, and deployed live—no design-to-dev handoff.' },
     ],
     closing: 'AI speeds up the work. A human still steers it.',
   },
@@ -79,6 +78,29 @@ const DEAN = {
 const SELECTED = 5; // keep in step with SELECTED_COUNT in src/content/portfolio.ts
 const works = [...data.projects.map((p) => ({ ...p, kind: 'Web' })), ...data.apps.map((p) => ({ ...p, kind: 'Mobile app' }))].sort((a, b) => a.rank - b.rank);
 const countries = { CN: 'China', ID: 'Indonesia', MY: 'Malaysia' };
+
+const quickAnswers = [
+  {
+    q: 'Who is behind Dean Studio?',
+    a: 'Dean Studio is the independent practice of Dean, an AI-native UI/UX designer, frontend developer, and creative designer who ships design straight into production code without design-to-developer handoffs. Across 11 shipped projects spanning Web3, DeFi, AI, and corporate sites, Dean handles product architecture, visual direction, bespoke SVGs, 3D WebGL experiences, and live deployments end to end. Alongside studio client work, Dean is an active Web3 and blockchain speaker, host, and presenter with 9 industry appearances across Malaysia, China, and Indonesia.',
+  },
+  {
+    q: 'What services does Dean Studio offer?',
+    a: 'Dean Studio offers UI/UX design, frontend development, creative design, design systems, interactive motion engineering, landing pages, web apps, and Dapp prototyping for Web3, AI, and fintech teams. Projects are delivered solo without agency layers or handoff friction—moving from initial client brief and reference moodboards to reusable design tokens, GSAP or Three.js motion, and working Next.js or Vite builds deployed to production across Southeast Asia and worldwide.',
+  },
+  {
+    q: 'How does Dean use AI in design and frontend builds?',
+    a: 'Dean Studio follows a structured 6-step AI-native workflow: Brief, Direction, System, Prototype, Review, and Ship. During Direction, references from Mobbin and Pinterest guide custom assets (Figma, Photoshop, Gemini) and motion choreography (GSAP, Motion). Before writing application code in System, Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens and architecture. Early working builds ship quickly to preview URLs, followed by agent self-review and human eye-checking so AI speeds up execution while a human steers every decision.',
+  },
+  {
+    q: 'What Web3 and AI projects has Dean Studio shipped?',
+    a: 'Dean Studio has shipped 11 production projects organized into four clear project types: six Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, ASEAN Labs Web3 incubator in SEA, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), two Web Apps (OpenCrew talent marketplace and Stashcube, a curated builder library cataloging 200+ links across 15 categories), one wallet-connected mobile-first Dapp (NARO on BSC Testnet), and two Websites (ENI Network and multilingual Fortuna HK).',
+  },
+  {
+    q: 'What languages does Dean speak and what speaking work has he done?',
+    a: 'Dean works fluently in English, Mandarin, and Bahasa Melayu, enabling cross-border collaboration and public speaking across Asia. He has spoken, hosted, or presented at 9 blockchain, AI, and digital-economy events across three countries: Kuala Lumpur and Selangor in Malaysia (Selangor AI & Semiconductor Summit 2026, Chain of Trust, Christmas Crypto Gala, PayGo × ENI Community Night, NOVA × MEXC Builders Session, and Blockchain Evolution 2025), Changsha and Hangzhou in China (ENI DeFi Week World Tour and Web3 + RWA Global Infrastructure Summit), and Bali in Indonesia (Monster GameFi Soft Launch).',
+  },
+];
 
 // ---------------------------------------------------------------- JSON-LD (@graph)
 const work = (p, i) => ({
@@ -94,6 +116,19 @@ const work = (p, i) => ({
     image: abs(p.images[0]),
     creator: { '@id': SITE + '#dean' },
     ...(p.original ? { isBasedOn: p.original.link } : {}),
+  },
+});
+
+const eventItem = (e, i) => ({
+  '@type': 'ListItem',
+  position: i + 1,
+  item: {
+    '@type': 'Event',
+    name: e.title,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: `${e.place}, ${countries[e.country] ?? e.country}` },
+    performer: { '@id': SITE + '#dean' },
+    description: e.description,
   },
 });
 
@@ -143,6 +178,7 @@ const graph = {
       logo: abs('icon-512.png'),
       image: abs('og-image.jpg'),
       description,
+      areaServed: ['Southeast Asia', 'Worldwide'],
       founder: { '@id': SITE + '#dean' },
       serviceType: DEAN.services,
     },
@@ -152,6 +188,26 @@ const graph = {
       name: 'Works',
       numberOfItems: works.length,
       itemListElement: works.map(work),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': SITE + '#events',
+      name: 'Speaking and Events',
+      numberOfItems: data.events.length,
+      itemListElement: data.events.map(eventItem),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': SITE + '#faq',
+      url: SITE,
+      mainEntity: quickAnswers.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
     },
   ],
 };
@@ -177,11 +233,44 @@ next = replaceMarker(
   data.events.map((e) => `<li><a href="#/stage/${esc(e.id)}">${esc(e.place)}: ${esc(e.title)}</a></li>`).join(''),
 );
 next = replaceMarker(next, 'seo:bio', esc(DEAN.bio.join(' ')));
+
+// Rich static fallback inside <noscript> for zero-JS crawlers (zero visual impact when JS runs).
+const workSectionsHtml = works
+  .map((p) => {
+    const notes = p.highlights?.length
+      ? p.highlights.map((h) => `<p><strong>${esc(h.title)}:</strong> ${esc(h.text)}</p>`).join('')
+      : (p.story ?? []).map((x) => `<p><strong>${esc(x.label)}:</strong> ${esc(x.text)}</p>`).join('');
+    return `<article><h3>${esc(p.title)} (${esc(p.category)}${p.kind === 'Mobile app' ? ' · Mobile app' : ''})</h3><p class="seo-meta">${esc(p.status)} · ${esc(p.roles.join(', '))} · Stack: ${esc(p.stack.join(', '))}${p.chain ? ` · Network: ${esc(p.chain.name)}` : ''}</p><p>${esc(p.description)}</p>${notes}<p><a href="${esc(p.link)}">Live site</a> · <a href="${SITE}#/work/${esc(p.id)}">Case study in Dean Studio</a></p></article>`;
+  })
+  .join('');
+
+const workflowHtml = `<ol>${DEAN.workflow.steps
+  .map(
+    (s) =>
+      `<li><strong>${esc(s.title)}:</strong> ${esc(s.text)}${
+        s.subs ? `<ul>${s.subs.map((sub) => `<li><strong>${esc(sub.title)}:</strong> ${esc(sub.text)}</li>`).join('')}</ul>` : ''
+      }</li>`,
+  )
+  .join('')}</ol><p><em>“${esc(DEAN.workflow.closing)}”</em></p>`;
+
+const eventsHtml = data.events
+  .map(
+    (e) =>
+      `<article><h3>${esc(e.title)}</h3><p class="seo-meta">${esc(e.place)}, ${esc(countries[e.country] ?? e.country)} · ${esc(e.role)}</p><p>${esc(e.description)}</p><p><strong>Takeaway:</strong> ${esc(e.conclusion)}</p></article>`,
+  )
+  .join('');
+
+const faqHtml = quickAnswers.map((item) => `<article><h3>${esc(item.q)}</h3><p>${esc(item.a)}</p></article>`).join('');
+
+const fallbackHtml = `<noscript class="seo-fallback"><h1>Dean Studio — AI-Native UI/UX Design &amp; Frontend</h1><p>${esc(DEAN.bio.join(' '))}</p><h2>How Dean Works</h2><p>${esc(DEAN.workflow.intro)}</p>${workflowHtml}<h2>Works &amp; Case Studies (${works.length})</h2>${workSectionsHtml}<h2>Speaking &amp; Events (${data.events.length})</h2>${eventsHtml}<h2>Frequently Asked Questions</h2>${faqHtml}</noscript>`;
+
+next = replaceMarker(next, 'seo:fallback', fallbackHtml);
 if (next !== html) writeFileSync(join(ROOT, 'index.html'), next);
 
 // ---------------------------------------------------------------- llms.txt
 const NL = String.fromCharCode(10);
-const line = (p) => `- [${p.title}](${p.link}): ${p.category}. ${p.stack.join(', ')}.${p.flagship ? ' Flagship project.' : ''}`;
+const line = (p) =>
+  `- [${p.title}](${p.link}) ([Case study](${SITE}#/work/${p.id})): ${p.category}. ${p.stack.join(', ')}.${p.flagship ? ' Flagship project.' : ''}`;
 const entry = (p) =>
   `${line(p)}${
     p.kind === 'Mobile app'
@@ -189,18 +278,29 @@ const entry = (p) =>
       : ''
   }`;
 
+const catCounts = works.reduce((acc, p) => {
+  acc[p.category] = (acc[p.category] ?? 0) + 1;
+  return acc;
+}, {});
+
 const llms = `# Dean Studio
 
 > ${description}
 
 Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend developer. The site is an interactive 3D hardware-wallet-style device: its screen holds the works, events, about and contact; a plain List view shows the same content as a normal page. Site: ${SITE}
 
+## Key Facts
+- Model: Solo AI-native UI/UX design and frontend engineering (design goes straight to production with no handoff)
+- Portfolio: ${works.length} shipped works (${catCounts['Landing Page'] ?? 0} Landing Pages, ${catCounts['Web App'] ?? 0} Web Apps, ${catCounts.Dapp ?? 0} Dapp, ${catCounts.Website ?? 0} Websites)
+- Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Ship ("${DEAN.workflow.closing}")
+- Speaking: ${data.events.length} events across 3 countries (Malaysia, China, Indonesia)
+- Languages: ${DEAN.languages.join(', ')}
+- Contact: [LinkedIn](${DEAN.sameAs[0]}) or Get in touch on ${SITE}
+
 ## Profile & capabilities
 - Roles: ${DEAN.roles.join(', ')}
 - Services: ${DEAN.services.join(', ')}
 - Tools: ${DEAN.tools.join(', ')}
-- Languages: ${DEAN.languages.join(', ')}
-- Workflow: ${DEAN.workflow.steps.map((s) => s.title).join(' > ')} ("${DEAN.workflow.closing}")
 
 ## Selected works
 ${works.slice(0, SELECTED).map(entry).join('\n')}
@@ -214,7 +314,6 @@ ${data.events.map((e) => `- ${e.title} (${e.place}, ${countries[e.country] ?? e.
 ## More
 - [Full detail of every work, workflow and event](${SITE}llms-full.txt)
 - [LinkedIn](${DEAN.sameAs[0]})
-- Contact: through the Get in touch section of ${SITE}
 `;
 writeFileSync(join(ROOT, 'public/llms.txt'), llms);
 
@@ -225,35 +324,6 @@ const workflowText = DEAN.workflow.steps
     return `- ${s.title}: ${s.text}${subs}`;
   })
   .join('\n');
-
-const quickAnswers = [
-  {
-    q: 'Who is behind Dean Studio?',
-    a: `Dean is an AI-native UI/UX designer, frontend developer and creative designer who ships design straight into production code without handoffs. He also speaks, presents and teaches on Web3 and blockchain topics.`,
-  },
-  {
-    q: 'What services does Dean Studio offer?',
-    a: `UI/UX design, frontend development, creative design, design systems, Web3 product design, landing pages and dapp prototyping.`,
-  },
-  {
-    q: 'How does Dean use AI in design and frontend builds?',
-    a: `${DEAN.workflow.intro} Steps: ${DEAN.workflow.steps.map((s) => s.title).join(' > ')}. Before writing code, Dean briefs AI agents (Claude, Codex or Antigravity) with skills.md files, sets up design tokens and systems first, directs motion and micro-interactions, and iterates through working prototypes. "${DEAN.workflow.closing}"`,
-  },
-  {
-    q: 'What Web3 and AI projects has Dean shipped?',
-    a: `${works.length} portfolio works across Web3, DeFi, AI and corporate sites, including ${works
-      .slice(0, SELECTED)
-      .map((p) => `${p.title} (${p.category})`)
-      .join(', ')}, plus ${works
-      .slice(SELECTED)
-      .map((p) => p.title)
-      .join(', ')}.`,
-  },
-  {
-    q: 'What languages does Dean speak and what speaking work has he done?',
-    a: `Dean speaks ${DEAN.languages.join(', ')} and has spoken, hosted or presented at ${data.events.length} events across Malaysia, China and Indonesia, including the Selangor AI & Semiconductor Summit 2026, ENI DeFi Week World Tour (Changsha), Web3 + RWA Global Infrastructure Summit (Hangzhou) and Monster GameFi Soft Launch (Bali).`,
-  },
-];
 
 const full = `# Dean Studio, in full
 
@@ -281,12 +351,13 @@ ${works
     (p) => `### ${p.title} (${p.kind})
 - Category: ${p.category}
 - Status: ${p.status}
-- Live: ${p.link}${p.original ? `\n- Production app: ${p.original.link}` : ''}
+- Live: ${p.link}
+- Case study: ${SITE}#/work/${p.id}${p.original ? `\n- Production app: ${p.original.link}` : ''}
 - Roles: ${p.roles.join(', ')}${p.tools.length ? `\n- Tools: ${p.tools.join(', ')}` : ''}
 - Tech stack: ${p.stack.join(', ')}${p.chain ? `\n- Network: ${p.chain.name}` : ''}
-- Process: ${p.flow.steps.join(' > ')}${p.flagship ? NL + '- Flagship project' : ''}
+- Process: ${(p.flow?.steps ?? []).join(' > ')}${p.flagship ? NL + '- Flagship project' : ''}
 ${p.description}
-${p.story.map((x) => `${x.label}: ${x.text}`).join(NL)}`,
+${(p.highlights?.length ? p.highlights.map((h) => `${h.title}: ${h.text}`) : (p.story ?? []).map((x) => `${x.label}: ${x.text}`)).join(NL)}`,
   )
   .join('\n\n')}
 

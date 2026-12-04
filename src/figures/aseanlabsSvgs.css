@@ -1,0 +1,130 @@
+/* ASEAN Labs 5-emblem live vector strip (verbatim SVGs and motion rules from aseanlabs.io).
+   Solid brand yellow ground (#f4bf4b) with no texture, per Dean's specification. */
+.al-svg-strip {
+  --al-yellow: #f4bf4b;
+  --al-ink: #171914;
+  --al-cyan: #00e5ff;
+  --al-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --al-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --al-mono: 'Courier New', var(--font-mono), monospace;
+  --al-font: Helvetica, Arial, sans-serif;
+  background: var(--al-yellow);
+  color: var(--al-ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.al-svg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgb(23 25 20 / 0.16);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.al-svg-bar span:last-child {
+  opacity: 0.72;
+}
+
+.al-svg-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(23 25 20 / 0.3) transparent;
+}
+
+.al-svg-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(172px, 1fr));
+  min-width: 860px;
+}
+
+.al-svg-cell {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px 16px 22px;
+  border-left: 1px solid rgb(23 25 20 / 0.16);
+}
+.al-svg-cell:first-child {
+  border-left: 0;
+}
+
+.al-svg-box {
+  width: clamp(118px, 11vw, 148px);
+  height: clamp(118px, 11vw, 148px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.al-svg-box > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.al-svg-cap {
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font: 600 11px/1.35 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--al-ink);
+}
+.al-svg-sub {
+  display: block;
+  margin-top: 2px;
+  font-weight: 500;
+  opacity: 0.68;
+}
+
+/* ---------- verbatim SVG classes and keyframes from aseanlabs.io ---------- */
+.al-svg-strip .al-art-ink { color: var(--al-ink); }
+.al-svg-strip .al-art-inverse { color: var(--al-yellow); }
+.al-svg-strip .al-art-label { font: 500 11px var(--al-mono); letter-spacing: 0.08em; fill: currentColor; }
+.al-svg-strip .al-network-mark { font: 600 26px var(--al-font); letter-spacing: 0.1em; fill: var(--al-yellow); }
+
+.al-svg-strip .al-spin,
+.al-svg-strip .al-spin-rev { transform-box: fill-box; transform-origin: center; }
+.al-svg-strip .al-ripple,
+.al-svg-strip .al-radar-pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.al-svg-strip .al-motif-draw { stroke-dasharray: 100; }
+.al-svg-strip .al-motif-flip { transform-box: view-box; transform-origin: 120px 120px; }
+.al-svg-strip .al-motif-sway { transform-box: view-box; transform-origin: 120px 12px; }
+
+.al-svg-strip .al-spin { animation: al-orbit-turn 40s linear infinite; }
+.al-svg-strip .al-spin-rev { animation: al-orbit-turn 56s linear infinite reverse; }
+.al-svg-strip .al-ripple { animation: al-ripple 3.6s var(--al-ease) infinite; }
+.al-svg-strip .al-radar-pulse { animation: al-radar-pulse 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.al-svg-strip .al-motif-draw { animation: al-draw 4.8s linear infinite; }
+.al-svg-strip .al-motif-flip { animation: al-flip 4.8s var(--al-ease-in-out) infinite; }
+.al-svg-strip .al-motif-sway { animation: al-sway 3.2s var(--al-ease-in-out) infinite alternate; }
+
+@keyframes al-orbit-turn { to { transform: rotate(1turn); } }
+@keyframes al-ripple { 0% { transform: scale(1); opacity: 0.7; } to { transform: scale(1.86); opacity: 0; } }
+@keyframes al-radar-pulse { 0% { transform: scale(1); opacity: 0.55; } to { transform: scale(3.58); opacity: 0; } }
+@keyframes al-draw { 0% { stroke-dashoffset: 100; } 80%, to { stroke-dashoffset: 0; } }
+@keyframes al-flip { 0%, 80% { transform: none; } to { transform: rotate(180deg); } }
+@keyframes al-sway { 0% { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+.al-svg-strip.is-paused *,
+html.motion-off .al-svg-strip * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-svg-strip * { animation: none !important; }
+  .al-svg-strip .al-radar-pulse,
+  .al-svg-strip .al-ripple { display: none; }
+}

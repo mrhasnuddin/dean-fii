@@ -2,9 +2,31 @@
 // data.ts overrides). Facts only: see REVAMP-HANDOFF.md for what must not be invented.
 import data from './portfolio.json';
 
+export type HighlightItem = {
+  id: string;
+  tag: string;
+  title: string;
+  text: string;
+  motion?: string;
+  image?: string;
+  canvas?: string;
+};
+
+/** Canonical project types (docs/design-tokens.md): single source of truth across device rows, detail pages, List view groups and SEO. */
+export const PROJECT_CATEGORIES = ['Landing Page', 'Web App', 'Dapp', 'Website'] as const;
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+export const PROJECT_CATEGORY_PLURALS: Record<ProjectCategory, string> = {
+  'Landing Page': 'Landing pages',
+  'Web App': 'Web apps',
+  Dapp: 'Dapps',
+  Website: 'Websites',
+};
+
 // The fields every project has come from the data; the optional ones are written out, because a type inferred from
 // entries that each carry a different few of them would refuse an entry with another few.
-export type Project = Omit<(typeof data.projects)[number], 'motion' | 'flagship' | 'story' | 'look' | 'team'> & {
+export type Project = Omit<(typeof data.projects)[number], 'category' | 'motion' | 'flagship' | 'story' | 'look' | 'team' | 'highlights'> & {
+  /** Plain project type from the canonical design system taxonomy. */
+  category: ProjectCategory;
   /** A recorded walkthrough of the live site (public/media/motion/<id>.mp4, -sm.mp4 and -poster.webp), shown in place of the thumbnails. */
   motion?: string;
   /** Web3 products: the network it runs on (shown as a tag with the network's own logo). */
@@ -15,6 +37,8 @@ export type Project = Omit<(typeof data.projects)[number], 'motion' | 'flagship'
   flagship?: boolean;
   /** The story behind it, in the owner's words: a label and a paragraph each (the problem, the idea, how it was built). */
   story?: { label: string; text: string }[];
+  /** Focused feature/interaction spotlights (Iman-style), shown in place of the older multi-chapter story when present. */
+  highlights?: HighlightItem[];
   /** A project built by a team: its roles, with Dean's own marked `me` (highlighted, not labelled). No `team` means Dean worked on it solo. */
   team?: { role: string; me?: boolean }[];
   /** The palette and the typefaces the live site uses, as measured in the browser (shown beside "Why this look"; re-measure if the site is redesigned). */
@@ -29,9 +53,9 @@ export type SpeakingEvent = Omit<(typeof data.events)[number], 'links' | 'linksL
   linksLabel?: string;
 };
 
-export const projects: Project[] = data.projects;
+export const projects: Project[] = data.projects as Project[];
 /** The mobile apps (NARO): listed with the other works and tagged "Mobile app". */
-export const apps: Project[] = data.apps;
+export const apps: Project[] = data.apps as Project[];
 /** Every work in `rank` order. The first SELECTED_COUNT are the selected works, told in full; the rest sit on the archive cartridge (docs/works-cartridge-blueprint.md). */
 export const works: Project[] = [...projects, ...apps].sort((a, b) => a.rank - b.rank);
 export const SELECTED_COUNT = 5;
@@ -53,11 +77,16 @@ export const toolNames: Record<ToolId, string> = {
 };
 export const toolLogo = (id: string) => `/media/tool-logos/${id}.svg`;
 
-/** About › How I work (the workflow figure's steps). */
+/** About › How I work (the workflow canvas steps). */
 export interface WorkflowCopy {
   intro: string;
   steps: readonly { title: string; text: string; subs?: readonly { title: string; text: string }[] }[];
   closing: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
 }
 
 export const profile = {
@@ -70,28 +99,49 @@ export const profile = {
     'An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds that are easy to understand.',
     'An experienced Web3 and blockchain speaker and presenter who also teaches Web3 topics.',
   ],
-  // Dean's AI-native workflow (2026-10-15, his steps, polished): an accordion beside the instrument in About (§32).
+  // Dean's AI-native workflow synced with src/ui/workflowCanvas.ts.
   workflow: {
     intro: 'Six steps from a client’s brief to a shipped site, with AI agents doing the building.',
     steps: [
-      { title: 'Brief', text: 'I start with the client: what the site is for, who it’s for and the look they have in mind.' },
-      { title: 'Ideation', text: 'I turn the brief into a direction, with references from Pinterest, open-source libraries and marketplaces, until a design and theme fit.' },
+      { title: 'Brief', text: 'Client goals, audience, and the look and tone they have in mind.' },
       {
-        title: 'Framework',
-        text: 'Before any code, I brief the AI agent (Claude, Codex or Antigravity) on the project.',
+        title: 'Direction',
+        text: 'Turn the brief into a visual direction through context, assets, and motion.',
         subs: [
-          { title: 'Skills', text: 'I install the skills.md files the build needs, before anything else.' },
-          { title: 'Design system', text: 'The agent sets up the design system and tokens first.' },
-          { title: 'Motion', text: 'I decide the motion, interactions and micro-interactions.' },
-          { title: 'Prompting', text: 'I prompt, review and refine, and repeat until it’s right.' },
+          { title: 'Context', text: 'Visual references, open-source libraries, and UI patterns until a theme fits (Mobbin, Pinterest).' },
+          { title: 'Assets', text: 'Custom vectors, illustrations, imagery, and 3D assets built for the brand (Figma, Photoshop, Gemini).' },
+          { title: 'Motion', text: 'Scroll choreography, transitions, and tactile micro-interactions (GSAP, Motion).' },
         ],
       },
-      { title: 'Prototype', text: 'A working build comes early, on localhost or deployed to free hosting such as Vercel, GitHub Pages or Netlify.' },
-      { title: 'Iteration', text: 'Any change to ideas, design or direction happens here.' },
-      { title: 'Ship', text: 'Once the design and functionality work as intended, it’s complete and deployed for the client.' },
+      { title: 'System', text: 'Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).' },
+      { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify).' },
+      { title: 'Review', text: 'Agent self-review plus human eye-check and client refinements until it clicks.' },
+      { title: 'Ship', text: 'Approved, verified, and deployed live—no design-to-dev handoff.' },
     ],
     closing: 'AI speeds up the work. A human still steers it.',
   },
+  faq: [
+    {
+      q: 'Who is behind Dean Studio?',
+      a: 'Dean Studio is the independent practice of Dean, an AI-native UI/UX designer, frontend developer, and creative designer who ships design straight into production code without design-to-developer handoffs. Across 11 shipped projects spanning Web3, DeFi, AI, and corporate sites, Dean handles product architecture, visual direction, bespoke SVGs, 3D WebGL experiences, and live deployments end to end. Alongside studio client work, Dean is an active Web3 and blockchain speaker, host, and presenter with 9 industry appearances across Malaysia, China, and Indonesia.',
+    },
+    {
+      q: 'What services does Dean Studio offer?',
+      a: 'Dean Studio offers UI/UX design, frontend development, creative design, design systems, interactive motion engineering, landing pages, web apps, and Dapp prototyping for Web3, AI, and fintech teams. Projects are delivered solo without agency layers or handoff friction—moving from initial client brief and reference moodboards to reusable design tokens, GSAP or Three.js motion, and working Next.js or Vite builds deployed to production across Southeast Asia and worldwide.',
+    },
+    {
+      q: 'How does Dean use AI in design and frontend builds?',
+      a: 'Dean Studio follows a structured 6-step AI-native workflow: Brief, Direction, System, Prototype, Review, and Ship. During Direction, references from Mobbin and Pinterest guide custom assets (Figma, Photoshop, Gemini) and motion choreography (GSAP, Motion). Before writing application code in System, Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens and architecture. Early working builds ship quickly to preview URLs, followed by agent self-review and human eye-checking so AI speeds up execution while a human steers every decision.',
+    },
+    {
+      q: 'What Web3 and AI projects has Dean Studio shipped?',
+      a: 'Dean Studio has shipped 11 production projects organized into four clear project types: six Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, ASEAN Labs Web3 incubator in SEA, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), two Web Apps (OpenCrew talent marketplace and Stashcube, a curated builder library cataloging 200+ links across 15 categories), one wallet-connected mobile-first Dapp (NARO on BSC Testnet), and two Websites (ENI Network and multilingual Fortuna HK).',
+    },
+    {
+      q: 'What languages does Dean speak and what speaking work has he done?',
+      a: 'Dean works fluently in English, Mandarin, and Bahasa Melayu, enabling cross-border collaboration and public speaking across Asia. He has spoken, hosted, or presented at 9 blockchain, AI, and digital-economy events across three countries: Kuala Lumpur and Selangor in Malaysia (Selangor AI & Semiconductor Summit 2026, Chain of Trust, Christmas Crypto Gala, PayGo × ENI Community Night, NOVA × MEXC Builders Session, and Blockchain Evolution 2025), Changsha and Hangzhou in China (ENI DeFi Week World Tour and Web3 + RWA Global Infrastructure Summit), and Bali in Indonesia (Monster GameFi Soft Launch).',
+    },
+  ] as readonly FaqItem[],
   toolGroups: [
     { title: 'Web Design & Creative', tools: ['figma', 'photoshop'] as ToolId[] },
     { title: 'Web Development & Creative', tools: ['gemini', 'claude', 'codex'] as ToolId[] },

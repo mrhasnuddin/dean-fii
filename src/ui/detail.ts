@@ -2,6 +2,7 @@
 // full screen, to be read. The device behind it rests (main.ts pauses the 3D scene; site.css `html.detail-open`).
 import './detail.css';
 import { FLAG_SVG } from '../brand/logo';
+import { sfx } from '../audio/sfx';
 import { archiveWorks, countries, events, isApp, isArchive, profile, selectedWorks, works } from '../content/portfolio';
 import { motion } from '../motion';
 import { aboutSections, bindRail, copySwatch, esc, eventSections, hasRail, pageHtml, projectSections, statusBadge, type Sec } from './detailSections';
@@ -144,6 +145,7 @@ export function createDetail(): Detail {
   let inviteCb = () => {};
   // The live figure of the panel showing, if any (and its step chips): torn down when the panel changes or closes.
   let stopLive = () => {};
+  let stopMotion = () => {};
   let stopRail = () => {};
   let liveToken = 0;
   function stopFlow() {
@@ -178,8 +180,59 @@ export function createDetail(): Detail {
     if (t.kind !== 'project') return;
     const token = liveToken;
     const offStories = mountStories(token);
+    const liveParts: { destroy(): void }[] = [];
+    let offCanvases = false;
     let teardown = () => {};
+
+    dlg.querySelectorAll<HTMLElement>('[data-canvas]').forEach((host) => {
+      if (host.dataset.canvas !== 'aseanlabs-svgs') return;
+      import('../figures/aseanlabsSvgs')
+        .then((m) => {
+          if (offCanvases || token !== liveToken || !host.isConnected) return;
+          liveParts.push(m.mountAseanlabsSvgs(host));
+        })
+        .catch(() => {});
+    });
+
+    const slab = dlg.querySelector<HTMLElement>('.dt-slab');
+    const scroller = dlg.querySelector<HTMLElement>('.dt-scroll');
+    let slabObserver: IntersectionObserver | null = null;
+    if (slab) {
+      if ('IntersectionObserver' in window && scroller) {
+        slabObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              slab.dataset.entered = 'true';
+              slabObserver?.disconnect();
+            }
+          },
+          { root: scroller, threshold: 0.15 },
+        );
+        slabObserver.observe(slab);
+      } else {
+        slab.dataset.entered = 'true';
+      }
+      let flashTimer = 0;
+      const refreshBtn = slab.querySelector<HTMLButtonElement>('.dt-slab-refresh');
+      refreshBtn?.addEventListener('click', () => {
+        sfx.play('detent');
+        clearTimeout(flashTimer);
+        slab.dataset.flash = 'true';
+        slab.dataset.entered = 'false';
+        flashTimer = window.setTimeout(() => {
+          slab.dataset.flash = 'false';
+          slab.dataset.entered = 'true';
+        }, 125);
+      });
+      slab.querySelector<HTMLAnchorElement>('.dt-slab-medallion')?.addEventListener('click', () => {
+        sfx.play('press');
+      });
+    }
+
     stopLive = () => {
+      offCanvases = true;
+      slabObserver?.disconnect();
+      liveParts.forEach((h) => h.destroy());
       offStories();
       teardown();
     };
@@ -253,28 +306,72 @@ export function createDetail(): Detail {
     const go = el.closest<HTMLButtonElement>('[data-go]');
     if (go) navCb({ kind: go.dataset.kind as 'project' | 'event', id: go.dataset.go! });
   });
-  // The walkthrough plays unless motion is reduced or the connection is saving data (the poster shows then, and nothing
-  // downloads until Play); the button always works. Phones get the smaller file (-sm).
+  // The walkthroughs and highlight clips play when visible in the scroll container unless motion is reduced or the
+  // connection is saving data (the poster shows then, and nothing downloads until Play); each Pause/Play button works.
+  // Phones get the smaller file (-sm).
   function startMotion() {
-    const v = dlg.querySelector<HTMLVideoElement>('video.dt-main');
-    const b = dlg.querySelector<HTMLButtonElement>('.dt-pp');
-    if (!v || !b) return;
+    stopMotion();
+    const videos = [...dlg.querySelectorAll<HTMLVideoElement>('video.dt-main')];
+    if (!videos.length) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const still = motion.reduced() || conn?.saveData === true || /^(slow-)?2g$/.test(conn?.effectiveType ?? '');
-    v.src = `${v.dataset.src}${matchMedia('(max-width: 760px)').matches ? '-sm' : ''}.mp4`;
-    v.preload = still ? 'none' : 'metadata';
-    const sync = () => {
-      b.textContent = v.paused ? 'Play' : 'Pause';
-      b.setAttribute('aria-label', `${v.paused ? 'Play' : 'Pause'} the walkthrough`);
+    const sm = matchMedia('(max-width: 760px)').matches;
+    const scroller = dlg.querySelector<HTMLElement>('.dt-scroll');
+    const pausedByUser = new WeakSet<HTMLVideoElement>();
+    let observer: IntersectionObserver | null = null;
+
+    if (!still && 'IntersectionObserver' in window && scroller) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const v = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting) {
+              if (!pausedByUser.has(v)) v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          }
+        },
+        { root: scroller, threshold: 0.15 },
+      );
+    }
+
+    videos.forEach((v, idx) => {
+      const b = v.parentElement?.querySelector<HTMLButtonElement>('.dt-pp');
+      if (!b) return;
+      v.src = `${v.dataset.src}${sm ? '-sm' : ''}.mp4`;
+      v.preload = still ? 'none' : 'metadata';
+      const sync = () => {
+        b.textContent = v.paused ? 'Play' : 'Pause';
+        b.setAttribute('aria-label', `${v.paused ? 'Play' : 'Pause'} the clip`);
+      };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      b.addEventListener('click', () => {
+        if (v.paused) {
+          pausedByUser.delete(v);
+          void v.play();
+        } else {
+          pausedByUser.add(v);
+          v.pause();
+        }
+      });
+      if (observer) {
+        observer.observe(v);
+        if (idx === 0 && !still) v.play().catch(() => {});
+      } else if (!still && idx === 0) {
+        v.play().catch(() => {});
+      }
+      sync();
+    });
+
+    stopMotion = () => {
+      observer?.disconnect();
+      videos.forEach((v) => v.pause());
     };
-    v.addEventListener('play', sync);
-    v.addEventListener('pause', sync);
-    b.addEventListener('click', () => (v.paused ? void v.play() : v.pause()));
-    if (!still) v.play().catch(() => {});
-    sync();
   }
   dlg.addEventListener('close', () => {
-    dlg.querySelector('video')?.pause();
+    stopMotion();
     stopFlow();
     stopRail();
     current = null;
@@ -284,6 +381,7 @@ export function createDetail(): Detail {
   return {
     open(t) {
       current = t;
+      stopMotion();
       stopFlow();
       stopRail();
       render(t);

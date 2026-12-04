@@ -3,7 +3,7 @@
 // Same content and routes as the device: every item opens the same detail panel (#/work/:id …).
 import './listView.css';
 import { FLAG_SVG } from '../brand/logo';
-import { countries, events, isApp, profile, toolLogo, toolNames, works, type Project } from '../content/portfolio';
+import { countries, events, isApp, profile, PROJECT_CATEGORY_PLURALS, toolLogo, toolNames, works, type Project, type ProjectCategory } from '../content/portfolio';
 import { createContactCard } from './contactCard';
 import { mountHoverPeek } from './hoverPeek';
 import { mountWorkflowSection, workflowBody } from './workflowSection';
@@ -27,12 +27,12 @@ export function storeView(v: ViewMode) {
   }
 }
 
-/** The kinds of project the Works list is grouped by, in the order they are shown: each is a heading, and the `tags[0]` values that go under it. */
-const GROUPS: { title: string; tags: string[] }[] = [
-  { title: 'Landing pages', tags: ['Landing Page'] },
-  { title: 'Dapps', tags: ['Dapp Redesign', 'Dapp'] },
-  { title: 'Web apps', tags: ['Web App', 'Marketplace Site'] },
-  { title: 'Company sites', tags: ['Brand Site', 'Corporate Site'] },
+/** The kinds of project the Works list is grouped by, in the order they are shown: each is a canonical `ProjectCategory`. */
+const GROUPS: { title: string; category: ProjectCategory }[] = [
+  { title: PROJECT_CATEGORY_PLURALS['Landing Page'], category: 'Landing Page' },
+  { title: PROJECT_CATEGORY_PLURALS['Dapp'], category: 'Dapp' },
+  { title: PROJECT_CATEGORY_PLURALS['Web App'], category: 'Web App' },
+  { title: PROJECT_CATEGORY_PLURALS['Website'], category: 'Website' },
 ];
 const LAYOUT_KEY = 'dean-works-layout';
 type Layout = 'grid' | 'list';
@@ -47,11 +47,11 @@ const layoutIcon = { grid: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z', list:
 
 const statusPill = (s: string) => `<span class="lv-status" data-status="${/^live$/i.test(s) ? 'live' : 'shipped'}"><i aria-hidden="true"></i>${esc(s)}</span>`;
 
-/** One work as a card (or, in the List layout, a row). The line above the title is the kind of project (tags[0], the same as on the
-    device); the mobile app says so. */
+/** One work as a card (or, in the List layout, a row). The line above the title is the canonical project category (same as on the
+    device and in the Wallet Slab); the mobile app says so. */
 const card = (p: Project) => `<li><a href="#/work/${p.id}">${p.flagship ? `<span class="lv-flag">${FLAG_SVG}Flagship</span>` : ''}
           <img src="${p.images[0]}" alt="" loading="lazy" decoding="async" width="640" height="400">
-          <span class="lv-meta">${esc(p.tags[0])}${isApp(p.id) ? ' · Mobile app' : ''}${statusPill(p.status)}</span>
+          <span class="lv-meta">${esc(p.category)}${isApp(p.id) ? ' · Mobile app' : ''}${statusPill(p.status)}</span>
           <strong>${esc(p.title)}</strong>
           <span class="lv-sub">${esc(p.roles.join(' · '))}</span></a></li>`;
 
@@ -75,7 +75,7 @@ export function buildListView(root: HTMLElement): void {
           .map((l) => `<button type="button" data-layout="${l}" aria-pressed="${l === storedLayout()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${layoutIcon[l]}"/></svg>${l === 'grid' ? 'Grid' : 'List'}</button>`)
           .join('')}</div>
       </div>
-      ${GROUPS.map((g) => ({ g, items: works.filter((p) => g.tags.includes(p.tags[0])) }))
+      ${GROUPS.map((g) => ({ g, items: works.filter((p) => p.category === g.category) }))
         .filter(({ items }) => items.length)
         .map(({ g, items }) => `<h3 class="lv-cat">${g.title}<b>${items.length}</b></h3><ul class="lv-grid">${items.map(card).join('')}</ul>`)
         .join('')}
@@ -119,6 +119,18 @@ export function buildListView(root: HTMLElement): void {
     <section class="lv-sec lv-wf dt-wf" id="lv-how" aria-labelledby="lv-how-h">
       <h2 id="lv-how-h">How I work</h2>
       ${workflowBody(3)}
+    </section>
+
+    <section class="lv-sec lv-faq" id="lv-faq" aria-labelledby="lv-faq-h">
+      <h2 id="lv-faq-h">FAQ</h2>
+      <div class="lv-faq-list">${profile.faq
+        .map(
+          (item, i) => `<details class="lv-faq-item"${i === 0 ? ' open' : ''}>
+            <summary>${esc(item.q)}<span class="lv-faq-ind" aria-hidden="true"></span></summary>
+            <p>${esc(item.a)}</p>
+          </details>`,
+        )
+        .join('')}</div>
     </section>`;
   root.querySelector('.lv-card')!.append(createContactCard('card'));
   // Events: a thumbnail of the event follows the pointer over its row (thumbnails in public/media/peek/<id>.webp).

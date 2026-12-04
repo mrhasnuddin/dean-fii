@@ -4,7 +4,7 @@
       "id": "eni",
       "rank": 6,
       "title": "ENI Network",
-      "category": "Modular L1 Blockchain",
+      "category": "Website",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer"
@@ -40,7 +40,7 @@
         "viem"
       ],
       "tags": [
-        "Brand Site",
+        "Website",
         "L1 Network"
       ],
       "status": "Live",
@@ -109,7 +109,7 @@
       "id": "aseanlabs",
       "rank": 5,
       "title": "ASEAN Labs",
-      "category": "Web3 Execution Layer",
+      "category": "Landing Page",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -117,8 +117,7 @@
       ],
       "tools": [
         "claude",
-        "gemini",
-        "figma"
+        "gemini"
       ],
       "stack": [
         "Next.js",
@@ -132,7 +131,7 @@
       ],
       "status": "Live",
       "link": "https://aseanlabs.io/",
-      "description": "ASEAN Labs is a Web3 project incubator that helps teams build on ENI across Southeast Asia. I designed and built the site on my own, with custom vector illustrations drawn in Figma, a design system set up in code so every page stays consistent, and motion and micro-interactions throughout.",
+      "description": "ASEAN Labs is a Web3 incubator helping teams launch and scale across SEA. The team needed a landing page that stood out in marketing and clearly laid out what we build, how we qualify projects, and who sits in the SEA ecosystem. I designed and shipped the site solo, pairing a solid yellow identity with custom animated SVGs and a token system in code.",
       "flow": {
         "steps": [
           "Ideation",
@@ -150,22 +149,27 @@
       ],
       "eink": "/media/eink/aseanlabs.png",
       "motion": "/media/motion/aseanlabs",
-      "story": [
+      "highlights": [
         {
-          "label": "The problem",
-          "text": "No professional landing page. Our team lacked a professional landing page to stand out in marketing and on social media. The site also needed to set out what the team offers, how it works with projects, and which projects belong to the ENI ecosystem."
+          "id": "hero",
+          "tag": "Hero · Visual Identity",
+          "title": "Hero and brand direction",
+          "motion": "/media/motion/aseanlabs-hero",
+          "text": "Most Web3 sites default to dark backgrounds and neon glow. I anchored ASEAN Labs in solid amber yellow (#F4BF4B), black linework, and an indexed jump menu so founders can read our scope above the fold."
         },
         {
-          "label": "The idea",
-          "text": "Simple, agency-style structure. This is the website for my team, a Web3 project incubator. I kept the direction simple: 2D animated vector illustrations in solid colours, with each section structured like an agency website. The sections follow what a visitor needs to know, from the capabilities and the process to the ecosystem."
+          "id": "svgs",
+          "tag": "Motion · Vector Art",
+          "title": "Custom animated SVG system",
+          "canvas": "aseanlabs-svgs",
+          "text": "Stock icons would have made an execution partner look generic. I gave my AI agent the concept for five custom vector emblems and directed it to build and animate them in code, tying them together with the same hairline weights, flat yellow ground, and cyan signal dot across every major section."
         },
         {
-          "label": "Why this look",
-          "text": "A look that feels decisive. ASEAN Labs is an incubator whose promise is execution, so the site is built to look decisive. It has a solid yellow ground, black linework and flat vector illustrations, with no gradients or glow in the hero. Next to the dark neon pages many Web3 teams ship, it stands out in marketing and on social media, which was the gap the team had. Mono captions and a dot grid give it a builder's workshop feel, and agency-style sections keep it easy to scan."
-        },
-        {
-          "label": "How it was built",
-          "text": "Built with AI and a design system. Once the team agreed with the design direction, I moved on to development with AI. With the right skill.md files and design instructions, the AI agent executed it well. MVPs settled the look before the build, and iteration tuned it after. Some of the vectors are custom made by me in Figma, and the logos were made by our team. A design system set up in code keeps every page consistent, with motion and micro-interactions throughout."
+          "id": "cta",
+          "tag": "Micro-Interaction",
+          "title": "Primary CTA hover interaction",
+          "motion": "/media/motion/aseanlabs-cta",
+          "text": "Even the Primary CTA carries part of the brand story. When a visitor hovers over Work with us, the bottom-up ink fill and subtle arrow lift give immediate tactile feedback, setting expectations for a responsive, low-friction onboarding process."
         }
       ],
       "look": {
@@ -181,6 +185,10 @@
           {
             "name": "Shade",
             "hex": "#9c792e"
+          },
+          {
+            "name": "Signal",
+            "hex": "#00e5ff"
           }
         ],
         "type": [
@@ -194,7 +202,7 @@
       "id": "kairma",
       "rank": 1,
       "title": "Kairma",
-      "category": "AI Workforce Platform",
+      "category": "Landing Page",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -318,7 +326,7 @@
       "id": "stashcube",
       "rank": 9,
       "title": "Stashcube",
-      "category": "Curated Library",
+      "category": "Web App",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -396,7 +404,7 @@
       "id": "flowfi",
       "rank": 3,
       "title": "FlowFi",
-      "category": "Treasury Protocol",
+      "category": "Landing Page",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -477,7 +485,7 @@
       "id": "paygo",
       "rank": 8,
       "title": "PayGo",
-      "category": "Machine-Native Payments",
+      "category": "Landing Page",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -565,7 +573,7 @@
       "id": "opencrew",
       "rank": 7,
       "title": "OpenCrew",
-      "category": "Global Web3 & AI Team",
+      "category": "Web App",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -585,7 +593,7 @@
         "WebGL"
       ],
       "tags": [
-        "Marketplace Site",
+        "Web App",
         "Growth Partner"
       ],
       "status": "Shipped",
@@ -642,7 +650,7 @@
       "id": "fortuna",
       "rank": 10,
       "title": "Fortuna HK",
-      "category": "Professional Services",
+      "category": "Website",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -662,7 +670,7 @@
         "Lenis"
       ],
       "tags": [
-        "Corporate Site",
+        "Website",
         "Corporate"
       ],
       "status": "Live",
@@ -727,7 +735,7 @@
       "id": "nikola",
       "rank": 11,
       "title": "Nikola",
-      "category": "AI Coordination Layer",
+      "category": "Landing Page",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -812,7 +820,7 @@
       "id": "hevium",
       "rank": 2,
       "title": "Hevium",
-      "category": "Multi-Chain Trading Terminal",
+      "category": "Landing Page",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -1136,7 +1144,7 @@
       "id": "naro",
       "rank": 4,
       "title": "NARO",
-      "category": "On-chain Asset Launchpad",
+      "category": "Dapp",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer"
@@ -1160,8 +1168,8 @@
         "link": "https://naroradar.com/"
       },
       "tags": [
-        "Dapp Redesign",
-        "Dapp"
+        "Dapp",
+        "Mobile App"
       ],
       "status": "Shipped",
       "link": "https://naro-mu.vercel.app/",

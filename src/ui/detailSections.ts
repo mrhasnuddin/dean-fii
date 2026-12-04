@@ -4,7 +4,8 @@
 // bar. Scrolling lights the row; pressing a row scrolls. Under 1200 px the rail is a sticky strip of the same list. The first
 // sentence of a paragraph is its lead, larger; the rest is detail, quieter, so a page can be scanned.
 import './detailPage.css';
-import { isApp, toolLogo, toolNames, type Project, type SpeakingEvent, type ToolId, type profile as Profile } from '../content/portfolio';
+import { D_PATH, STAR_PATH } from '../brand/logo';
+import { isApp, toolLogo, toolNames, type HighlightItem, type Project, type SpeakingEvent, type ToolId, type profile as Profile } from '../content/portfolio';
 import { sfx } from '../audio/sfx';
 import { motion } from '../motion';
 import { copyText } from './clipboard';
@@ -126,6 +127,15 @@ function glance(p: Project) {
 }
 
 export function projectSections(p: Project, media: string, flow: string): Sec[] {
+  if (p.highlights?.length) {
+    const secs: Sec[] = [
+      { id: 'media', label: 'Preview', head: false, html: media },
+      { id: 'overview', label: 'Overview', html: `<div class="dt-ov"><div>${leadHtml(p.description)}</div>${walletSlab(p)}</div>` },
+      { id: 'highlights', label: 'Highlights', html: highlightsHtml(p) },
+    ];
+    if (p.look) secs.push({ id: 'system', label: 'Visual system', html: visualSystemHtml(p) });
+    return secs;
+  }
   const secs: Sec[] = [
     { id: 'media', label: 'Media', head: false, html: media },
     { id: 'overview', label: 'Overview', html: `<div class="dt-ov"><div>${leadHtml(p.description)}</div>${glance(p)}</div>` },
@@ -140,6 +150,122 @@ export function projectSections(p: Project, media: string, flow: string): Sec[] 
   }
   secs.push({ id: 'flow', label: 'Design flow', html: flow });
   return secs;
+}
+
+/** Dual-Surface Wallet Slab (Concept C): anodized dark bezel framing an inset e-ink spec screen, with a refresh button and brass D-star medallion. */
+function walletSlab(p: Project) {
+  const live = /^live$/i.test(p.status);
+  const team = (p.team ?? [{ role: 'Solo build' }]).map((m) => `${m.role}${m.me ? ' (me)' : ''}`).join(' · ');
+  const rows: [string, string][] = [
+    ['Role', esc(p.roles.join(' · '))],
+    ['Team', esc(team)],
+    ['Category', `${esc(p.category)}${isApp(p.id) ? ' · Mobile app' : ''}`],
+  ];
+  if (p.chain) rows.push(['Network', esc(p.chain.name)]);
+  if (p.tools.length) {
+    rows.push([
+      'Tools',
+      `<ul class="dt-slab-chips">${p.tools
+        .map((t) => `<li class="dt-slab-chip"><img src="${toolLogo(t)}" alt="" width="14" height="14"><span>${esc(toolNames[t as ToolId] ?? t)}</span></li>`)
+        .join('')}</ul>`,
+    ]);
+  }
+  rows.push(['Stack', `<ul class="dt-slab-chips">${p.stack.map((s) => `<li class="dt-slab-chip">${esc(s)}</li>`).join('')}</ul>`]);
+
+  return `<aside class="dt-slab" data-entered="false" data-flash="false" aria-label="Project specification">
+    <div class="dt-slab-top" aria-hidden="true">
+      <span class="dt-slab-grip"><i></i><i></i><i></i></span>
+      <span class="dt-slab-model">DEANFI · ${pad(p.rank)}</span>
+    </div>
+    <div class="dt-slab-screen">
+      <div class="dt-slab-sb">
+        <span class="dt-slab-state"><i class="dt-slab-bat" aria-hidden="true"></i>${esc(p.status.toUpperCase())}</span>
+      </div>
+      <dl class="dt-slab-dl">
+        ${rows.map(([k, v], i) => `<div class="dt-slab-row" style="--i:${i}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+      </dl>
+    </div>
+    <div class="dt-slab-chin">
+      <button type="button" class="dt-slab-refresh" aria-label="Refresh e-ink readout" title="Refresh readout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.5 4.5M20 20v-4.5h-4.5"/></svg>
+      </button>
+      <div class="dt-slab-brand">
+        <span class="dt-slab-led${live ? ' is-live' : ''}" aria-hidden="true"></span>
+        <span>DEAN STUDIO</span>
+      </div>
+      <a class="dt-slab-medallion" href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${esc(p.title)} (opens in a new tab)">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="${D_PATH}"/><path d="${STAR_PATH}"/></svg>
+      </a>
+    </div>
+  </aside>`;
+}
+
+function highlightMedia(h: HighlightItem) {
+  if (h.canvas) return `<div class="dt-hl-canvas" data-canvas="${esc(h.canvas)}"></div>`;
+  if (h.motion) {
+    return `<div class="dt-media dt-motion dt-hl-media">
+      <video class="dt-main" data-src="${h.motion}" poster="${h.motion}-poster.webp" muted loop playsinline preload="none" aria-label="${esc(h.title)}"></video>
+      <button type="button" class="dt-pp" aria-label="Pause ${esc(h.title)}">Pause</button>
+    </div>`;
+  }
+  if (h.image) return `<figure class="dt-plate"><img src="${h.image}" alt="${esc(h.title)}" loading="lazy" decoding="async"></figure>`;
+  return '';
+}
+
+function highlightsHtml(p: Project) {
+  return `<div class="dt-hls">${(p.highlights ?? [])
+    .map(
+      (h) => `<article class="dt-hl">
+        <header class="dt-hl-head">
+          <h4 class="dt-hl-t">${esc(h.title)}</h4>
+          <p class="dt-hl-copy">${esc(h.text)}</p>
+        </header>
+        ${highlightMedia(h)}
+      </article>`,
+    )
+    .join('')}</div>`;
+}
+
+function visualSystemHtml(p: Project) {
+  const l = p.look!;
+  const swatches = (list: { name: string; hex: string }[]) =>
+    `<ul class="dt-swatches${list.length > 4 ? ' dense' : ''}">${list
+      .map(
+        (c) =>
+          `<li><button type="button" class="dt-sw" data-hex="${c.hex}" aria-label="Copy ${esc(c.name)}, ${c.hex}"><i style="background:${c.hex}"><em class="dt-sw-tag" aria-hidden="true">Copy</em></i><b>${esc(c.name)}</b><code>${c.hex}</code></button></li>`,
+      )
+      .join('')}</ul>`;
+  const palette = l.light ? `<p class="dt-look-sub">Dark theme</p>${swatches(l.palette)}<p class="dt-look-sub">Light theme</p>${swatches(l.light)}` : swatches(l.palette);
+
+  const roles = ['Display', 'Body & UI', 'Mono & Index'] as const;
+  const samples = [
+    'We Build On-Chain Reality.',
+    'Products, communities, and on-chain growth across Southeast Asia.',
+    '01 CAPABILITIES · PROCESS · ECOSYSTEM',
+  ];
+  const specimen = l.type
+    .map((f, i) => {
+      const role = roles[i] ?? 'Accent';
+      const sample = samples[i] ?? f;
+      const cls = i === 0 ? ' is-display' : i === 2 ? ' is-mono' : ' is-body';
+      return `<li class="dt-spec-row${cls}">
+        <div class="dt-spec-meta"><span>${pad(i + 1)} · ${role}</span><b>${esc(f)}</b></div>
+        <p class="dt-spec-sample" style="--spec-font:'${esc(f)}'">${esc(sample)}</p>
+      </li>`;
+    })
+    .join('');
+
+  return `<div class="dt-sys">
+    <div class="dt-look" role="group" aria-label="Palette of ${esc(p.title)}">
+      <p class="dt-look-h">Palette</p>
+      ${palette}
+      <p class="dt-sr" role="status"></p>
+    </div>
+    <div class="dt-look dt-specimen" role="group" aria-label="Type scale of ${esc(p.title)}">
+      <p class="dt-look-h">Type scale</p>
+      <ul class="dt-spec-list">${specimen}</ul>
+    </div>
+  </div>`;
 }
 
 export function eventSections(e: SpeakingEvent, media: string): Sec[] {
