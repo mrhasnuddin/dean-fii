@@ -195,6 +195,26 @@
           "Lexend",
           "Space Grotesk",
           "Roboto Mono"
+        ],
+        "specimens": [
+          {
+            "role": "Display",
+            "font": "Lexend",
+            "sample": "We Build On-Chain Reality.",
+            "kind": "display"
+          },
+          {
+            "role": "Body & UI",
+            "font": "Space Grotesk",
+            "sample": "Products, communities, and on-chain growth across Southeast Asia.",
+            "kind": "body"
+          },
+          {
+            "role": "Mono & Index",
+            "font": "Roboto Mono",
+            "sample": "01 CAPABILITIES · PROCESS · ECOSYSTEM",
+            "kind": "mono"
+          }
         ]
       }
     },
@@ -843,7 +863,7 @@
       ],
       "status": "Live",
       "link": "https://hevium.xyz/",
-      "description": "Hevium is a non-custodial trading terminal and fair-launch launchpad running across six chains, pairing tokens with stocks and digital dollars. It brings stock pairs, 15-second fair launches, 24/7 AI agent orderflow over MCP and on-chain referral fees into one terminal at app.hevium.xyz. This was a solo project: I designed the system, built the 3D hero and interactive sections, and shipped the landing page at hevium.xyz.",
+      "description": "Hevium is a non-custodial trading terminal and fair-launch launchpad running across six chains, pairing tokens with stocks and digital dollars. Built outward from the tilted four-point star in its mark, the landing page turns stock pairs, 15-second fair launches, 24/7 MCP agent orderflow, and on-chain guarantees into an interactive Obsidian-and-mint front door for app.hevium.xyz. I designed and shipped the site solo, combining a Rapier3D physics hero, star-pixel canvases, and a unified token system.",
       "flow": {
         "steps": [
           "Ideation",
@@ -859,22 +879,34 @@
       ],
       "eink": "/media/eink/hevium.png",
       "motion": "/media/motion/hevium",
-      "story": [
+      "highlights": [
         {
-          "label": "The problem",
-          "text": "A DEX that needed a front door for marketing and reach. Hevium already had its trading terminal at app.hevium.xyz, but it needed a dedicated landing page to promote the DEX, build exposure and guide visitors into the app. The page had to explain four engines, six chains and on-chain guarantees in a clear order without losing people before they clicked Launch app."
+          "id": "hero",
+          "tag": "3D · Physics",
+          "title": "3D physics hero & star-pixel floor",
+          "motion": "/media/motion/hevium-hero",
+          "text": "Extruded 3D chain and equity tokens rest on an animated star-pixel floor built from the four-point star in Hevium's mark. Visitors can grab any physics asset, lift it into a mint glow, and drop it back onto the floor to send a live pixel ripple outward."
         },
         {
-          "label": "The idea",
-          "text": "Expanding a client logo into a star-pixel visual language. The client already had the Hevium logo prepared, so I built the rest of the brand outward from it, mixing a blockchain, Web3 and fintech feel with the pixel and ASCII aesthetic the client loved. I took the tilted four-point star from the Hevium mark and turned it into the page's core branding asset, texture and shader: it drives the hero floor, the interactive pixel canvases and the section visuals, shaped alongside references from across the web."
+          "id": "engines",
+          "tag": "Product · Architecture",
+          "title": "One terminal, four engines",
+          "motion": "/media/motion/hevium-engines",
+          "text": "Instead of overwhelming traders with four separate product pages, a sticky indexed bar moves cleanly between 01 Stocks, 02 Launch, 03 Agents, and 04 Earn inside one dark terminal stage."
         },
         {
-          "label": "Why this look",
-          "text": "Obsidian dark, with one mint accent that carries meaning. The canvas stays Obsidian (#07080B) with Carbon surfaces (#0E1117) so visitors move from the landing page into the DEX without a jarring shift. Hevium Mint (#97FBE3) and Deep Teal (#1CD8B3) are held back for primary actions, one highlighted phrase per headline and active states, while hairline rules replace drop shadows. Plus Jakarta Sans handles headlines and prose, paired with JetBrains Mono for tickers, addresses and technical labels."
+          "id": "trust",
+          "tag": "Visuals · Verification",
+          "title": "Animated trust bento",
+          "motion": "/media/motion/hevium-trust",
+          "text": "Under \"Don't trust. Verify.\", non-custodial guarantees become visible proof—pairing a live self-signed transaction feed with animated dot-matrix security and liquidity panels."
         },
         {
-          "label": "How it was built",
-          "text": "Twenty AI skills across nine stages in five days. I started by planning the page structure, user flow and 3D scene before writing code, researching reference sites and the live app in a real browser, and locking in a 60-30-10 Obsidian design system with fluid typography. From there I broke the work into a twelve-task build plan and shipped section by section with tests written before the code: extruded 3D logos with physics in the hero, custom star-pixel visuals and an animated trust bento for the sections, glass navigation and motion polish. A final audit cleared out machine-made UI habits, with plain wording and minimal code changes kept in check throughout."
+          "id": "cta",
+          "tag": "Micro-Interaction",
+          "title": "Interactive CTA coins & ripple field",
+          "motion": "/media/motion/hevium-cta",
+          "text": "Even the closing call to action rewards exploration. Surrounding chain and equity coins 3D-flip to Hevium's mark on hover, and pressing any coin triggers a mint star-pixel ripple sweeping across the full section."
         }
       ],
       "look": {
@@ -907,6 +939,26 @@
         "type": [
           "Plus Jakarta Sans",
           "JetBrains Mono"
+        ],
+        "specimens": [
+          {
+            "role": "Display",
+            "font": "Plus Jakarta Sans",
+            "sample": "The multi-chain stock & fair-launch terminal.",
+            "kind": "display"
+          },
+          {
+            "role": "Body & UI",
+            "font": "Plus Jakarta Sans",
+            "sample": "Connect, pick a chain, and trade across six mainnets.",
+            "kind": "body"
+          },
+          {
+            "role": "Mono & Index",
+            "font": "JetBrains Mono",
+            "sample": "01 STOCKS · 02 LAUNCH · 03 AGENTS · 04 EARN",
+            "kind": "mono"
+          }
         ]
       }
     }

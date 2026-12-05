@@ -12,6 +12,13 @@ export type HighlightItem = {
   canvas?: string;
 };
 
+export type TypeSpecimen = {
+  role: string;
+  font: string;
+  sample: string;
+  kind?: 'display' | 'body' | 'mono';
+};
+
 /** Canonical project types (docs/design-tokens.md): single source of truth across device rows, detail pages, List view groups and SEO. */
 export const PROJECT_CATEGORIES = ['Landing Page', 'Web App', 'Dapp', 'Website'] as const;
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
@@ -42,7 +49,12 @@ export type Project = Omit<(typeof data.projects)[number], 'category' | 'motion'
   /** A project built by a team: its roles, with Dean's own marked `me` (highlighted, not labelled). No `team` means Dean worked on it solo. */
   team?: { role: string; me?: boolean }[];
   /** The palette and the typefaces the live site uses, as measured in the browser (shown beside "Why this look"; re-measure if the site is redesigned). */
-  look?: { palette: { name: string; hex: string }[]; light?: { name: string; hex: string }[]; type: string[] }; // `light`: the light theme's palette, for a site that has both (then `palette` is the dark one)
+  look?: {
+    palette: { name: string; hex: string }[];
+    light?: { name: string; hex: string }[];
+    type: string[];
+    specimens?: TypeSpecimen[];
+  }; // `light`: the light theme's palette, for a site that has both (then `palette` is the dark one)
 };
 // The optional fields are written out, as for Project: the data types `tile` as a plain string, not the two tones.
 export type SpeakingEvent = Omit<(typeof data.events)[number], 'links' | 'linksLabel'> & {

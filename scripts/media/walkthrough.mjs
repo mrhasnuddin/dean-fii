@@ -23,8 +23,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
 const [url, id] = args.filter((a, i) => !a.startsWith('--') && !(args[i - 1] || '').startsWith('--'));
 const opt = (k, d) => (args.includes(`--${k}`) ? args[args.indexOf(`--${k}`) + 1] : d);
-const WHEEL = +opt('wheel', 0), HOLD = +opt('hold', 1500), CRF = opt('crf', '30'), CLICK = opt('click', ''), STOPS = +opt('stops', 7), GLIDE = +opt('glide', 0), SCROLL_TO = opt('scroll-to', ''), TABS = opt('tabs', '');
-const W = +opt('w', 1280), H = +opt('h', 800), FPS = +opt('fps', 24), SETTLE = +opt('wait', 3500), SHOT = opt('shot', '');
+const WHEEL = +opt('wheel', 0), HOLD = +opt('hold', 1500), HOLD_START = +opt('hold-start', 0.2), CRF = opt('crf', '30'), CLICK = opt('click', ''), STOPS = +opt('stops', 7), GLIDE = +opt('glide', 0), SCROLL_TO = opt('scroll-to', ''), TABS = opt('tabs', '');
+const W = +opt('w', 1280), H = +opt('h', 800), FPS = +opt('fps', 24), SETTLE = +opt('wait', 3500), DPR = +opt('dpr', GLIDE > 0 ? 2 : 1), SHOT = opt('shot', '');
 if (!url || !id) {
   console.error('usage: node scripts/media/walkthrough.mjs <url> <id> [--shot out.png]');
   process.exit(1);
@@ -61,7 +61,7 @@ const frames = [];
 let work = '';
 try {
   await send('Page.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: GLIDE > 0 ? 2 : 1, mobile: false });
+  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: DPR, mobile: false });
   const loaded = new Promise((r) => on('Page.loadEventFired', r));
   await send('Page.navigate', { url });
   await Promise.race([loaded, sleep(20000)]);
@@ -122,8 +122,8 @@ try {
     if (GLIDE > 0) {
       const yEnd = await evaluate(glideScript);
       const totalFrames = Math.round(GLIDE * FPS);
-      const holdStart = Math.round(0.2 * FPS);
-      const holdEnd = Math.round(0.65 * FPS);
+      const holdStart = Math.round(HOLD_START * FPS);
+      const holdEnd = Math.round(0.75 * FPS);
       const scrollFrames = Math.max(10, totalFrames - holdStart - holdEnd);
       const ramp = (t) => {
         const e = 0.06;

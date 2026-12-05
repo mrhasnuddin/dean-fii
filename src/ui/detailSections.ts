@@ -237,22 +237,34 @@ function visualSystemHtml(p: Project) {
       .join('')}</ul>`;
   const palette = l.light ? `<p class="dt-look-sub">Dark theme</p>${swatches(l.palette)}<p class="dt-look-sub">Light theme</p>${swatches(l.light)}` : swatches(l.palette);
 
-  const roles = ['Display', 'Body & UI', 'Mono & Index'] as const;
-  const samples = [
-    'We Build On-Chain Reality.',
-    'Products, communities, and on-chain growth across Southeast Asia.',
-    '01 CAPABILITIES · PROCESS · ECOSYSTEM',
+  const defaultRoles = ['Display', 'Body & UI', 'Mono & Index'] as const;
+  const defaultKinds = ['display', 'body', 'mono'] as const;
+  const defaultSamples = [
+    `${p.title} · Designed & shipped end to end.`,
+    p.description.split(/(?<=[.!?])\s+/)[0] ?? p.title,
+    `01 OVERVIEW · 02 HIGHLIGHTS · 03 VISUAL SYSTEM`,
   ];
-  const specimen = l.type
-    .map((f, i) => {
-      const role = roles[i] ?? 'Accent';
-      const sample = samples[i] ?? f;
-      const cls = i === 0 ? ' is-display' : i === 2 ? ' is-mono' : ' is-body';
-      return `<li class="dt-spec-row${cls}">
-        <div class="dt-spec-meta"><span>${pad(i + 1)} · ${role}</span><b>${esc(f)}</b></div>
-        <p class="dt-spec-sample" style="--spec-font:'${esc(f)}'">${esc(sample)}</p>
-      </li>`;
-    })
+  const specimenRows = l.specimens?.length
+    ? l.specimens.map((s, i) => ({
+        role: s.role,
+        font: s.font,
+        sample: s.sample,
+        kind: s.kind ?? defaultKinds[Math.min(i, 2)],
+      }))
+    : l.type.map((f, i) => ({
+        role: defaultRoles[i] ?? 'Accent',
+        font: f,
+        sample: defaultSamples[i] ?? f,
+        kind: defaultKinds[Math.min(i, 2)],
+      }));
+
+  const specimen = specimenRows
+    .map(
+      (s, i) => `<li class="dt-spec-row is-${s.kind}">
+        <div class="dt-spec-meta"><span>${pad(i + 1)} · ${esc(s.role)}</span><b>${esc(s.font)}</b></div>
+        <p class="dt-spec-sample" style="--spec-font:'${esc(s.font)}'">${esc(s.sample)}</p>
+      </li>`,
+    )
     .join('');
 
   return `<div class="dt-sys">
