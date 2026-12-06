@@ -16,7 +16,8 @@ export type LogoId =
   | 'motion'
   | 'vercel'
   | 'github'
-  | 'netlify';
+  | 'netlify'
+  | 'cloudflare';
 
 export interface BrandLogo {
   id: LogoId;
@@ -41,6 +42,7 @@ export const BRAND_LOGOS: Record<LogoId, BrandLogo> = {
   vercel: { id: 'vercel', name: 'Vercel', src: '/media/tool-logos/vercel.svg' },
   github: { id: 'github', name: 'GitHub', src: '/media/tool-logos/github.svg' },
   netlify: { id: 'netlify', name: 'Netlify', src: '/media/tool-logos/netlify.svg' },
+  cloudflare: { id: 'cloudflare', name: 'Cloudflare', src: '/media/tool-logos/cloudflare.svg' },
 };
 
 export type NodeId =
@@ -119,7 +121,7 @@ export const WORKFLOW_NODES: readonly WorkflowNodeSpec[] = [
     id: 'prototype',
     title: 'Prototype',
     kind: 'main',
-    logos: ['vercel', 'github', 'netlify'],
+    logos: ['vercel', 'github', 'netlify', 'cloudflare'],
     description: 'A working build comes early on localhost or a live preview URL.',
     tags: ['Prompt', 'Live preview'],
   },

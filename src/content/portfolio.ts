@@ -126,7 +126,7 @@ export const profile = {
         ],
       },
       { title: 'System', text: 'Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).' },
-      { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify).' },
+      { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify, Cloudflare).' },
       { title: 'Review', text: 'Agent self-review plus human eye-check and client refinements until it clicks.' },
       { title: 'Ship', text: 'Approved, verified, and deployed live—no design-to-dev handoff.' },
     ],
@@ -147,7 +147,7 @@ export const profile = {
     },
     {
       q: 'What Web3 and AI projects has Dean Studio shipped?',
-      a: 'Dean Studio has shipped 11 production projects organized into four clear project types: six Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, ASEAN Labs Web3 incubator in SEA, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), two Web Apps (OpenCrew talent marketplace and Stashcube, a curated builder library cataloging 200+ links across 15 categories), one wallet-connected mobile-first Dapp (NARO on BSC Testnet), and two Websites (ENI Network and multilingual Fortuna HK).',
+      a: 'Dean Studio has shipped 11 production projects organized into four clear project types: five Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), three Websites (ASEAN Labs Web3 incubator in SEA, ENI Network, and multilingual Fortuna HK), two Web Apps (Stashcube, a curated builder directory with 282 tools across 14 categories, 61 agent skills, and 23 starter packs, and OpenCrew talent marketplace), and one wallet-connected mobile-first Dapp (NARO on BSC Testnet).',
     },
     {
       q: 'What languages does Dean speak and what speaking work has he done?',

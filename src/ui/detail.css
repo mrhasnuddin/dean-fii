@@ -69,6 +69,8 @@
 .dt-status i { width: 6px; height: 6px; border-radius: 50%; flex: none; border: 1.5px solid currentColor; }
 .dt-status[data-status='live'] { color: #7ee2a8; border-color: rgb(126 226 168 / 0.32); background: rgb(126 226 168 / 0.09); }
 .dt-status[data-status='live'] i { background: #4ade80; border-color: #4ade80; }
+.dt-status[data-status='shipped'] { color: var(--champagne); border-color: rgb(228 207 159 / 0.36); background: rgb(228 207 159 / 0.1); }
+.dt-status[data-status='shipped'] i { background: var(--champagne); border-color: var(--champagne); }
 .detail h2 { margin: 10px 0 6px; font: var(--display-weight) calc(clamp(40px, 5vw, 72px) * var(--display-scale))/1 var(--font-display); letter-spacing: calc(var(--display-tracking) / 2); }
 .dt-roles { margin: 0 0 24px; color: var(--champagne); font: 500 14px/1.4 var(--font-ui); }
 

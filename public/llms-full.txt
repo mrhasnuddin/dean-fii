@@ -20,7 +20,7 @@ Six steps from a client's brief to a shipped site, with AI agents doing the buil
   - Assets: Custom vectors, illustrations, imagery, and 3D assets built for the brand (Figma, Photoshop, Gemini).
   - Motion: Scroll choreography, transitions, and tactile micro-interactions (GSAP, Motion).
 - System: Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).
-- Prototype: A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify).
+- Prototype: A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify, Cloudflare).
 - Review: Agent self-review plus human eye-check and client refinements until it clicks.
 - Ship: Approved, verified, and deployed live—no design-to-dev handoff.
 Closing principle: "AI speeds up the work. A human still steers it."
@@ -58,20 +58,20 @@ One terminal, four engines: Splitting the product into four separate pages would
 Animated trust bento: The "Don't trust. Verify." section puts non-custodial signing right on screen. A live self-signed transaction feed sits beside animated dot-matrix panels covering security and liquidity.
 Interactive CTA coins and ripple field: The closing CTA is interactive too. Hovering any chain or equity coin around the button flips it in 3D to show Hevium's mark, and pressing a coin sends a mint star-pixel ripple across the section.
 
-### FlowFi (Web)
-- Category: Landing Page
-- Status: Live
-- Live: https://www.flowfidao.com/
-- Case study: https://www.dean-fi.my/#/work/flowfi
+### Stashcube (Web)
+- Category: Web App
+- Status: Shipped
+- Live: https://stashcube.vercel.app/
+- Case study: https://www.dean-fi.my/#/work/stashcube
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
-- Tech stack: Vite, Vanilla JS, GSAP
-- Process: Ideation > Moodboard > Build > Iteration
-FlowFi is decentralized infrastructure for the institutional management of on-chain capital, built on ENI. It runs two treasuries: a Governance Treasury that sets the rules and consensus, and an Investor Treasury that grows capital through deployment and incubation. Its FF token launches through the Black Hole Launch, a fair-launch distribution. I designed and built the landing page that sets out the protocol, its tokenomics and its roadmap.
-The problem: A lot to explain on one page. The client needed a landing page that explains what FlowFi is, along with its tokenomics and roadmap. There is a lot to set out: two treasuries, and a fair-launch token distribution through the Black Hole Launch.
-The idea: Showing the flow. FlowFi needed to show its flow, so I looked for inspiration that resonates with the brand. I wanted to portray the smoothness of the project and its tokenomics, and the on-scroll trigger animation fit best: its flowing motion blends naturally with the name and carries the business flow from end to end. I proposed that direction first, then polished it and adjusted it to the client's requests. The timeline was the challenge for me, so I found a reference component for it that suits FlowFi's branding too.
-Why this look: Pale and open, not dark and neon. On-chain finance often defaults to dark and neon. FlowFi manages institutional capital, so the look is pale and open instead, with one purple accent and a confident display face, a tone that reads as calm and accountable rather than speculative. The logo's layered ribbons already suggest capital in motion, which is why the flowing on-scroll animation feels native to the brand.
-How it was built: Custom illustrations that resonate with the brand. After discussing it with the client, we agreed on a clean isometric set of assets. Using Pinterest references, I made the isometric SVGs in Figma, customised with FlowFi's branding and logos. The sections follow a clear structure down the page, so the protocol, its tokenomics and its roadmap each have a place of their own.
+- Tech stack: Next.js, React, Turbopack, Tailwind CSS, MCP
+- Process: Ideation > Moodboard > Build
+Stashcube is a curated directory for AI-native designers and builders, gathering 282 tools across 14 categories, 61 agent skills, and 23 starter packs. I conceived, designed, and built it end to end on a sharp dark grid with lime accents, pixel-cube hover states, and multi-facet inspiration filters. It also ships with a Remote MCP server and SKILL.md layer so coding agents can search and install resources directly.
+Quick-setup terminal and pixel-matrix hero: A green dithered pixel matrix frames the top of the page above an interactive quick-setup terminal. Builders can switch between Skill, MCP, and Your AI tabs across npx, pnpm, bunx, and curl to copy a ready-to-run install command right from the hero.
+Isometric pixel-cube card hover and view toggle: Hovering a resource card lifts it by two pixels, lights the border in lime (#95d914), casts a checkerboard pixel shadow, and pops a small 3D isometric cube onto the top-right corner. Every category page also switches cleanly between the five-column thumbnail grid and a dense list view.
+Multi-facet inspiration filters and visual profiles: The Website Inspiration section lets you narrow 63 references by theme (Dark, Light, Mixed) and style tags like Minimal, Editorial, or Kinetic 3D. Opening any site brings up its visual profile with extracted hex swatches, motion notes, and layout tags.
+Remote MCP server and starter packs: Stashcube works for AI coding agents as well as human browsing. The Agents page exposes ready-to-paste Remote MCP configs for Claude Code, Cursor, and Codex alongside open JSON endpoints and 23 bundled starter packs.
 
 ### NARO (Mobile app)
 - Category: Dapp
@@ -84,14 +84,14 @@ How it was built: Custom illustrations that resonate with the brand. After discu
 - Tech stack: React, Vite, Three.js, ethers.js
 - Network: BSC Testnet
 - Process: Prototype > Build > Iteration > Handover
-NARO is an AI-driven on-chain asset launchpad on BNB Smart Chain, created by UXUY and Radar DAO. This is the prototype version, built on BNB Testnet. I built the frontend mobile-first with breakpoints scaling up to desktop, covering the primary views: Swap, Mining, Data, Me and My Team. It connects to testnet wallets, and includes a test data mode for previewing every screen.
-The problem: An app already live, redesigned. The original NARO app is already live on BSC. I redesigned it mobile first, with breakpoints scaling up to a desktop version.
-The idea: A prototype on BNB Testnet. The first version is an MVP and prototype on BNB Testnet, with demo data and test transactions. It covers the primary views of the app: Swap, Mining, Data, Me and My Team. It connects to testnet wallets, and a test data mode lets every screen be previewed.
-Why this look: Near-black with one mint accent. The theme and brand assets came from the client's team: a near-black ground with one mint-green accent, the convention of trading products, where numbers need contrast and green reads as go. My part was carrying it into a layout built for the phone first, with Connect Wallet as the clear primary action and a visible BNB Testnet chip that marks the prototype as a prototype. On desktop the six destinations (Home, Swap, Mining, Data, Me and My Team) sit in a left rail.
-How it was built: Flows mapped, then built with AI. I mapped out the prototype flows, then used AI to execute the code and the BNB Testnet integration. After iterating on the interactions and test states, I handed over the build.
+NARO is an on-chain asset launchpad on BNB Smart Chain built by UXUY and Radar DAO. I redesigned and shipped this BNB Testnet prototype mobile first, scaling the layout up to a desktop sidebar across Home, Swap, Mining, Data, Me, and My Team. It connects to testnet wallets and includes a built-in Test Data mode so every screen and calculation works without live funds.
+Mobile-first layout and desktop shell: NARO was designed for phones first, with a five-tab bottom bar covering Home, Swap, Mining, Data, and Me. On wider screens, the same views open into a left navigation rail with room for the launchpad carousel and quick actions.
+Test data mode and live swap quote: Test Data mode loads simulated USDT and NARO balances so you can try the swap flow without connecting a live wallet. Tapping 50% calculates the quote after the 3% fee, expanding Quote details shows the breakdown, and flipping the pair switches to NARO sell mode with half the fee burned.
+Mining pools and holding zone: The Mining view splits pending rewards across Static (50%), Promo (30%), and Rank (20%) pools. Switching sub-tabs updates the active pool numbers and shows where your balance sits on the Mass, Best, and Anti-monopoly holding bar.
+BNB Testnet wallet connection: Connecting a wallet runs on BNB Smart Chain Testnet. Clicking Connect Wallet opens a provider picker that detects installed browser wallets alongside download links for MetaMask, Trust Wallet, Rabby, and Coinbase Wallet. Once connected on Testnet, the header switches to the active address and unlocks the Register and Activate flow.
 
 ### ASEAN Labs (Web)
-- Category: Landing Page
+- Category: Website
 - Status: Live
 - Live: https://aseanlabs.io/
 - Case study: https://www.dean-fi.my/#/work/aseanlabs
@@ -99,7 +99,7 @@ How it was built: Flows mapped, then built with AI. I mapped out the prototype f
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Tailwind CSS, WebGL
 - Process: Ideation > Moodboard > MVPs > Build > Iteration
-ASEAN Labs is a Web3 incubator helping teams launch and scale across SEA. They needed a landing page that clearly laid out what the team builds, how projects qualify, and who sits in the regional ecosystem. I designed and built the site solo around a solid yellow identity, with custom animated SVGs and design tokens wired directly in code.
+ASEAN Labs is a Web3 incubator helping teams launch and scale across SEA. They needed a website that clearly laid out what the team builds, how projects qualify, and who sits in the regional ecosystem. I designed and built the site solo around a solid yellow identity, with custom animated SVGs and design tokens wired directly in code.
 Hero and brand direction: Web3 landing pages usually go dark with neon glow. For ASEAN Labs, I went the other way with solid amber yellow (#F4BF4B) and crisp black linework. An indexed jump menu sits right in the hero so founders can scan the scope before scrolling.
 Custom animated SVG system: Stock icons would have made the site feel generic. I came up with five custom vector emblems and directed my AI agent to draw and animate them in code. All five share the same hairline strokes on flat yellow, marked by a small cyan dot.
 Primary CTA hover interaction: Hovering over Work with us fills the button with black ink from the bottom up and lifts the arrow slightly. It is a small detail, but it makes the main button feel sharp and immediate.
@@ -146,19 +146,20 @@ The idea: An interactive protocol walkthrough. The client came with the idea and
 Why this look: Speaking in developer materials. PayGo's audience is developers, so the site speaks in their materials. It has a dark ground, Inter for clarity, and JetBrains Mono for the curl and HTTP 402 snippets that make the walkthrough credible. The headline sets its last word, Settlements, in an italic serif, a small change of voice that marks where a request ends up. A violet tint gives a technical product some warmth.
 How it was built: Refined with the client, then handed over. I consulted on and refined the UI/UX and technical decisions with the client. Once we agreed on the result, I handed the site over to the client's in-house team to run.
 
-### Stashcube (Web)
-- Category: Web App
-- Status: Shipped
-- Live: https://stashcube.vercel.app/
-- Case study: https://www.dean-fi.my/#/work/stashcube
+### FlowFi (Web)
+- Category: Landing Page
+- Status: Live
+- Live: https://www.flowfidao.com/
+- Case study: https://www.dean-fi.my/#/work/flowfi
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
-- Tech stack: Next.js, React, Turbopack, Tailwind CSS
-- Process: Ideation > Moodboard > Build
-Stashcube is a curated library for AI-native designers and builders, in one searchable place. It gathers UI libraries, 3D tools, icons, fonts, inspiration and AI skills. I conceived, designed and built it end to end.
-The problem: A growing collection to sort. AI-native designers and builders depend on a kit of libraries and templates. I began by keeping mine in Notion, but as the collection grew it needed a better way to sort and categorise it.
-The idea: A library shared with the community. Stashcube started as a library of curated libraries for my own use. Most of them are open source, so I decided to share it with the community and the public. It now gathers over 200 links across 15 categories, from UI libraries and 3D tools to icons, fonts, inspiration and AI skills. Everything is sorted into categories, with a Recently added section for new finds and a My go-to stack section for my own picks.
-Why this look: Near-black, content first. A moodboard of references came first. Stashcube is a library, so the interface stays near-black and neutral and lets the content lead, with one lime accent to show what to click. I chose a partial-pixel theme for the character: a pixel texture that fades out toward the edge nods to builder culture without covering anything. A left sidebar grouped under Build, Create and Brand lets visitors move through the collection like a file explorer.
+- Tech stack: Vite, Vanilla JS, GSAP
+- Process: Ideation > Moodboard > Build > Iteration
+FlowFi is decentralized infrastructure for the institutional management of on-chain capital, built on ENI. It runs two treasuries: a Governance Treasury that sets the rules and consensus, and an Investor Treasury that grows capital through deployment and incubation. Its FF token launches through the Black Hole Launch, a fair-launch distribution. I designed and built the landing page that sets out the protocol, its tokenomics and its roadmap.
+The problem: A lot to explain on one page. The client needed a landing page that explains what FlowFi is, along with its tokenomics and roadmap. There is a lot to set out: two treasuries, and a fair-launch token distribution through the Black Hole Launch.
+The idea: Showing the flow. FlowFi needed to show its flow, so I looked for inspiration that resonates with the brand. I wanted to portray the smoothness of the project and its tokenomics, and the on-scroll trigger animation fit best: its flowing motion blends naturally with the name and carries the business flow from end to end. I proposed that direction first, then polished it and adjusted it to the client's requests. The timeline was the challenge for me, so I found a reference component for it that suits FlowFi's branding too.
+Why this look: Pale and open, not dark and neon. On-chain finance often defaults to dark and neon. FlowFi manages institutional capital, so the look is pale and open instead, with one purple accent and a confident display face, a tone that reads as calm and accountable rather than speculative. The logo's layered ribbons already suggest capital in motion, which is why the flowing on-scroll animation feels native to the brand.
+How it was built: Custom illustrations that resonate with the brand. After discussing it with the client, we agreed on a clean isometric set of assets. Using Pinterest references, I made the isometric SVGs in Figma, customised with FlowFi's branding and logos. The sections follow a clear structure down the page, so the protocol, its tokenomics and its roadmap each have a place of their own.
 
 ### Fortuna HK (Web)
 - Category: Website

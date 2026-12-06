@@ -109,7 +109,7 @@
       "id": "aseanlabs",
       "rank": 5,
       "title": "ASEAN Labs",
-      "category": "Landing Page",
+      "category": "Website",
       "roles": [
         "UI/UX Designer",
         "Frontend Developer",
@@ -126,12 +126,12 @@
         "WebGL"
       ],
       "tags": [
-        "Landing Page",
+        "Website",
         "Incubator"
       ],
       "status": "Live",
       "link": "https://aseanlabs.io/",
-      "description": "ASEAN Labs is a Web3 incubator helping teams launch and scale across SEA. They needed a landing page that clearly laid out what the team builds, how projects qualify, and who sits in the regional ecosystem. I designed and built the site solo around a solid yellow identity, with custom animated SVGs and design tokens wired directly in code.",
+      "description": "ASEAN Labs is a Web3 incubator helping teams launch and scale across SEA. They needed a website that clearly laid out what the team builds, how projects qualify, and who sits in the regional ecosystem. I designed and built the site solo around a solid yellow identity, with custom animated SVGs and design tokens wired directly in code.",
       "flow": {
         "steps": [
           "Ideation",
@@ -383,7 +383,7 @@
     },
     {
       "id": "stashcube",
-      "rank": 9,
+      "rank": 3,
       "title": "Stashcube",
       "category": "Web App",
       "roles": [
@@ -399,7 +399,8 @@
         "Next.js",
         "React",
         "Turbopack",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "MCP"
       ],
       "tags": [
         "Web App",
@@ -407,7 +408,7 @@
       ],
       "status": "Shipped",
       "link": "https://stashcube.vercel.app/",
-      "description": "Stashcube is a curated library for AI-native designers and builders, in one searchable place. It gathers UI libraries, 3D tools, icons, fonts, inspiration and AI skills. I conceived, designed and built it end to end.",
+      "description": "Stashcube is a curated directory for AI-native designers and builders, gathering 282 tools across 14 categories, 61 agent skills, and 23 starter packs. I conceived, designed, and built it end to end on a sharp dark grid with lime accents, pixel-cube hover states, and multi-facet inspiration filters. It also ships with a Remote MCP server and SKILL.md layer so coding agents can search and install resources directly.",
       "flow": {
         "steps": [
           "Ideation",
@@ -423,18 +424,34 @@
       ],
       "eink": "/media/eink/stashcube.png",
       "motion": "/media/motion/stashcube",
-      "story": [
+      "highlights": [
         {
-          "label": "The problem",
-          "text": "A growing collection to sort. AI-native designers and builders depend on a kit of libraries and templates. I began by keeping mine in Notion, but as the collection grew it needed a better way to sort and categorise it."
+          "id": "hero",
+          "tag": "Hero · Quick Setup",
+          "title": "Quick-setup terminal and pixel-matrix hero",
+          "motion": "/media/motion/stashcube-hero",
+          "text": "A green dithered pixel matrix frames the top of the page above an interactive quick-setup terminal. Builders can switch between Skill, MCP, and Your AI tabs across npx, pnpm, bunx, and curl to copy a ready-to-run install command right from the hero."
         },
         {
-          "label": "The idea",
-          "text": "A library shared with the community. Stashcube started as a library of curated libraries for my own use. Most of them are open source, so I decided to share it with the community and the public. It now gathers over 200 links across 15 categories, from UI libraries and 3D tools to icons, fonts, inspiration and AI skills. Everything is sorted into categories, with a Recently added section for new finds and a My go-to stack section for my own picks."
+          "id": "cards",
+          "tag": "Micro-Interaction · Grid",
+          "title": "Isometric pixel-cube card hover and view toggle",
+          "motion": "/media/motion/stashcube-cards",
+          "text": "Hovering a resource card lifts it by two pixels, lights the border in lime (#95d914), casts a checkerboard pixel shadow, and pops a small 3D isometric cube onto the top-right corner. Every category page also switches cleanly between the five-column thumbnail grid and a dense list view."
         },
         {
-          "label": "Why this look",
-          "text": "Near-black, content first. A moodboard of references came first. Stashcube is a library, so the interface stays near-black and neutral and lets the content lead, with one lime accent to show what to click. I chose a partial-pixel theme for the character: a pixel texture that fades out toward the edge nods to builder culture without covering anything. A left sidebar grouped under Build, Create and Brand lets visitors move through the collection like a file explorer."
+          "id": "inspo",
+          "tag": "Discovery · Visual Profile",
+          "title": "Multi-facet inspiration filters and visual profiles",
+          "motion": "/media/motion/stashcube-inspo",
+          "text": "The Website Inspiration section lets you narrow 63 references by theme (Dark, Light, Mixed) and style tags like Minimal, Editorial, or Kinetic 3D. Opening any site brings up its visual profile with extracted hex swatches, motion notes, and layout tags."
+        },
+        {
+          "id": "agents",
+          "tag": "AI · Remote MCP",
+          "title": "Remote MCP server and starter packs",
+          "motion": "/media/motion/stashcube-agents",
+          "text": "Stashcube works for AI coding agents as well as human browsing. The Agents page exposes ready-to-paste Remote MCP configs for Claude Code, Cursor, and Codex alongside open JSON endpoints and 23 bundled starter packs."
         }
       ],
       "look": {
@@ -444,8 +461,20 @@
             "hex": "#0a0a0a"
           },
           {
+            "name": "Surface",
+            "hex": "#121212"
+          },
+          {
+            "name": "Raised",
+            "hex": "#1c1c1c"
+          },
+          {
             "name": "Ink",
             "hex": "#f5f5f5"
+          },
+          {
+            "name": "Muted",
+            "hex": "#8c8c8c"
           },
           {
             "name": "Accent",
@@ -456,12 +485,32 @@
           "Bricolage Grotesque",
           "Figtree",
           "Martian Mono"
+        ],
+        "specimens": [
+          {
+            "role": "Display",
+            "font": "Bricolage Grotesque",
+            "sample": "Tools, skills & inspo for AI-native builders.",
+            "kind": "display"
+          },
+          {
+            "role": "Body & UI",
+            "font": "Figtree",
+            "sample": "282 curated tools, 61 agent skills, and 23 starter packs.",
+            "kind": "body"
+          },
+          {
+            "role": "Mono & CLI",
+            "font": "Martian Mono",
+            "sample": "NPX STASHCUBE · REMOTE MCP · 14 CATEGORIES",
+            "kind": "mono"
+          }
         ]
       }
     },
     {
       "id": "flowfi",
-      "rank": 3,
+      "rank": 9,
       "title": "FlowFi",
       "category": "Landing Page",
       "roles": [
@@ -1264,7 +1313,7 @@
       ],
       "status": "Shipped",
       "link": "https://naro-mu.vercel.app/",
-      "description": "NARO is an AI-driven on-chain asset launchpad on BNB Smart Chain, created by UXUY and Radar DAO. This is the prototype version, built on BNB Testnet. I built the frontend mobile-first with breakpoints scaling up to desktop, covering the primary views: Swap, Mining, Data, Me and My Team. It connects to testnet wallets, and includes a test data mode for previewing every screen.",
+      "description": "NARO is an on-chain asset launchpad on BNB Smart Chain built by UXUY and Radar DAO. I redesigned and shipped this BNB Testnet prototype mobile first, scaling the layout up to a desktop sidebar across Home, Swap, Mining, Data, Me, and My Team. It connects to testnet wallets and includes a built-in Test Data mode so every screen and calculation works without live funds.",
       "flow": {
         "steps": [
           "Prototype",
@@ -1281,22 +1330,34 @@
       ],
       "eink": "/media/eink/naro.png",
       "motion": "/media/motion/naro",
-      "story": [
+      "highlights": [
         {
-          "label": "The problem",
-          "text": "An app already live, redesigned. The original NARO app is already live on BSC. I redesigned it mobile first, with breakpoints scaling up to a desktop version."
+          "id": "mobile",
+          "tag": "Mobile-First · Responsive",
+          "title": "Mobile-first layout and desktop shell",
+          "motion": "/media/motion/naro-mobile",
+          "text": "NARO was designed for phones first, with a five-tab bottom bar covering Home, Swap, Mining, Data, and Me. On wider screens, the same views open into a left navigation rail with room for the launchpad carousel and quick actions."
         },
         {
-          "label": "The idea",
-          "text": "A prototype on BNB Testnet. The first version is an MVP and prototype on BNB Testnet, with demo data and test transactions. It covers the primary views of the app: Swap, Mining, Data, Me and My Team. It connects to testnet wallets, and a test data mode lets every screen be previewed."
+          "id": "swap",
+          "tag": "DeFi · Live Quote",
+          "title": "Test data mode and live swap quote",
+          "motion": "/media/motion/naro-swap",
+          "text": "Test Data mode loads simulated USDT and NARO balances so you can try the swap flow without connecting a live wallet. Tapping 50% calculates the quote after the 3% fee, expanding Quote details shows the breakdown, and flipping the pair switches to NARO sell mode with half the fee burned."
         },
         {
-          "label": "Why this look",
-          "text": "Near-black with one mint accent. The theme and brand assets came from the client's team: a near-black ground with one mint-green accent, the convention of trading products, where numbers need contrast and green reads as go. My part was carrying it into a layout built for the phone first, with Connect Wallet as the clear primary action and a visible BNB Testnet chip that marks the prototype as a prototype. On desktop the six destinations (Home, Swap, Mining, Data, Me and My Team) sit in a left rail."
+          "id": "mining",
+          "tag": "Rewards · Holding Zone",
+          "title": "Mining pools and holding zone",
+          "motion": "/media/motion/naro-mining",
+          "text": "The Mining view splits pending rewards across Static (50%), Promo (30%), and Rank (20%) pools. Switching sub-tabs updates the active pool numbers and shows where your balance sits on the Mass, Best, and Anti-monopoly holding bar."
         },
         {
-          "label": "How it was built",
-          "text": "Flows mapped, then built with AI. I mapped out the prototype flows, then used AI to execute the code and the BNB Testnet integration. After iterating on the interactions and test states, I handed over the build."
+          "id": "wallet",
+          "tag": "Web3 · BNB Testnet",
+          "title": "BNB Testnet wallet connection",
+          "motion": "/media/motion/naro-wallet",
+          "text": "Connecting a wallet runs on BNB Smart Chain Testnet. Clicking Connect Wallet opens a provider picker that detects installed browser wallets alongside download links for MetaMask, Trust Wallet, Rabby, and Coinbase Wallet. Once connected on Testnet, the header switches to the active address and unlocks the Register and Activate flow."
         }
       ],
       "look": {
@@ -1306,16 +1367,50 @@
             "hex": "#080b0a"
           },
           {
+            "name": "Surface",
+            "hex": "#0f1513"
+          },
+          {
             "name": "Ink",
             "hex": "#e8f0ec"
           },
           {
-            "name": "Accent",
+            "name": "Muted",
+            "hex": "#93a39b"
+          },
+          {
+            "name": "Brand",
+            "hex": "#01fea3"
+          },
+          {
+            "name": "Hover",
             "hex": "#7dffcb"
           }
         ],
         "type": [
-          "Noto Sans SC"
+          "Chakra Petch",
+          "Noto Sans SC",
+          "JetBrains Mono"
+        ],
+        "specimens": [
+          {
+            "role": "Display & Metrics",
+            "font": "Chakra Petch",
+            "sample": "1,240.5 NARO · 864,000,000 SUPPLY",
+            "kind": "display"
+          },
+          {
+            "role": "Body & UI",
+            "font": "Noto Sans SC",
+            "sample": "Mobile-first launchpad prototype on BNB Testnet.",
+            "kind": "body"
+          },
+          {
+            "role": "Mono & Address",
+            "font": "JetBrains Mono",
+            "sample": "BNB TESTNET · 0x1111…1111 · SLIPPAGE 1%",
+            "kind": "mono"
+          }
         ]
       }
     }

@@ -171,6 +171,12 @@ function walletSlab(p: Project) {
     ]);
   }
   rows.push(['Stack', `<ul class="dt-slab-chips">${p.stack.map((s) => `<li class="dt-slab-chip">${esc(s)}</li>`).join('')}</ul>`]);
+  if (p.original) {
+    rows.push([
+      'Live app',
+      `<a class="dt-slab-link" href="${p.original.link}" target="_blank" rel="noopener noreferrer">${esc(p.original.title)} ${newTab}</a>`,
+    ]);
+  }
 
   return `<aside class="dt-slab" data-entered="false" data-flash="false" aria-label="Project specification">
     <div class="dt-slab-top" aria-hidden="true">

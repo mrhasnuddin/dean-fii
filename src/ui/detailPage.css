@@ -290,6 +290,16 @@
   display: block;
   object-fit: contain;
 }
+.dt-slab-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(29 28 26 / 0.35);
+  transition: text-decoration-color 160ms ease;
+}
+.dt-slab-link:hover {
+  text-decoration-color: var(--ink);
+}
 
 .dt-slab-chin {
   display: flex;
@@ -343,7 +353,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5b5e68;
+  background: var(--champagne);
+  box-shadow: 0 0 8px rgb(228 207 159 / 0.55);
 }
 .dt-slab-led.is-live {
   background: #4ade80;

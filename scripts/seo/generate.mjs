@@ -66,7 +66,7 @@ const DEAN = {
         ],
       },
       { title: 'System', text: 'Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).' },
-      { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify).' },
+      { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify, Cloudflare).' },
       { title: 'Review', text: 'Agent self-review plus human eye-check and client refinements until it clicks.' },
       { title: 'Ship', text: 'Approved, verified, and deployed live—no design-to-dev handoff.' },
     ],

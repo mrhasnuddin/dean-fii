@@ -189,6 +189,7 @@ const logoOrder: LogoId[] = [
   'vercel',
   'github',
   'netlify',
+  'cloudflare',
 ];
 
 const root = document.getElementById('lab-root')!;
