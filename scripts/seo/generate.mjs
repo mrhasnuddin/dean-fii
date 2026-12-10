@@ -1,5 +1,5 @@
 // SEO, AEO and GEO files, generated from the content so they never drift (docs/device-design.md §47, §62):
-//   index.html, between the seo markers     JSON-LD (@graph), prerendered links/bio, and full <noscript> case-study & FAQ fallback
+//   index.html, between the seo markers     JSON-LD (@graph), prerendered links/bio, and full <noscript> case-study fallback
 //   public/llms.txt, public/llms-full.txt   plain-text maps & Q&A for AI assistants and answer engines
 //   public/sitemap.xml                      the page and its key images, with today's date
 // Runs before every build (npm run build) and by hand: node scripts/seo/generate.mjs
@@ -94,7 +94,7 @@ const quickAnswers = [
   },
   {
     q: 'What Web3 and AI projects has Dean Studio shipped?',
-    a: 'Dean Studio has shipped 11 production projects organized into four clear project types: six Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, ASEAN Labs Web3 incubator in SEA, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), two Web Apps (OpenCrew talent marketplace and Stashcube, a curated builder library cataloging 200+ links across 15 categories), one wallet-connected mobile-first Dapp (NARO on BSC Testnet), and two Websites (ENI Network and multilingual Fortuna HK).',
+    a: 'Dean Studio has shipped 11 production projects organized into four clear project types: five Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), three Websites (ASEAN Labs Web3 incubator in SEA, ENI Network, and multilingual Fortuna HK), two Web Apps (Stashcube, a curated builder directory with 282 tools across 14 categories, 61 agent skills, and 23 starter packs, and OpenCrew talent marketplace), and one wallet-connected mobile-first Dapp (NARO on BSC Testnet).',
   },
   {
     q: 'What languages does Dean speak and what speaking work has he done?',
@@ -113,7 +113,7 @@ const work = (p, i) => ({
     description: p.description,
     genre: p.category,
     keywords: [...new Set([...p.tags, ...p.stack, ...(p.chain ? [p.chain.name] : [])])].join(', '),
-    image: abs(p.images[0]),
+    ...(p.images?.[0] ? { image: abs(p.images[0]) } : {}),
     creator: { '@id': SITE + '#dean' },
     ...(p.original ? { isBasedOn: p.original.link } : {}),
   },
@@ -196,19 +196,6 @@ const graph = {
       numberOfItems: data.events.length,
       itemListElement: data.events.map(eventItem),
     },
-    {
-      '@type': 'FAQPage',
-      '@id': SITE + '#faq',
-      url: SITE,
-      mainEntity: quickAnswers.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    },
   ],
 };
 
@@ -225,7 +212,10 @@ let next = marked.test(html) ? html.replace(marked, block) : html.replace(legacy
 next = replaceMarker(
   next,
   'seo:works',
-  works.map((p) => `<li><a href="#/work/${esc(p.id)}">${esc(p.title)}</a></li>`).join(''),
+  works
+    .slice(0, SELECTED)
+    .map((p) => `<li><a href="#/work/${esc(p.id)}">${esc(p.title)}</a></li>`)
+    .join(''),
 );
 next = replaceMarker(
   next,
@@ -236,11 +226,14 @@ next = replaceMarker(next, 'seo:bio', esc(DEAN.bio.join(' ')));
 
 // Rich static fallback inside <noscript> for zero-JS crawlers (zero visual impact when JS runs).
 const workSectionsHtml = works
-  .map((p) => {
+  .map((p, i) => {
     const notes = p.highlights?.length
       ? p.highlights.map((h) => `<p><strong>${esc(h.title)}:</strong> ${esc(h.text)}</p>`).join('')
       : (p.story ?? []).map((x) => `<p><strong>${esc(x.label)}:</strong> ${esc(x.text)}</p>`).join('');
-    return `<article><h3>${esc(p.title)} (${esc(p.category)}${p.kind === 'Mobile app' ? ' · Mobile app' : ''})</h3><p class="seo-meta">${esc(p.status)} · ${esc(p.roles.join(', '))} · Stack: ${esc(p.stack.join(', '))}${p.chain ? ` · Network: ${esc(p.chain.name)}` : ''}</p><p>${esc(p.description)}</p>${notes}<p><a href="${esc(p.link)}">Live site</a> · <a href="${SITE}#/work/${esc(p.id)}">Case study in Dean Studio</a></p></article>`;
+    const links = i < SELECTED
+      ? `<a href="${esc(p.link)}">Live site</a> · <a href="${SITE}#/work/${esc(p.id)}">Case study in Dean Studio</a>`
+      : `<a href="${esc(p.link)}">Live site</a>`;
+    return `<article><h3>${esc(p.title)} (${esc(p.category)}${p.kind === 'Mobile app' ? ' · Mobile app' : ''})</h3><p class="seo-meta">${esc(p.status)} · ${esc(p.roles.join(', '))} · Stack: ${esc(p.stack.join(', '))}${p.chain ? ` · Network: ${esc(p.chain.name)}` : ''}</p><p>${esc(p.description)}</p>${notes}<p>${links}</p></article>`;
   })
   .join('');
 
@@ -260,22 +253,22 @@ const eventsHtml = data.events
   )
   .join('');
 
-const faqHtml = quickAnswers.map((item) => `<article><h3>${esc(item.q)}</h3><p>${esc(item.a)}</p></article>`).join('');
-
-const fallbackHtml = `<noscript class="seo-fallback"><h1>Dean Studio — AI-Native UI/UX Design &amp; Frontend</h1><p>${esc(DEAN.bio.join(' '))}</p><h2>How Dean Works</h2><p>${esc(DEAN.workflow.intro)}</p>${workflowHtml}<h2>Works &amp; Case Studies (${works.length})</h2>${workSectionsHtml}<h2>Speaking &amp; Events (${data.events.length})</h2>${eventsHtml}<h2>Frequently Asked Questions</h2>${faqHtml}</noscript>`;
+const fallbackHtml = `<noscript class="seo-fallback"><h1>Dean Studio — AI-Native UI/UX Design &amp; Frontend</h1><p>${esc(DEAN.bio.join(' '))}</p><h2>How Dean Works</h2><p>${esc(DEAN.workflow.intro)}</p>${workflowHtml}<h2>Works &amp; Case Studies (${works.length})</h2>${workSectionsHtml}<h2>Speaking &amp; Events (${data.events.length})</h2>${eventsHtml}</noscript>`;
 
 next = replaceMarker(next, 'seo:fallback', fallbackHtml);
 if (next !== html) writeFileSync(join(ROOT, 'index.html'), next);
 
 // ---------------------------------------------------------------- llms.txt
 const NL = String.fromCharCode(10);
-const line = (p) =>
-  `- [${p.title}](${p.link}) ([Case study](${SITE}#/work/${p.id})): ${p.category}. ${p.stack.join(', ')}.${p.flagship ? ' Flagship project.' : ''}`;
-const entry = (p) =>
-  `${line(p)}${
+const line = (p, hasCaseStudy) =>
+  `- [${p.title}](${p.link})${hasCaseStudy ? ` ([Case study](${SITE}#/work/${p.id}))` : ''}: ${p.category}. ${p.stack.join(', ')}.${p.flagship ? ' Flagship project.' : ''}`;
+const entry = (p, hasCaseStudy = true) =>
+  `${line(p, hasCaseStudy)}${
     p.kind === 'Mobile app'
       ? ` Mobile app prototype on ${p.chain?.name ?? 'testnet'}${p.original ? ` (production app: ${p.original.link})` : ''}.`
-      : ''
+      : !hasCaseStudy && p.summary
+        ? ` ${p.summary}`
+        : ''
   }`;
 
 const catCounts = works.reduce((acc, p) => {
@@ -303,10 +296,10 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 - Tools: ${DEAN.tools.join(', ')}
 
 ## Selected works
-${works.slice(0, SELECTED).map(entry).join('\n')}
+${works.slice(0, SELECTED).map((p) => entry(p, true)).join('\n')}
 
-## More projects
-${works.slice(SELECTED).map(entry).join('\n')}
+## Selected archive
+${works.slice(SELECTED).map((p) => entry(p, false)).join('\n')}
 
 ## Events
 ${data.events.map((e) => `- ${e.title} (${e.place}, ${countries[e.country] ?? e.country}, ${e.role}): ${e.description.split('. ')[0]}.`).join('\n')}
@@ -348,11 +341,10 @@ Closing principle: "${DEAN.workflow.closing}"
 
 ${works
   .map(
-    (p) => `### ${p.title} (${p.kind})
+    (p, i) => `### ${p.title} (${p.kind})
 - Category: ${p.category}
 - Status: ${p.status}
-- Live: ${p.link}
-- Case study: ${SITE}#/work/${p.id}${p.original ? `\n- Production app: ${p.original.link}` : ''}
+- Live: ${p.link}${i < SELECTED ? `\n- Case study: ${SITE}#/work/${p.id}` : ''}${p.original ? `\n- Production app: ${p.original.link}` : ''}
 - Roles: ${p.roles.join(', ')}${p.tools.length ? `\n- Tools: ${p.tools.join(', ')}` : ''}
 - Tech stack: ${p.stack.join(', ')}${p.chain ? `\n- Network: ${p.chain.name}` : ''}
 - Process: ${(p.flow?.steps ?? []).join(' > ')}${p.flagship ? NL + '- Flagship project' : ''}

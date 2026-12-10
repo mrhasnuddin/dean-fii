@@ -3,7 +3,7 @@
 // Same content and routes as the device: every item opens the same detail panel (#/work/:id …).
 import './listView.css';
 import { FLAG_SVG } from '../brand/logo';
-import { countries, events, isApp, profile, PROJECT_CATEGORY_PLURALS, toolLogo, toolNames, works, type Project, type ProjectCategory } from '../content/portfolio';
+import { archiveWorks, countries, events, isApp, profile, PROJECT_CATEGORY_PLURALS, selectedWorks, toolLogo, toolNames, type Project, type ProjectCategory } from '../content/portfolio';
 import { createContactCard } from './contactCard';
 import { mountHoverPeek } from './hoverPeek';
 import { mountWorkflowSection, workflowBody } from './workflowSection';
@@ -55,6 +55,15 @@ const card = (p: Project) => `<li><a href="#/work/${p.id}">${p.flagship ? `<span
           <strong>${esc(p.title)}</strong>
           <span class="lv-sub">${esc(p.roles.join(' · '))}</span></a></li>`;
 
+/** Earlier shipped work rendered as a compact, external-link-only index without legacy detail pages. */
+const archiveRow = (p: Project) => {
+  const scope = esc(p.summary ?? p.description);
+  const head = `<span class="lv-arch-id"><strong>${esc(p.title)}</strong><span class="lv-meta">${esc(p.category)}${statusPill(p.status)}</span></span><span class="lv-arch-scope">${scope}</span>`;
+  return p.link
+    ? `<li><a class="lv-arch-row" data-peek="${esc(p.id)}" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${head}<span class="lv-arch-ext" aria-hidden="true">Visit ↗</span><span class="sr"> (opens in a new tab)</span></a></li>`
+    : `<li><div class="lv-arch-row is-static" data-peek="${esc(p.id)}">${head}<span class="lv-arch-ext" aria-hidden="true">—</span></div></li>`;
+};
+
 /** Fills the list view container once (images load lazily, only when the view is shown). */
 export function buildListView(root: HTMLElement): void {
   if (root.childElementCount) return;
@@ -75,10 +84,15 @@ export function buildListView(root: HTMLElement): void {
           .map((l) => `<button type="button" data-layout="${l}" aria-pressed="${l === storedLayout()}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${layoutIcon[l]}"/></svg>${l === 'grid' ? 'Grid' : 'List'}</button>`)
           .join('')}</div>
       </div>
-      ${GROUPS.map((g) => ({ g, items: works.filter((p) => p.category === g.category) }))
+      ${GROUPS.map((g) => ({ g, items: selectedWorks.filter((p) => p.category === g.category) }))
         .filter(({ items }) => items.length)
         .map(({ g, items }) => `<h3 class="lv-cat">${g.title}<b>${items.length}</b></h3><ul class="lv-grid">${items.map(card).join('')}</ul>`)
         .join('')}
+      <div class="lv-archive" id="lv-archive">
+        <h3 class="lv-cat lv-archive-h">Selected archive<b>${archiveWorks.length}</b></h3>
+        <p class="lv-archive-note">Earlier shipped client and ecosystem work. Opens live sites directly.</p>
+        <ul class="lv-arch-rows">${archiveWorks.map(archiveRow).join('')}</ul>
+      </div>
     </section>
 
     <section class="lv-sec" id="lv-chronicle" aria-labelledby="lv-chronicle-h">
@@ -119,21 +133,10 @@ export function buildListView(root: HTMLElement): void {
     <section class="lv-sec lv-wf dt-wf" id="lv-how" aria-labelledby="lv-how-h">
       <h2 id="lv-how-h">How I work</h2>
       ${workflowBody(3)}
-    </section>
-
-    <section class="lv-sec lv-faq" id="lv-faq" aria-labelledby="lv-faq-h">
-      <h2 id="lv-faq-h">FAQ</h2>
-      <div class="lv-faq-list">${profile.faq
-        .map(
-          (item, i) => `<details class="lv-faq-item"${i === 0 ? ' open' : ''}>
-            <summary>${esc(item.q)}<span class="lv-faq-ind" aria-hidden="true"></span></summary>
-            <p>${esc(item.a)}</p>
-          </details>`,
-        )
-        .join('')}</div>
     </section>`;
   root.querySelector('.lv-card')!.append(createContactCard('card'));
-  // Events: a thumbnail of the event follows the pointer over its row (thumbnails in public/media/peek/<id>.webp).
+  // Archive works & Events: a thumbnail follows the pointer over each row (thumbnails in public/media/peek/<id>.webp).
+  mountHoverPeek(root, root.querySelector<HTMLElement>('.lv-arch-rows')!, (id) => `/media/peek/${id}.webp`);
   mountHoverPeek(root, root.querySelector<HTMLElement>('.lv-rows')!, (id) => `/media/peek/${id}.webp`);
   // The workflow figure stays mounted with the list; it sleeps whenever the list is hidden or scrolled away.
   // Works: Grid or List, remembered for the next visit.

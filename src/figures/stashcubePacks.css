@@ -1,0 +1,145 @@
+/* Stashcube 3x3 live Bayer ordered-dither skill pack covers.
+   Built on Stashcube's native tokens (#0a0a0a ground, #121212 card, #2a2a2a hairline, #95d914 lime). */
+.sc-packs-stage {
+  --sc-ground: #0a0a0a;
+  --sc-card: #121212;
+  --sc-border: #2a2a2a;
+  --sc-ink: #f5f5f5;
+  --sc-muted: #9b9b9b;
+  --sc-lime: #95d914;
+  background: var(--sc-ground);
+  color: var(--sc-ink);
+  border: 1px solid var(--sc-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sc-packs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--sc-border);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sc-ink);
+}
+.sc-packs-bar span:last-child {
+  color: var(--sc-lime);
+}
+
+.sc-packs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  background:
+    radial-gradient(rgb(245 245 245 / 0.08) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--sc-ground);
+}
+
+@media (max-width: 760px) {
+  .sc-packs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .sc-packs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sc-pack-card {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-card);
+  color: inherit;
+  cursor: default;
+  transition: transform 90ms steps(2, end), border-color 90ms steps(2, end);
+}
+
+.sc-pack-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-ground);
+  overflow: hidden;
+}
+
+.sc-pack-cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Stashcube 6px corner ticks */
+.sc-pack-cover .sc-c {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #404040;
+  z-index: 2;
+  transition: background-color 90ms steps(2, end);
+}
+.sc-pack-cover .sc-tl { top: -1px; left: -1px; }
+.sc-pack-cover .sc-tr { top: -1px; right: -1px; }
+.sc-pack-cover .sc-bl { bottom: -1px; left: -1px; }
+.sc-pack-cover .sc-br { bottom: -1px; right: -1px; }
+
+.sc-pack-scrim {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding: 26px 10px 9px;
+  background: linear-gradient(180deg, rgb(10 10 10 / 0) 0%, rgb(10 10 10 / 0.56) 52%, rgb(10 10 10 / 0.94) 100%);
+}
+
+.sc-pack-meta {
+  font: 500 9px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-pack-title {
+  font: 700 13px/1.2 var(--font-ui);
+  color: var(--sc-ink);
+  transition: color 90ms steps(2, end);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sc-pack-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--sc-lime);
+  }
+  .sc-pack-card:hover .sc-c {
+    background: var(--sc-lime);
+  }
+  .sc-pack-card:hover .sc-pack-title {
+    color: var(--sc-lime);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-pack-card,
+  .sc-pack-cover .sc-c,
+  .sc-pack-title {
+    transition: none;
+  }
+  .sc-pack-card:hover {
+    transform: none;
+  }
+}

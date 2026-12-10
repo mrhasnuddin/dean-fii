@@ -24,13 +24,13 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 - [NARO](https://naro-mu.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/naro)): Dapp. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
 - [ASEAN Labs](https://aseanlabs.io/) ([Case study](https://www.dean-fi.my/#/work/aseanlabs)): Website. Next.js, React, Tailwind CSS, WebGL.
 
-## More projects
-- [ENI Network](https://eni.top/) ([Case study](https://www.dean-fi.my/#/work/eni)): Website. Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem.
-- [OpenCrew](https://open-crew.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/opencrew)): Web App. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis, WebGL.
-- [PayGo](https://www.paygo.ac/) ([Case study](https://www.dean-fi.my/#/work/paygo)): Landing Page. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion.
-- [FlowFi](https://www.flowfidao.com/) ([Case study](https://www.dean-fi.my/#/work/flowfi)): Landing Page. Vite, Vanilla JS, GSAP.
-- [Fortuna HK](https://www.fortunahkholding.com/) ([Case study](https://www.dean-fi.my/#/work/fortuna)): Website. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis.
-- [Nikola](https://www.nikola.network/) ([Case study](https://www.dean-fi.my/#/work/nikola)): Landing Page. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion.
+## Selected archive
+- [ENI Network](https://eni.top/): Website. Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem. Early-team UI/UX and frontend pages for a modular Layer 1 blockchain.
+- [OpenCrew](https://open-crew.vercel.app/): Web App. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis, WebGL. Talent marketplace and growth partner platform for Web3 and AI teams.
+- [PayGo](https://www.paygo.ac/): Landing Page. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion. Developer landing page and interactive HTTP 402 protocol walkthrough on ENI.
+- [FlowFi](https://www.flowfidao.com/): Landing Page. Vite, Vanilla JS, GSAP. Institutional on-chain treasury landing page with scroll-driven flow and custom isometric SVGs.
+- [Fortuna HK](https://www.fortunahkholding.com/): Website. Next.js, React, Turbopack, Tailwind CSS, Framer Motion, Lenis. Multilingual corporate and private-wealth website for Hong Kong advisory services.
+- [Nikola](https://www.nikola.network/): Landing Page. React, Vite, Tailwind CSS, Three.js, React Three Fiber, GSAP, Framer Motion. Three-layer AI governance and DeFi coordination landing page on ENI.
 
 ## Events
 - Selangor AI & Semiconductor Summit 2026 (Kuala Lumpur, Malaysia, Speaker): I spoke on the Fire Stage at the Selangor AI & Semiconductor Summit 2026.

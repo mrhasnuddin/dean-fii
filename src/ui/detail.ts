@@ -3,7 +3,7 @@
 import './detail.css';
 import { FLAG_SVG } from '../brand/logo';
 import { sfx } from '../audio/sfx';
-import { archiveWorks, countries, events, isApp, isArchive, profile, selectedWorks, works } from '../content/portfolio';
+import { countries, events, isApp, profile, selectedWorks } from '../content/portfolio';
 import { motion } from '../motion';
 import { aboutSections, bindRail, copySwatch, esc, eventSections, hasRail, pageHtml, projectSections, statusBadge, type Sec } from './detailSections';
 import { mountWorkflowSection, workflowBody } from './workflowSection';
@@ -185,13 +185,21 @@ export function createDetail(): Detail {
     let teardown = () => {};
 
     dlg.querySelectorAll<HTMLElement>('[data-canvas]').forEach((host) => {
-      if (host.dataset.canvas !== 'aseanlabs-svgs') return;
-      import('../figures/aseanlabsSvgs')
-        .then((m) => {
-          if (offCanvases || token !== liveToken || !host.isConnected) return;
-          liveParts.push(m.mountAseanlabsSvgs(host));
-        })
-        .catch(() => {});
+      if (host.dataset.canvas === 'aseanlabs-svgs') {
+        import('../figures/aseanlabsSvgs')
+          .then((m) => {
+            if (offCanvases || token !== liveToken || !host.isConnected) return;
+            liveParts.push(m.mountAseanlabsSvgs(host));
+          })
+          .catch(() => {});
+      } else if (host.dataset.canvas === 'stashcube-packs') {
+        import('../figures/stashcubePacks')
+          .then((m) => {
+            if (offCanvases || token !== liveToken || !host.isConnected) return;
+            liveParts.push(m.mountStashcubePacks(host));
+          })
+          .catch(() => {});
+      }
     });
 
     const slab = dlg.querySelector<HTMLElement>('.dt-slab');
@@ -237,10 +245,11 @@ export function createDetail(): Detail {
       teardown();
     };
     const stage = dlg.querySelector<HTMLElement>('.dt-fig-stage');
-    const p = works.find((x) => x.id === t.id);
-    if (!stage || !p) return;
+    const p = selectedWorks.find((x) => x.id === t.id);
+    const flow = p?.flow;
+    if (!stage || !flow) return;
     import('../figures/flow/live')
-      .then((m) => m.mountKeypad(stage, null, p.flow))
+      .then((m) => m.mountKeypad(stage, null, flow))
       .then((h) => {
         if (token !== liveToken) return h.destroy();
         teardown = () => h.destroy();
@@ -254,9 +263,9 @@ export function createDetail(): Detail {
     let actions = '';
     let pager = '';
     if (t.kind === 'project') {
-      // Previous and Next go round the page the project is on: the selected five, or the archive.
-      const group = isArchive(t.id) ? archiveWorks : selectedWorks;
+      const group = selectedWorks;
       const i = group.findIndex((p) => p.id === t.id);
+      if (i < 0) return;
       const p = group[i];
       head = `<p class="dt-eyebrow">${p.flagship ? `<span class="dt-flag">${FLAG_SVG}Flagship</span> · ` : ''}${esc(p.category)} · ${isApp(t.id) ? 'Mobile app' : 'Project'} ${String(i + 1).padStart(2, '0')}/${String(group.length).padStart(2, '0')} ${statusBadge(p.status)}</p>
         <h2 id="detail-title">${esc(p.title)}</h2><p class="dt-roles">${p.roles.map(esc).join(' · ')}</p>`;

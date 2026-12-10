@@ -19,7 +19,7 @@ import type { VolumePill } from './scene/volumePill';
 import { createDetail, type DetailTarget } from './ui/detail';
 import type { ScreenIntent } from './ui/screen';
 import { buildListView, storeView, storedView, type ViewMode } from './ui/listView';
-import { archiveWorks, events, profile, selectedWorks, works } from './content/portfolio';
+import { events, profile, selectedWorks } from './content/portfolio';
 import { contact, emailAddress, mailtoHref, whatsappHref } from './content/contact';
 import { copyText } from './ui/clipboard';
 import { motion } from './motion';
@@ -49,11 +49,11 @@ const announce = (msg: string) => {
   lead.textContent = `${profile.bio[0]} `;
   document.querySelector('[data-bio]')!.replaceChildren(lead, profile.bio.slice(1).join(' '));
 }
-document.querySelector('[data-list="works"]')!.innerHTML = works.map((p) => `<li><a href="#/work/${p.id}">${p.title}</a></li>`).join('');
+document.querySelector('[data-list="works"]')!.innerHTML = selectedWorks.map((p) => `<li><a href="#/work/${p.id}">${p.title}</a></li>`).join('');
 {
-  // Works' copy follows the data: how many works, how many are selected.
+  // Works' copy follows the data: only the selected works live on the device screen.
   const lede = document.querySelector<HTMLElement>('[data-works-lede]');
-  if (lede) lede.textContent = `${works.length} projects: the ${selectedWorks.length} selected, then the archive.`;
+  if (lede) lede.textContent = `${selectedWorks.length} selected works across landing pages, web apps, dapps and websites.`;
 }
 document.querySelector('[data-list="chronicle"]')!.innerHTML = events.map((e) => `<li><a href="#/stage/${e.id}">${e.place}: ${e.title}</a></li>`).join('');
 
@@ -232,7 +232,7 @@ detail.onInvite(() => selectTab('contact'));
 function route() {
   const h = location.hash;
   let m: RegExpMatchArray | null;
-  if ((m = h.match(/^#\/work\/([\w-]+)$/)) && works.some((p) => p.id === m![1])) return openDetail({ kind: 'project', id: m[1] }, false);
+  if ((m = h.match(/^#\/work\/([\w-]+)$/)) && selectedWorks.some((p) => p.id === m![1])) return openDetail({ kind: 'project', id: m[1] }, false);
   if ((m = h.match(/^#\/stage\/([\w-]+)$/)) && events.some((e) => e.id === m![1])) return openDetail({ kind: 'event', id: m[1] }, false);
   if (h === '#/about' || h === '#/tools') return openDetail({ kind: 'about' }, false);
   detail.close();
@@ -394,7 +394,7 @@ function wakeDevice() {
 /** Fetches and builds the 3D engine and wires the device to the page. Resolves with the scene's first-frame promise and its entrance. */
 async function startDevice() {
   const envBytes = fetchBakedEnvironment(); // requested now, while the engine's own chunk downloads
-  const { createStage, loadBakedEnvironment, createChoreography, TABS, createControls, createContactSequence, createMemorySequence, createPower, createTips, createVolumePill, usePill } = await import('./scene/engine');
+  const { createStage, loadBakedEnvironment, createChoreography, TABS, createControls, createContactSequence, createPower, createTips, createVolumePill, usePill } = await import('./scene/engine');
   const stage = createStage(document.getElementById('webgl') as HTMLCanvasElement, document.getElementById('css3d')!, await loadBakedEnvironment(envBytes));
   // A reload (pull-to-refresh) leaves the old page's GPU memory alive while the new one starts, which iOS Safari can't always afford.
   // `persisted` pages go to the back-forward cache and come back as they were, so only a real unload frees the context.
@@ -406,7 +406,6 @@ async function startDevice() {
   const chor = createChoreography(stage, hero, consoleEl);
   const contactSeq: ContactSequence = createContactSequence(stage, chor, announce);
   const { screen } = stage;
-  const memory = createMemorySequence(stage);
   const power = createPower(stage);
   stage.onFrame((dt) => power.update(dt));
   power.onChange((plugged) => announce(plugged ? 'Charger plugged in. The device is charging.' : 'Charger unplugged. The device is on battery.'));
@@ -431,18 +430,6 @@ async function startDevice() {
     syncFocus();
   });
   syncFocus();
-  // Works is one list (docs/device-design.md §60). The archive cartridge follows the selection: it sits in the bay while an archived project
-  // is selected on Works and comes out otherwise (a deep link has it simply in). The bay is a shortcut: it jumps to the first archived
-  // project, or back to the top if the archive is already showing.
-  let instantCard = false;
-  const inArchive = () => screen.mode() === 'works' && screen.selectedIndex() >= selectedWorks.length;
-  const syncCartridge = () => (inArchive() ? memory.insert(undefined, instantCard) : memory.eject());
-  let wasArchive = false;
-  screen.onChange(() => {
-    syncCartridge();
-    if (screen.mode() === 'works' && inArchive() !== wasArchive) announce(inArchive() ? `Archive: ${archiveWorks.length} more projects.` : `${selectedWorks.length} selected projects.`);
-    wasArchive = inArchive();
-  });
   /** A tab key or softkey chooses the section. */
   const pressTab = (tab: TabId) => selectTab(tab);
   // A deep link or ✓ opens a detail: the Console behind it shows the same section and item.
@@ -450,18 +437,16 @@ async function startDevice() {
     const tab = TAB_FOR[t.kind];
     if (chor.tab() !== tab) selectTab(tab);
     if (chor.place() !== 'console' && view === 'device') scrollToEl(consoleEl, undefined, true);
-    const list = t.kind === 'project' ? works : t.kind === 'event' ? events : null;
+    const list = t.kind === 'project' ? selectedWorks : t.kind === 'event' ? events : null;
     if (list && 'id' in t) {
       const i = list.findIndex((x) => x.id === t.id);
-      instantCard = true; // a deep link: the cartridge is simply in
       if (i >= 0 && screen.mode() === tab) screen.select(i);
-      instantCard = false;
     }
   };
 
   const listLength = () => {
     const m = screen.mode();
-    return m === 'works' ? works.length : m === 'chronicle' ? events.length : 0;
+    return m === 'works' ? selectedWorks.length : m === 'chronicle' ? events.length : 0;
   };
   // Copy Dean's email (the screen's Copy key, or C on the keyboard while Email is selected): the address
   // is only joined here, on request, like the mailto link.
@@ -502,7 +487,6 @@ async function startDevice() {
   screen.onIntent(handleIntent);
   screen.onSelect(() => {
     sfx.play('detent'); // the wheel, arrow keys or a row tap: one detent per step
-    syncCartridge();
   });
 
   // Easter egg (§24): a back sticker latched open shows its site as a link pill; it heals when the wallet
@@ -547,7 +531,6 @@ async function startDevice() {
       else if (detail.isOpen()) detail.close();
       else if (chor.view.isOff()) chor.view.reset();
       else if (contactSeq.state() === 'ready') contactSeq.putAway();
-      else if (inArchive()) screen.select(0); // Back from the archive: to the top of the list, the cartridge out
     },
     // The side switch: the knob visibly slides first, then the page changes view.
     toggleView: () => {
@@ -562,26 +545,21 @@ async function startDevice() {
       music.set(on);
       sfx.set(on);
     },
-    // The bay in the bottom edge: to the first archived project (the cartridge flies in), or back to the top (it goes out).
+    // The bay in the bottom edge jumps to the Selected archive index in List view.
     toggleMemory: () => {
       sfx.play('press');
-      if (screen.mode() !== 'works') selectTab('works');
-      screen.select(inArchive() ? 0 : selectedWorks.length);
+      setView('list');
+      requestAnimationFrame(() => document.getElementById('lv-archive')?.scrollIntoView({ behavior: motion.reduced() ? 'auto' : 'smooth' }));
     },
     togglePlug: () => power.toggle(),
-    // The pinhole: reboot. The screen shows its boot mark, then the place it was; the cartridge goes out, the cable
-    // goes back in, the selected page comes back.
+    // The pinhole: reboot. The screen shows its boot mark, then the place it was; the cable goes back in.
     reset: () => {
       sfx.play('power');
       chor.view.reset();
-      memory.eject();
       power.plug();
       const back = () => screen.setMode(chor.place() === 'console' ? chor.tab() : 'hello');
       screen.setMode('boot');
-      setTimeout(() => {
-        back();
-        syncCartridge();
-      }, motion.reduced() ? 0 : 1200);
+      setTimeout(back, motion.reduced() ? 0 : 1200);
       announce('Device restarted');
     },
     view: chor.view,

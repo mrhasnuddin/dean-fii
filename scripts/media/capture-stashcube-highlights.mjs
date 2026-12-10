@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 // Record true deterministic 60.00 fps interactive highlight loops from https://stashcube.vercel.app/
 // Uses a deterministic virtual-clock controller during recording so pixel-matrix reveals,
-// 3D isometric lime pixel-cube card hovers, faceted filtering, Visual Profile pages,
-// and Remote MCP config switches render at exact 16.6667ms steps with lean file sizes.
+// 3D isometric lime pixel-cube card hovers, faceted filtering, and Visual Profile pages
+// render at exact 16.6667ms steps with lean file sizes.
 //
 // Outputs in public/media/motion/:
 //   - stashcube-hero.mp4,   stashcube-hero-sm.mp4,   stashcube-hero-poster.webp
 //   - stashcube-cards.mp4,  stashcube-cards-sm.mp4,  stashcube-cards-poster.webp
 //   - stashcube-inspo.mp4,  stashcube-inspo-sm.mp4,  stashcube-inspo-poster.webp
-//   - stashcube-agents.mp4, stashcube-agents-sm.mp4, stashcube-agents-poster.webp
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -626,81 +625,6 @@ try {
         }
       },
       265,
-    );
-  }
-
-  // ---- CLIP 4: Remote MCP & Agent Hub (/agents, 360 frames = 6.00s @ 60fps) ----
-  if (want('agents')) {
-    await openPath('/agents');
-    const agentPts = await evaluate(`(() => {
-      document.documentElement.style.scrollBehavior = 'auto';
-      const findTab = (re) => {
-        const b = [...document.querySelectorAll('main button')].find((x) => {
-          const r = x.getBoundingClientRect();
-          return r.width > 0 && r.height > 0 && re.test((x.textContent || '').trim());
-        });
-        if (!b) return null;
-        const r = b.getBoundingClientRect();
-        return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) };
-      };
-      return {
-        claude: findTab(/claude code/i),
-        cursor: findTab(/^cursor$/i),
-        codex: findTab(/^codex$/i),
-        url: findTab(/^url$/i),
-        maxY: Math.min(480, Math.max(0, document.documentElement.scrollHeight - window.innerHeight)),
-      };
-    })()`);
-    console.log('Agent hub pts:', agentPts);
-
-    const rest = { x: 1080, y: 240 };
-    await injectCursor(rest.x, rest.y);
-    await moveCursor(rest.x, rest.y);
-
-    // 360f (6.00s): Cursor -> Codex -> URL -> Claude Code -> scroll peek MCP tools -> scroll back up -> rest
-    const tabs = [
-      agentPts.cursor && { f: 18, pt: agentPts.cursor, clickF: 40 },
-      agentPts.codex && { f: 74, pt: agentPts.codex, clickF: 94 },
-      agentPts.url && { f: 128, pt: agentPts.url, clickF: 148 },
-      agentPts.claude && { f: 180, pt: agentPts.claude, clickF: 200 },
-    ].filter(Boolean);
-
-    let cur = { ...rest };
-    let from = { ...rest };
-
-    await record60fps(
-      'stashcube-agents',
-      360,
-      23,
-      async (f) => {
-        for (const t of tabs) {
-          if (f === t.f) from = { ...cur };
-          if (f >= t.f && f < t.clickF) {
-            const k = easeInOut((f - t.f) / (t.clickF - t.f));
-            cur = { x: lerp(from.x, t.pt.x, k), y: lerp(from.y, t.pt.y, k) };
-            await moveCursor(cur.x, cur.y, false);
-          } else if (f === t.clickF) {
-            await clickAt(t.pt.x, t.pt.y);
-            cur = { ...t.pt };
-          } else if (f === t.clickF + 5) {
-            await moveCursor(t.pt.x, t.pt.y, false);
-          }
-        }
-        if (f >= 224 && f <= 268) {
-          const y = lerp(0, agentPts.maxY, easeInOut((f - 224) / 44));
-          await evaluate(`window.scrollTo({ top: ${y.toFixed(1)}, behavior: 'instant' })`);
-        } else if (f >= 294 && f <= 338) {
-          const y = lerp(agentPts.maxY, 0, easeInOut((f - 294) / 44));
-          await evaluate(`window.scrollTo({ top: ${y.toFixed(1)}, behavior: 'instant' })`);
-        }
-        if (f === 320) from = { ...cur };
-        if (f >= 320 && f <= 350) {
-          const k = easeInOut((f - 320) / 30);
-          cur = { x: lerp(from.x, rest.x, k), y: lerp(from.y, rest.y, k) };
-          await moveCursor(cur.x, cur.y, false);
-        }
-      },
-      90,
     );
   }
 } finally {

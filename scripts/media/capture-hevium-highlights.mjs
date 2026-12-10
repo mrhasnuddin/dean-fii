@@ -20,7 +20,7 @@ const W = 1440;
 const H = 900;
 const FPS = 60;
 const DT_MS = 1000 / FPS;
-const CRF = '19';
+const CRF = '25';
 const onlyArg =
   process.argv.find((a) => a.startsWith('--only='))?.slice(7) ??
   (process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '');

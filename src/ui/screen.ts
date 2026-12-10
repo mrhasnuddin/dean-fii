@@ -3,15 +3,14 @@
 // change does a full refresh flash, like a real e-ink panel. `confirm()` returns what ✓ should do.
 // Idle: the Hello screen is the pixel D-star; any other screen falls back to it after IDLE_MS with
 // no input anywhere, and wakes on the next pointer move, key, wheel, scroll or touch.
-// Works is one list: the five selected projects, a separator headed ARCHIVED, then the rest (docs/device-design.md §60). The archive
-// cartridge in the bottom bay follows where the selection is (main.ts).
+// Works lists the five selected projects (the archived six live as a compact index in List view).
 // The battery icon in the status strip follows the device's battery (scene/power.ts).
 import './einkScreen.css';
 import './screen.css';
 import { FLAG_SVG as FLAG, LOGO_PATHS } from '../brand/logo';
 import { createPixelLogo } from './pixelLogo';
 import { contact, emailDisplay, whatsappDisplay } from '../content/contact';
-import { countries, events, profile, selectedWorks, toolNames, works, type Project } from '../content/portfolio';
+import { countries, events, profile, selectedWorks, toolNames } from '../content/portfolio';
 import { motion } from '../motion';
 
 export type ScreenMode = 'boot' | 'hello' | 'works' | 'chronicle' | 'about' | 'contact';
@@ -89,12 +88,7 @@ const readerGlyph = `
   <path class="ek-arc a1" d="M114 49h-8m0 0 5-5m-5 5 5 5"/>
 </svg>`;
 
-// Works' rows: every project in rank order with the separator before the first archived one. Selection counts projects only (0 to
-// works.length - 1, the order of `works`), so the separator is drawn but never selected.
-const SEP_AT = selectedWorks.length;
-type WorkRow = { project: Project; n: number } | { sep: true };
-const WORK_ROWS: WorkRow[] = works.map((project, n): WorkRow => ({ project, n }));
-WORK_ROWS.splice(SEP_AT, 0, { sep: true });
+// Works' rows: only the selected projects live on the 3D device screen.
 
 export function createScreen(): Screen {
   const el = document.createElement('div');
@@ -161,7 +155,7 @@ export function createScreen(): Screen {
   }
   wake();
 
-  const listLen = () => (current === 'works' ? works.length : current === 'chronicle' ? events.length : current === 'contact' ? CHANNELS.length : 0);
+  const listLen = () => (current === 'works' ? selectedWorks.length : current === 'chronicle' ? events.length : current === 'contact' ? CHANNELS.length : 0);
   const listKey = () => (current === 'works' || current === 'chronicle' || current === 'contact' ? current : null);
 
   function windowed<T>(items: readonly T[], sel: number): { item: T; i: number }[] {
@@ -211,16 +205,14 @@ export function createScreen(): Screen {
         break;
       case 'works': {
         const sel = index.works;
-        const p = works[sel];
-        const rowHtml = ({ item }: { item: WorkRow }) =>
-          'sep' in item
-            ? `<li class="sc-sep" aria-hidden="true"><span>Archived</span></li>`
-            : `<li data-index="${item.n}" class="${item.n === sel ? 'sel' : ''}"><span>${esc(item.project.title)}${item.project.flagship ? `${FLAG}<span class="sr"> Flagship</span>` : ''}</span><small>${esc(item.project.category)}</small></li>`;
+        const p = selectedWorks[sel];
+        const rowHtml = ({ item, i }: { item: (typeof selectedWorks)[number]; i: number }) =>
+          `<li data-index="${i}" class="${i === sel ? 'sel' : ''}"><span>${esc(item.title)}${item.flagship ? `${FLAG}<span class="sr"> Flagship</span>` : ''}</span><small>${esc(item.category)}</small></li>`;
         html = `${softkeys()}
           <section class="ek-view sc-list">
-            <figure class="sc-well"><img src="${p.eink}" alt="" draggable="false"><span class="sc-status" data-status="${/^live$/i.test(p.status) ? 'live' : 'shipped'}">${/^live$/i.test(p.status) ? '● LIVE' : '○ SHIPPED'}</span><figcaption>${esc(p.category)}</figcaption></figure>
-            <ul class="ek-list sc-rows">${windowed(WORK_ROWS, sel < SEP_AT ? sel : sel + 1).map(rowHtml).join('')}</ul></section>
-          ${footer('‹ Back', `${sel + 1} of ${works.length}`, 'Open ✓')}`;
+            <figure class="sc-well"><img src="${p.eink ?? ''}" alt="" draggable="false"><span class="sc-status" data-status="${/^live$/i.test(p.status) ? 'live' : 'shipped'}">${/^live$/i.test(p.status) ? '● LIVE' : '○ SHIPPED'}</span><figcaption>${esc(p.category)}</figcaption></figure>
+            <ul class="ek-list sc-rows">${windowed(selectedWorks, sel).map(rowHtml).join('')}</ul></section>
+          ${footer('‹ Back', `${sel + 1} of ${selectedWorks.length}`, 'Open ✓')}`;
         break;
       }
       case 'chronicle': {
@@ -270,7 +262,7 @@ export function createScreen(): Screen {
   function confirm(): ScreenIntent {
     switch (current) {
       case 'works': {
-        return { type: 'project', id: works[index.works].id };
+        return { type: 'project', id: selectedWorks[index.works].id };
       }
       case 'chronicle': return { type: 'event', id: events[index.chronicle].id };
       case 'about': return { type: 'about' };

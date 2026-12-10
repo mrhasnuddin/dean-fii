@@ -31,9 +31,15 @@ export const PROJECT_CATEGORY_PLURALS: Record<ProjectCategory, string> = {
 
 // The fields every project has come from the data; the optional ones are written out, because a type inferred from
 // entries that each carry a different few of them would refuse an entry with another few.
-export type Project = Omit<(typeof data.projects)[number], 'category' | 'motion' | 'flagship' | 'story' | 'look' | 'team' | 'highlights'> & {
+export type Project = Omit<(typeof data.projects)[number], 'category' | 'motion' | 'flagship' | 'story' | 'look' | 'team' | 'highlights' | 'eink' | 'flow' | 'summary'> & {
   /** Plain project type from the canonical design system taxonomy. */
   category: ProjectCategory;
+  /** Concise one-line scope summary used in the List view's Selected archive index. */
+  summary?: string;
+  /** E-ink thumbnail shown on the 3D device screen for selected works. */
+  eink?: string;
+  /** Design flow stages rendered in the keypad figure on full case studies. */
+  flow?: { steps: string[] };
   /** A recorded walkthrough of the live site (public/media/motion/<id>.mp4, -sm.mp4 and -poster.webp), shown in place of the thumbnails. */
   motion?: string;
   /** Web3 products: the network it runs on (shown as a tag with the network's own logo). */
@@ -96,11 +102,6 @@ export interface WorkflowCopy {
   closing: string;
 }
 
-export interface FaqItem {
-  q: string;
-  a: string;
-}
-
 export const profile = {
   name: 'Dean',
   studio: 'Dean Studio',
@@ -132,28 +133,6 @@ export const profile = {
     ],
     closing: 'AI speeds up the work. A human still steers it.',
   },
-  faq: [
-    {
-      q: 'Who is behind Dean Studio?',
-      a: 'Dean Studio is the independent practice of Dean, an AI-native UI/UX designer, frontend developer, and creative designer who ships design straight into production code without design-to-developer handoffs. Across 11 shipped projects spanning Web3, DeFi, AI, and corporate sites, Dean handles product architecture, visual direction, bespoke SVGs, 3D WebGL experiences, and live deployments end to end. Alongside studio client work, Dean is an active Web3 and blockchain speaker, host, and presenter with 9 industry appearances across Malaysia, China, and Indonesia.',
-    },
-    {
-      q: 'What services does Dean Studio offer?',
-      a: 'Dean Studio offers UI/UX design, frontend development, creative design, design systems, interactive motion engineering, landing pages, web apps, and Dapp prototyping for Web3, AI, and fintech teams. Projects are delivered solo without agency layers or handoff friction—moving from initial client brief and reference moodboards to reusable design tokens, GSAP or Three.js motion, and working Next.js or Vite builds deployed to production across Southeast Asia and worldwide.',
-    },
-    {
-      q: 'How does Dean use AI in design and frontend builds?',
-      a: 'Dean Studio follows a structured 6-step AI-native workflow: Brief, Direction, System, Prototype, Review, and Ship. During Direction, references from Mobbin and Pinterest guide custom assets (Figma, Photoshop, Gemini) and motion choreography (GSAP, Motion). Before writing application code in System, Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens and architecture. Early working builds ship quickly to preview URLs, followed by agent self-review and human eye-checking so AI speeds up execution while a human steers every decision.',
-    },
-    {
-      q: 'What Web3 and AI projects has Dean Studio shipped?',
-      a: 'Dean Studio has shipped 11 production projects organized into four clear project types: five Landing Pages (Kairma AI workforce platform, Hevium multi-chain trading terminal built in five days, FlowFi institutional DAO treasury, PayGo x402 HTTP payment gateway, and Nikola AI coordination layer), three Websites (ASEAN Labs Web3 incubator in SEA, ENI Network, and multilingual Fortuna HK), two Web Apps (Stashcube, a curated builder directory with 282 tools across 14 categories, 61 agent skills, and 23 starter packs, and OpenCrew talent marketplace), and one wallet-connected mobile-first Dapp (NARO on BSC Testnet).',
-    },
-    {
-      q: 'What languages does Dean speak and what speaking work has he done?',
-      a: 'Dean works fluently in English, Mandarin, and Bahasa Melayu, enabling cross-border collaboration and public speaking across Asia. He has spoken, hosted, or presented at 9 blockchain, AI, and digital-economy events across three countries: Kuala Lumpur and Selangor in Malaysia (Selangor AI & Semiconductor Summit 2026, Chain of Trust, Christmas Crypto Gala, PayGo × ENI Community Night, NOVA × MEXC Builders Session, and Blockchain Evolution 2025), Changsha and Hangzhou in China (ENI DeFi Week World Tour and Web3 + RWA Global Infrastructure Summit), and Bali in Indonesia (Monster GameFi Soft Launch).',
-    },
-  ] as readonly FaqItem[],
   toolGroups: [
     { title: 'Web Design & Creative', tools: ['figma', 'photoshop'] as ToolId[] },
     { title: 'Web Development & Creative', tools: ['gemini', 'claude', 'codex'] as ToolId[] },
