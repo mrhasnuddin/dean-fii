@@ -394,7 +394,7 @@ function wakeDevice() {
 /** Fetches and builds the 3D engine and wires the device to the page. Resolves with the scene's first-frame promise and its entrance. */
 async function startDevice() {
   const envBytes = fetchBakedEnvironment(); // requested now, while the engine's own chunk downloads
-  const { createStage, loadBakedEnvironment, createChoreography, TABS, createControls, createContactSequence, createPower, createTips, createVolumePill, usePill } = await import('./scene/engine');
+  const { createStage, loadBakedEnvironment, createChoreography, TABS, createControls, createContactSequence, createMemorySequence, createPower, createTips, createVolumePill, usePill } = await import('./scene/engine');
   const stage = createStage(document.getElementById('webgl') as HTMLCanvasElement, document.getElementById('css3d')!, await loadBakedEnvironment(envBytes));
   // A reload (pull-to-refresh) leaves the old page's GPU memory alive while the new one starts, which iOS Safari can't always afford.
   // `persisted` pages go to the back-forward cache and come back as they were, so only a real unload frees the context.
@@ -406,7 +406,14 @@ async function startDevice() {
   const chor = createChoreography(stage, hero, consoleEl);
   const contactSeq: ContactSequence = createContactSequence(stage, chor, announce);
   const { screen } = stage;
+  const memory = createMemorySequence(stage);
   const power = createPower(stage);
+  if (music.enabled()) memory.insert(undefined, true);
+  music.subscribe((on) => {
+    const silent = view !== 'device';
+    if (on) memory.insert(undefined, silent);
+    else memory.eject(silent);
+  });
   stage.onFrame((dt) => power.update(dt));
   power.onChange((plugged) => announce(plugged ? 'Charger plugged in. The device is charging.' : 'Charger unplugged. The device is on battery.'));
   if (import.meta.env.DEV) Object.assign(window, { __stage: stage, __chor: chor, __power: power }); // console debugging only
@@ -545,19 +552,24 @@ async function startDevice() {
       music.set(on);
       sfx.set(on);
     },
-    // The bay in the bottom edge jumps to the Selected archive index in List view.
+    // The bottom slot's music cartridge: ejects to turn background music off, snaps back in to turn it on.
     toggleMemory: () => {
-      sfx.play('press');
-      setView('list');
-      requestAnimationFrame(() => document.getElementById('lv-archive')?.scrollIntoView({ behavior: motion.reduced() ? 'auto' : 'smooth' }));
+      const next = !music.enabled();
+      music.set(next);
+      screen.toast(next ? 'MUSIC ON' : 'MUSIC OFF');
+      announce(next ? 'Music cartridge inserted. Background music on.' : 'Music cartridge ejected. Background music off.');
     },
     togglePlug: () => power.toggle(),
-    // The pinhole: reboot. The screen shows its boot mark, then the place it was; the cable goes back in.
+    // The pinhole: reboot. The screen shows its boot mark, then the place it was; the cartridge ejects and re-seats if music is on.
     reset: () => {
       sfx.play('power');
       chor.view.reset();
+      memory.eject();
       power.plug();
-      const back = () => screen.setMode(chor.place() === 'console' ? chor.tab() : 'hello');
+      const back = () => {
+        screen.setMode(chor.place() === 'console' ? chor.tab() : 'hello');
+        if (music.enabled()) memory.insert();
+      };
       screen.setMode('boot');
       setTimeout(back, motion.reduced() ? 0 : 1200);
       announce('Device restarted');

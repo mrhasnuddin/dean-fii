@@ -1,9 +1,9 @@
-// The memory card (docs/device-design.md §34), now the archive cartridge: it goes into a slot in the bottom edge
-// when the archive page opens, and comes back out when it closes. The same family as the contact card (matte
-// graphite, a printed label), but a small SD-style card: notched corner, gold contacts on its leading end, a
-// champagne label. Units: W (device body width = 1). Card space: +Y is the leading (inserted) end, +Z the front.
+// The memory card (docs/device-design.md §34), now the music cartridge: it sits in a slot in the bottom edge
+// while background music is enabled, ejecting when switched off and snapping back in when switched on. The same family
+// as the contact card (matte graphite, a printed label), but a small SD-style card: notched corner, gold contacts on
+// its leading end, a champagne label. Units: W (device body width = 1). Card space: +Y is the leading (inserted) end,
+// +Z the front.
 import * as THREE from 'three';
-import { archiveWorks } from '../content/portfolio';
 import { roundedRectShape } from './shapes';
 
 export const MEMORY = {
@@ -34,7 +34,7 @@ function cardShape(): THREE.Shape {
   return s;
 }
 
-/** The printed label: DEAN STUDIO small, ARCHIVE large, how many projects it holds; transparent around it. */
+/** The printed label: DEAN STUDIO small, LO-FI large, TAPE 01 · BGM, and a vinyl disc mark; transparent around it. */
 function labelTexture(): THREE.CanvasTexture {
   const W = 512;
   const H = 384; // 0.17 × 0.126 W
@@ -48,26 +48,38 @@ function labelTexture(): THREE.CanvasTexture {
   ctx.fill();
   ctx.fillStyle = '#1d1c1a';
   ctx.textBaseline = 'middle';
-  ctx.font = '600 30px ui-monospace, Consolas, monospace';
+  ctx.font = '600 28px ui-monospace, Consolas, monospace';
   ctx.letterSpacing = '5px';
-  ctx.fillText('DEAN STUDIO', 40, 70);
-  ctx.font = '700 84px ui-monospace, Consolas, monospace';
-  ctx.letterSpacing = '2px';
-  ctx.fillText('ARCHIVE', 40, 190);
-  // how many projects it holds, in a ring
-  ctx.beginPath();
-  ctx.arc(W - 100, H - 90, 46, 0, Math.PI * 2);
-  ctx.lineWidth = 8;
-  ctx.strokeStyle = '#1d1c1a';
-  ctx.stroke();
-  ctx.textAlign = 'center';
-  ctx.font = '700 44px ui-monospace, Consolas, monospace';
-  ctx.letterSpacing = '0px';
-  ctx.fillText(`+${archiveWorks.length}`, W - 100, H - 88);
-  ctx.textAlign = 'left';
+  ctx.fillText('DEAN STUDIO', 40, 82);
+  ctx.font = '700 92px ui-monospace, Consolas, monospace';
+  ctx.letterSpacing = '3px';
+  ctx.fillText('LO-FI', 40, 195);
   ctx.font = '500 24px ui-monospace, Consolas, monospace';
   ctx.letterSpacing = '3px';
-  ctx.fillText(`${archiveWorks.length} PROJECTS`, 40, H - 52);
+  ctx.fillText('TAPE 01 · BGM', 40, H - 52);
+  // vinyl disc emblem
+  const cx = W - 100;
+  const cy = H - 90;
+  ctx.strokeStyle = '#1d1c1a';
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 31, 0.3, 2.35);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, 31, Math.PI + 0.3, Math.PI + 2.35);
+  ctx.stroke();
+  ctx.fillStyle = '#1d1c1a';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#e3c894';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+  ctx.fill();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;

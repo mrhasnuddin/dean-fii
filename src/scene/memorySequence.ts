@@ -1,7 +1,7 @@
-// The memory card (docs/device-design.md §34), now the archive cartridge (docs/works-cartridge-blueprint.md). It comes
-// up from below the device, lines up with the slot in the bottom edge, and is pushed home (the recoil is the latch);
-// then the archive page opens. It stays in while the archive is showing; leaving the page pushes it back out on the
-// slot's spring and it drops away. The card is a child of the slot, so it turns with the wallet.
+// The memory card (docs/device-design.md §34), now the music cartridge: it comes up from below the device,
+// lines up with the slot in the bottom edge, and is pushed home (the recoil is the latch) when background
+// music turns on. Turning music off pushes it back out on the slot's spring and drops it away. The card is
+// a child of the slot, so it turns with the wallet.
 import gsap from 'gsap';
 import { MEMORY } from '../device/memoryCard';
 import type { Stage } from './stage';
@@ -12,9 +12,10 @@ export type MemoryState = 'out' | 'moving' | 'in';
 
 export interface MemorySequence {
   state(): MemoryState;
-  /** Brings the card in. `onSeat` runs the moment it is home (at once if it already is). `instant`: it is simply in (a deep link). */
+  /** Brings the card in. `onSeat` runs the moment it is home (at once if it already is). `instant`: it is simply in (initial state). */
   insert(onSeat?: () => void, instant?: boolean): void;
-  eject(): void;
+  /** Sends the card out. `instant`: snaps straight out with no sound or spring animation. */
+  eject(instant?: boolean): void;
 }
 
 // Card centre along the slot's axis (+Y = into the body): lined up with the mouth (leading end at the face),
@@ -67,9 +68,9 @@ export function createMemorySequence(stage: Stage): MemorySequence {
     }, [], '<0.06');
   }
 
-  function eject() {
+  function eject(instant = false) {
     if (state === 'out' || (state === 'moving' && card.userData.dir === 'out')) return;
-    seatCbs = []; // the page it was going to open is not wanted any more
+    seatCbs = [];
     tl?.kill();
     card.userData.dir = 'out';
     state = 'moving';
@@ -78,7 +79,7 @@ export function createMemorySequence(stage: Stage): MemorySequence {
       tl = null;
       state = 'out';
     };
-    if (motion.reduced() || !card.visible) return away();
+    if (motion.reduced() || instant || !card.visible) return away();
     sfx.play('toggle', { rate: 1.25 });
     tl = gsap.timeline({ onComplete: away });
     tl.to(card.position, { y: MOUTH + 0.03, duration: 0.3, ease: 'back.out(1.7)' }); // the slot's spring pushes it out
