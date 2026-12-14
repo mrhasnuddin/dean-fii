@@ -299,7 +299,7 @@ export function eventSections(e: SpeakingEvent, media: string): Sec[] {
         .join('')}</div>`
     : '';
   // The conclusion closes the overview, in the same section, so the page stays at two sections (no rail).
-  const concl = `<div class="dt-concl"><p class="dt-look-h">Conclusion</p><p class="dt-detail">${esc(e.conclusion)}</p></div>`;
+  const concl = `<div class="dt-concl"><h3 class="dt-ch-t">Conclusion</h3><p class="dt-detail">${esc(e.conclusion)}</p></div>`;
   return [
     { id: 'media', label: 'Media', head: false, html: media },
     { id: 'overview', label: 'Overview', html: `<div class="dt-ov${links ? '' : ' solo'}"><div>${leadHtml(e.description)}</div>${links}</div>${concl}` },

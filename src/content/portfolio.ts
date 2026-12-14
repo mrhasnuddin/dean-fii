@@ -114,7 +114,7 @@ export const profile = {
   ],
   // Dean's AI-native workflow synced with src/ui/workflowCanvas.ts.
   workflow: {
-    intro: 'Six steps from a client’s brief to a shipped site, with AI agents doing the building.',
+    intro: 'From client brief to production handoff or live launch, with AI agents doing the building.',
     steps: [
       { title: 'Brief', text: 'Client goals, audience, and the look and tone they have in mind.' },
       {
@@ -128,8 +128,11 @@ export const profile = {
       },
       { title: 'System', text: 'Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).' },
       { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify, Cloudflare).' },
-      { title: 'Review', text: 'Agent self-review plus human eye-check and client refinements until it clicks.' },
-      { title: 'Ship', text: 'Approved, verified, and deployed live—no design-to-dev handoff.' },
+      { title: 'Review', text: 'Agent self-review plus my own eye check on layout, copy, and interactions.' },
+      { title: 'Fix', text: 'Iteration phase to fix bugs, refine UI components, and resolve review notes.' },
+      { title: 'Final approval', text: 'Sent to the team lead or PM for final sign-off before handoff or launch.' },
+      { title: 'Sent to dev', text: 'Production-ready frontend handed off to engineers for backend integration.' },
+      { title: 'Ship', text: 'Approved, verified, and deployed live directly to production.' },
     ],
     closing: 'AI speeds up the work. A human still steers it.',
   },

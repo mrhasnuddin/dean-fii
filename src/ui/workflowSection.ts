@@ -17,6 +17,8 @@ export function workflowBody(_level = 4) {
     set so the line is exactly as wide as its box, and follows a resize and the display font arriving. */
 function fitClose(p: HTMLElement): () => void {
   const text = p.firstElementChild as HTMLElement;
+  let lastW = 0;
+  let raf = 0;
   const fit = () => {
     const w = p.clientWidth;
     if (!w) return;
@@ -29,10 +31,22 @@ function fitClose(p: HTMLElement): () => void {
     }
     text.style.fontSize = `${Math.floor(size * 10) / 10}px`;
   };
-  const ro = new ResizeObserver(fit);
+  const ro = new ResizeObserver(() => {
+    const w = p.clientWidth;
+    if (!w || w === lastW) return;
+    lastW = w;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(fit);
+  });
   ro.observe(p);
-  void document.fonts?.ready.then(fit);
-  return () => ro.disconnect();
+  void document.fonts?.ready.then(() => {
+    lastW = p.clientWidth;
+    fit();
+  });
+  return () => {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+  };
 }
 
 /** Mounts the workflow process canvas and sizes the closing statement. */

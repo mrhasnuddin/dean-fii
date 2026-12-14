@@ -7,7 +7,7 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 ## Key Facts
 - Model: Solo AI-native UI/UX design and frontend engineering (design goes straight to production with no handoff)
 - Portfolio: 11 shipped works (5 Landing Pages, 2 Web Apps, 1 Dapp, 3 Websites)
-- Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Ship ("AI speeds up the work. A human still steers it.")
+- Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Fix > Final approval > Sent to dev / Ship ("AI speeds up the work. A human still steers it.")
 - Speaking: 9 events across 3 countries (Malaysia, China, Indonesia)
 - Languages: English, Mandarin, Bahasa Melayu
 - Contact: [LinkedIn](https://www.linkedin.com/in/hasnuddin/) or Get in touch on https://www.dean-fi.my/

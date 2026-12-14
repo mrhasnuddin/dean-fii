@@ -227,6 +227,8 @@ main { position: relative; z-index: 2; pointer-events: none; }
 .section h1, .section h2 { margin: 0; font: var(--display-weight) calc(clamp(56px, 7.4vw, 136px) * var(--display-scale))/var(--display-leading) var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
 .section h2 { font-size: calc(clamp(48px, 6.2vw, 112px) * var(--display-scale)); }
 /* Hero lockup: sans line over a serif line. */
+#hello-title { font-size: calc(clamp(44px, 5.4vw, 102px) * var(--display-scale)); }
+#hello-title :is(.h-sans, .h-serif) { white-space: nowrap; }
 .section h1 .h-sans { display: block; font: var(--hero-sans-weight) 0.86em/0.98 var(--font-ui); letter-spacing: var(--hero-sans-tracking); }
 .section h1 .h-serif { display: block; }
 .lede { margin: 0; color: #d8d3c9; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; }
@@ -339,6 +341,7 @@ html.is-list .stage, html.is-list #hello, html.is-list #console { display: none;
   .panel-title { font-size: calc(clamp(42px, 12vw, 62px) * var(--display-scale)); }
   .copy-main, .copy-side { max-width: none; width: 100%; }
   .section h1 { font-size: calc(clamp(52px, 15vw, 76px) * var(--display-scale)); }
+  #hello-title { font-size: calc(clamp(38px, 11vw, 64px) * var(--display-scale)); }
   .section h2 { font-size: calc(clamp(42px, 12vw, 62px) * var(--display-scale)); }
   /* The keychain can hang behind the title here: a soft dark halo keeps the type crisp over it. */
   .section :is(h1, h2) { text-shadow: 0 2px 22px rgb(15 16 20 / 0.85); }

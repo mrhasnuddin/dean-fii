@@ -53,7 +53,7 @@ const DEAN = {
     'Dapp prototyping',
   ],
   workflow: {
-    intro: "Six steps from a client's brief to a shipped site, with AI agents doing the building.",
+    intro: 'From client brief to production handoff or live launch, with AI agents doing the building.',
     steps: [
       { title: 'Brief', text: 'Client goals, audience, and the look and tone they have in mind.' },
       {
@@ -67,8 +67,11 @@ const DEAN = {
       },
       { title: 'System', text: 'Install skills.md, brief the agent, and lock design tokens before building (Claude, Codex, Gemini).' },
       { title: 'Prototype', text: 'A working build comes early on localhost or a live preview URL (Vercel, GitHub, Netlify, Cloudflare).' },
-      { title: 'Review', text: 'Agent self-review plus human eye-check and client refinements until it clicks.' },
-      { title: 'Ship', text: 'Approved, verified, and deployed live—no design-to-dev handoff.' },
+      { title: 'Review', text: 'Agent self-review plus my own eye check on layout, copy, and interactions.' },
+      { title: 'Fix', text: 'Iteration phase to fix bugs, refine UI components, and resolve review notes.' },
+      { title: 'Final approval', text: 'Sent to the team lead or PM for final sign-off before handoff or launch.' },
+      { title: 'Sent to dev', text: 'Production-ready frontend handed off to engineers for backend integration.' },
+      { title: 'Ship', text: 'Approved, verified, and deployed live directly to production.' },
     ],
     closing: 'AI speeds up the work. A human still steers it.',
   },
@@ -90,7 +93,7 @@ const quickAnswers = [
   },
   {
     q: 'How does Dean use AI in design and frontend builds?',
-    a: 'Dean Studio follows a structured 6-step AI-native workflow: Brief, Direction, System, Prototype, Review, and Ship. During Direction, references from Mobbin and Pinterest guide custom assets (Figma, Photoshop, Gemini) and motion choreography (GSAP, Motion). Before writing application code in System, Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens and architecture. Early working builds ship quickly to preview URLs, followed by agent self-review and human eye-checking so AI speeds up execution while a human steers every decision.',
+    a: 'Dean Studio follows a structured AI-native pipeline: Brief, Direction (Context, Assets, Motion), System, Prototype, Review, Fix, and Final approval, then routes either to Sent to dev for backend integration or straight to Ship in production. Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens, validates early working previews, runs agent self-review alongside a personal eye check, iterates fixes, and obtains team lead or PM approval.',
   },
   {
     q: 'What Web3 and AI projects has Dean Studio shipped?',
@@ -285,7 +288,7 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 ## Key Facts
 - Model: Solo AI-native UI/UX design and frontend engineering (design goes straight to production with no handoff)
 - Portfolio: ${works.length} shipped works (${catCounts['Landing Page'] ?? 0} Landing Pages, ${catCounts['Web App'] ?? 0} Web Apps, ${catCounts.Dapp ?? 0} Dapp, ${catCounts.Website ?? 0} Websites)
-- Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Ship ("${DEAN.workflow.closing}")
+- Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Fix > Final approval > Sent to dev / Ship ("${DEAN.workflow.closing}")
 - Speaking: ${data.events.length} events across 3 countries (Malaysia, China, Indonesia)
 - Languages: ${DEAN.languages.join(', ')}
 - Contact: [LinkedIn](${DEAN.sameAs[0]}) or Get in touch on ${SITE}
