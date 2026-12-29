@@ -95,7 +95,12 @@ export function createWatchFace() {
 
   /** `colon` blinks to show the watch is running. `weather` is one line of text; `prayer` is what stands out. */
   function draw(time: string, colon: boolean, weather: string, prayer?: string) {
-    clear((x, y) => !(y > 190 && y < 410 && Math.abs(x - N / 2) < 196));
+    clear((x, y) => !(y > 190 && y < 410 && Math.abs(x - N / 2) < 196) && !(y > 46 && y < 80 && Math.abs(x - N / 2) < 62));
+    c.textAlign = 'center';
+    c.fillStyle = '#a8beb6';
+    c.font = `700 22px ${SANS}`;
+    c.fillText('GMT+8', N / 2, 70);
+    c.textAlign = 'left';
     bigTime(time, 94, colon);
     const now = new Date();
     const date = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { ...o, timeZone: 'Asia/Kuala_Lumpur' }).format(now);

@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // Dev-only: lets lab/wallet.html save review renders (PNG) into .img2threejs/renders for the
@@ -50,11 +50,28 @@ function reviewCapture(): Plugin {
   };
 }
 
+// Emits dist/404.html from dist/index.html so Cloudflare Workers (not_found_handling: "404-page")
+// and Vercel return a real HTTP 404 status while still launching the Lost blocks client view.
+function emit404Page(): Plugin {
+  return {
+    name: 'emit-404-page',
+    apply: 'build',
+    closeBundle() {
+      const distDir = resolve(import.meta.dirname, 'dist');
+      const indexHtml = readFileSync(resolve(distDir, 'index.html'), 'utf8');
+      const html404 = indexHtml
+        .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex" />')
+        .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/>/, '');
+      writeFileSync(resolve(distDir, '404.html'), html404);
+    },
+  };
+}
+
 // 5173 is DeanFi2's dev server; DeanFi3 gets its own port.
 export default defineConfig({
   // classic.html: the site before 2027, for browsers without 3D (see createStage in src/lab/desk.ts).
   build: { rolldownOptions: { input: ['index.html', 'classic.html'] } },
-  plugins: [reviewCapture()],
+  plugins: [reviewCapture(), emit404Page()],
   server: { port: 5180, strictPort: true },
   // Preview (the production build) may be shared through a Cloudflare quick tunnel. The dev server
   // is never tunnelled: its /__capture endpoint writes files.

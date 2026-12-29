@@ -21,8 +21,8 @@ const today = new Date().toISOString().slice(0, 10);
 // Facts about Dean: mirror src/content/portfolio.ts; no email, no phone, no invented base location.
 const DEAN = {
   name: 'Muhammad Hasnuddin', // as on the page; Dean for short
-  jobTitle: 'AI-native designer and frontend developer',
-  roles: ['AI Native UI/UX Designer', 'Frontend Developer', 'Creative Designer'],
+  jobTitle: 'AI Native Product Designer (UIUX) and Frontend Developer',
+  roles: ['AI Native Product Designer (UIUX)', 'Frontend Developer', 'Creative Designer'],
   bio: [
     'An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds, all led by Dean’s own taste.',
     'An experienced Web3 and blockchain speaker and presenter who also teaches Web3 topics.',

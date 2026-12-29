@@ -1,6 +1,6 @@
 # Dean Studio
 
-> AI-native designer who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
+> AI Native Product Designer (UIUX) who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
 
 Dean Studio is the portfolio of Muhammad Hasnuddin (Dean), an AI-native UI/UX designer and frontend developer. The site is Dean’s desk in 3D, lit by the time of day in Kuala Lumpur: a hardware-wallet-style device on it holds the works, events and about pages, a box of cartridges the archive, a paper sheet the process, and a badge the contact details. Browsers without 3D get the same content as a plain page. Site: https://0xdean.dev/ (until December 2026: www.dean-fi.my)
 
@@ -13,7 +13,7 @@ Dean Studio is the portfolio of Muhammad Hasnuddin (Dean), an AI-native UI/UX de
 - Contact: [LinkedIn](https://www.linkedin.com/in/hasnuddin/) or Get in touch on https://0xdean.dev/
 
 ## Profile & capabilities
-- Roles: AI Native UI/UX Designer, Frontend Developer, Creative Designer
+- Roles: AI Native Product Designer (UIUX), Frontend Developer, Creative Designer
 - Services: UI/UX design, Frontend development, Creative design, Design systems, Web3 product design, Landing pages, Dapp prototyping
 - Tools: Figma, Photoshop, Gemini, Claude, Codex
 

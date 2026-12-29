@@ -1,10 +1,10 @@
 # Dean Studio, in full
 
-> AI-native designer who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
+> AI Native Product Designer (UIUX) who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
 
 Muhammad Hasnuddin (Dean): An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds, all led by Dean’s own taste. An experienced Web3 and blockchain speaker and presenter who also teaches Web3 topics.
 
-Roles: AI Native UI/UX Designer, Frontend Developer, Creative Designer.
+Roles: AI Native Product Designer (UIUX), Frontend Developer, Creative Designer.
 Services: UI/UX design, Frontend development, Creative design, Design systems, Web3 product design, Landing pages, Dapp prototyping.
 Tools: Figma, Photoshop, Gemini, Claude, Codex.
 Languages: English, Mandarin, Bahasa Melayu.
