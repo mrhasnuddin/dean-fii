@@ -1,35 +1,18 @@
 User-agent: *
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
+# Search and AI crawlers, by name: all welcome.
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
 Allow: /
 
-# LLMs: https://www.dean-fi.my/llms.txt
-Sitemap: https://www.dean-fi.my/sitemap.xml
+# LLMs: https://0xdean.dev/llms.txt
+Sitemap: https://0xdean.dev/sitemap.xml

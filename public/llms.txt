@@ -2,7 +2,7 @@
 
 > AI-native designer who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
 
-Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend developer. The site is Dean’s desk in 3D, lit by the time of day in Kuala Lumpur: a hardware-wallet-style device on it holds the works, events and about pages, a box of cartridges the archive, a paper sheet the process, and a badge the contact details. Browsers without 3D get the same content as a plain page. Site: https://www.dean-fi.my/
+Dean Studio is the portfolio of Muhammad Hasnuddin (Dean), an AI-native UI/UX designer and frontend developer. The site is Dean’s desk in 3D, lit by the time of day in Kuala Lumpur: a hardware-wallet-style device on it holds the works, events and about pages, a box of cartridges the archive, a paper sheet the process, and a badge the contact details. Browsers without 3D get the same content as a plain page. Site: https://0xdean.dev/ (until December 2026: www.dean-fi.my)
 
 ## Key Facts
 - Model: Solo AI-native UI/UX design and frontend engineering (design goes straight to production with no handoff)
@@ -10,7 +10,7 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 - Workflow: Brief > Direction (Context, Assets, Motion) > System > Prototype > Review > Fix > Final approval > Sent to dev / Ship ("AI speeds up the work. A human still steers it.")
 - Speaking: 9 events across 3 countries (Malaysia, China, Indonesia)
 - Languages: English, Mandarin, Bahasa Melayu
-- Contact: [LinkedIn](https://www.linkedin.com/in/hasnuddin/) or Get in touch on https://www.dean-fi.my/
+- Contact: [LinkedIn](https://www.linkedin.com/in/hasnuddin/) or Get in touch on https://0xdean.dev/
 
 ## Profile & capabilities
 - Roles: AI Native UI/UX Designer, Frontend Developer, Creative Designer
@@ -18,11 +18,11 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 - Tools: Figma, Photoshop, Gemini, Claude, Codex
 
 ## Selected works
-- [Kairma](https://www.kairma.ai/) ([Case study](https://www.dean-fi.my/#works/kairma)): Landing Page. Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis.
-- [Hevium](https://hevium.xyz/) ([Case study](https://www.dean-fi.my/#works/hevium)): Landing Page. Next.js, React, Three.js, Rapier3D, GSAP.
-- [Stashcube](https://stashcube.vercel.app/) ([Case study](https://www.dean-fi.my/#works/stashcube)): Web App. Next.js, React, Turbopack, Tailwind CSS, MCP.
-- [NARO](https://naro-mu.vercel.app/) ([Case study](https://www.dean-fi.my/#works/naro)): Dapp. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
-- [ASEAN Labs](https://aseanlabs.io/) ([Case study](https://www.dean-fi.my/#works/aseanlabs)): Website. Next.js, React, Tailwind CSS, WebGL.
+- [Kairma](https://www.kairma.ai/) ([Case study](https://0xdean.dev/#works/kairma)): Landing Page. Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis.
+- [Hevium](https://hevium.xyz/) ([Case study](https://0xdean.dev/#works/hevium)): Landing Page. Next.js, React, Three.js, Rapier3D, GSAP.
+- [Stashcube](https://stashcube.vercel.app/) ([Case study](https://0xdean.dev/#works/stashcube)): Web App. Next.js, React, Turbopack, Tailwind CSS, MCP.
+- [NARO](https://naro-mu.vercel.app/) ([Case study](https://0xdean.dev/#works/naro)): Dapp. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
+- [ASEAN Labs](https://aseanlabs.io/) ([Case study](https://0xdean.dev/#works/aseanlabs)): Website. Next.js, React, Tailwind CSS, WebGL.
 
 ## Selected archive
 - [ENI Network](https://eni.top/): Website. Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem. Early-team UI/UX and frontend pages for a modular Layer 1 blockchain.
@@ -44,5 +44,5 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 - Blockchain Evolution 2025 (Selangor, Malaysia, Speaker): I represented GameSpace at Blockchain Evolution 2025, hosted by MySekolahKripto in joint venture with two GameFi projects, EUFT and GameSpace.
 
 ## More
-- [Full detail of every work, workflow and event](https://www.dean-fi.my/llms-full.txt)
+- [Full detail of every work, workflow and event](https://0xdean.dev/llms-full.txt)
 - [LinkedIn](https://www.linkedin.com/in/hasnuddin/)

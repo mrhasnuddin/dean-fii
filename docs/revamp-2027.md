@@ -101,9 +101,10 @@ Half baked, half live, so it looks rendered but stays light.
 - To change a prop: edit `src/lab/deskProps.ts` or `deskLayout.ts`, open `lab/desk-export.html`, then run `scripts/desk/run.sh` and `scripts/desk/encode.sh`, and last `node scripts/desk/still.mjs`. Visitors never load Blender or the models' artwork.
 - To change one prop without a whole bake: `run.sh --layout wide --crop l,t,r,b`, then `scripts/desk/patch.py`, which refuses to save if a seam would show.
 - Measured at 1440 × 810 on an RTX 3060 laptop, GPU time per frame: about 1 ms in all, of which the desk is less than half. The badge screen adds nothing measurable. The screens' glow adds nothing measurable. Whole frame as a browser test times it, 2026-12-26 with the process sheet: 3.6 to 4.0 ms (3.45 before the sheet). Downloads: wide 334 KB, phone 123 KB, plus 119 KB for the badge and 55 to 112 KB for the lamp. **Not measured on a real phone or a weak laptop.**
-- Without WebGL the page is replaced, at the same address, by `classic.html`, which opens in its List view. Without JavaScript the text version from `scripts/seo/generate.mjs` shows. Old links (`#/work/…`, `#/stage/…`, `#/about`, `#/contact`) lead to the new places.
+- Without WebGL the page is replaced, at the same address, by `classic.html`, which opens in its List view. Without JavaScript the text in `<main>` shows (`scripts/seo/generate.mjs`). Old links (`#/work/…`, `#/stage/…`, `#/about`, `#/contact`) lead to the new places.
 - The hour slider shows on the dev server only. The credits for the weather and the prayer times are at the foot of the menu.
-- Not done: search tags, sitemap and share cards still name `www.dean-fi.my`, though `0xdean.dev` shows the same site.
+- **Main address: `https://0xdean.dev`** (Dean, 2026-12-29), in the search tags, share cards, sitemap, robots and llms files. It is set in the heads of `index.html` and `classic.html`, `SITE` in `scripts/seo/generate.mjs`, `public/robots.txt`, `public/_headers` and `vercel.json`. Cloudflare serves it, Vercel serves `www.dean-fi.my` with the same pages; the canonical tag names 0xdean.dev on both.
+- `index.html` carries the whole page as text in `<main>` for crawlers that run no scripts (many of the AI ones). Not in `<noscript>`: text readers skip that.
 
 ## 6. IA
 

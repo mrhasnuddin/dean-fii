@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://www.dean-fi.my/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+          "value": "<https://0xdean.dev/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },

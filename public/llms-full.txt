@@ -2,7 +2,7 @@
 
 > AI-native designer who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
 
-Dean: An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds that are easy to understand. An experienced Web3 and blockchain speaker and presenter who also teaches Web3 topics.
+Muhammad Hasnuddin (Dean): An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds that are easy to understand. An experienced Web3 and blockchain speaker and presenter who also teaches Web3 topics.
 
 Roles: AI Native UI/UX Designer, Frontend Developer, Creative Designer.
 Services: UI/UX design, Frontend development, Creative design, Design systems, Web3 product design, Landing pages, Dapp prototyping.
@@ -10,7 +10,7 @@ Tools: Figma, Photoshop, Gemini, Claude, Codex.
 Languages: English, Mandarin, Bahasa Melayu.
 Knows about: AI-native design, UI/UX design, Frontend development, Creative design, Design systems, Web3, Blockchain, DeFi, Three.js, Next.js, Public speaking.
 Profile: https://www.linkedin.com/in/hasnuddin/
-Site: https://www.dean-fi.my/
+Site: https://0xdean.dev/
 
 ## How Dean works
 From client brief to production handoff or live launch, with AI agents doing the building.
@@ -34,7 +34,7 @@ Closing principle: "AI speeds up the work. A human still steers it."
 - Category: Landing Page
 - Status: Live
 - Live: https://www.kairma.ai/
-- Case study: https://www.dean-fi.my/#works/kairma
+- Case study: https://0xdean.dev/#works/kairma
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis
@@ -50,7 +50,7 @@ Crimson reveal curtain and dithered video: Scrolling to the bottom uncovers a pa
 - Category: Landing Page
 - Status: Live
 - Live: https://hevium.xyz/
-- Case study: https://www.dean-fi.my/#works/hevium
+- Case study: https://0xdean.dev/#works/hevium
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Three.js, Rapier3D, GSAP
@@ -65,7 +65,7 @@ Interactive CTA coins and ripple field: The closing CTA is interactive too. Hove
 - Category: Web App
 - Status: Shipped
 - Live: https://stashcube.vercel.app/
-- Case study: https://www.dean-fi.my/#works/stashcube
+- Case study: https://0xdean.dev/#works/stashcube
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, MCP
@@ -80,7 +80,7 @@ Procedural dithered skill pack thumbnails: Every starter pack cover is drawn liv
 - Category: Dapp
 - Status: Shipped
 - Live: https://naro-mu.vercel.app/
-- Case study: https://www.dean-fi.my/#works/naro
+- Case study: https://0xdean.dev/#works/naro
 - Production app: https://naroradar.com/
 - Roles: UI/UX Designer, Frontend Developer
 - Tools: codex, figma
@@ -97,7 +97,7 @@ BNB Testnet wallet connection: Connecting a wallet runs on BNB Smart Chain Testn
 - Category: Website
 - Status: Live
 - Live: https://aseanlabs.io/
-- Case study: https://www.dean-fi.my/#works/aseanlabs
+- Case study: https://0xdean.dev/#works/aseanlabs
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Tailwind CSS, WebGL
@@ -240,10 +240,10 @@ Conclusion: For GameSpace, the session was a reminder that GameFi is best introd
 ## Quick answers (GEO)
 
 ### Who is behind Dean Studio?
-Dean Studio is the independent practice of Dean, an AI-native UI/UX designer, frontend developer, and creative designer who ships design straight into production code without design-to-developer handoffs. Across 11 shipped projects spanning Web3, DeFi, AI, and corporate sites, Dean handles product architecture, visual direction, bespoke SVGs, 3D WebGL experiences, and live deployments end to end. Alongside studio client work, Dean is an active Web3 and blockchain speaker, host, and presenter with 9 industry appearances across Malaysia, China, and Indonesia.
+Dean Studio is the independent practice of Muhammad Hasnuddin (Dean), an AI-native UI/UX designer, frontend developer, and creative designer who ships design straight into production code without design-to-developer handoffs. Across 11 shipped projects spanning Web3, DeFi, AI, and corporate sites, Dean handles product architecture, visual direction, bespoke SVGs, 3D WebGL experiences, and live deployments end to end. Alongside studio client work, Dean is an active Web3 and blockchain speaker, host, and presenter with 9 industry appearances across Malaysia, China, and Indonesia.
 
 ### What services does Dean Studio offer?
-Dean Studio offers UI/UX design, frontend development, creative design, design systems, interactive motion engineering, landing pages, web apps, and Dapp prototyping for Web3, AI, and fintech teams. Projects are delivered solo without agency layers or handoff friction—moving from initial client brief and reference moodboards to reusable design tokens, GSAP or Three.js motion, and working Next.js or Vite builds deployed to production across Southeast Asia and worldwide.
+Dean Studio offers UI/UX design, frontend development, creative design, design systems, interactive motion engineering, landing pages, web apps, and Dapp prototyping for Web3, AI, and fintech teams. Projects are delivered solo without agency layers or handoff friction, from initial client brief and reference moodboards to reusable design tokens, GSAP or Three.js motion, and working Next.js or Vite builds deployed to production across Southeast Asia and worldwide.
 
 ### How does Dean use AI in design and frontend builds?
 Dean Studio follows a structured AI-native pipeline: Brief, Direction (Context, Assets, Motion), System, Prototype, Review, Fix, and Final approval, then routes either to Sent to dev for backend integration or straight to Ship in production. Dean installs targeted skills.md rules and briefs Claude, Codex, or Gemini on strict design tokens, validates early working previews, runs agent self-review alongside a personal eye check, iterates fixes, and obtains team lead or PM approval.
