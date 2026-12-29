@@ -34,7 +34,7 @@ Closing principle: "AI speeds up the work. A human still steers it."
 - Category: Landing Page
 - Status: Live
 - Live: https://www.kairma.ai/
-- Case study: https://www.dean-fi.my/#/work/kairma
+- Case study: https://www.dean-fi.my/#works/kairma
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis
@@ -50,7 +50,7 @@ Crimson reveal curtain and dithered video: Scrolling to the bottom uncovers a pa
 - Category: Landing Page
 - Status: Live
 - Live: https://hevium.xyz/
-- Case study: https://www.dean-fi.my/#/work/hevium
+- Case study: https://www.dean-fi.my/#works/hevium
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Three.js, Rapier3D, GSAP
@@ -65,7 +65,7 @@ Interactive CTA coins and ripple field: The closing CTA is interactive too. Hove
 - Category: Web App
 - Status: Shipped
 - Live: https://stashcube.vercel.app/
-- Case study: https://www.dean-fi.my/#/work/stashcube
+- Case study: https://www.dean-fi.my/#works/stashcube
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, figma
 - Tech stack: Next.js, React, Turbopack, Tailwind CSS, MCP
@@ -80,7 +80,7 @@ Procedural dithered skill pack thumbnails: Every starter pack cover is drawn liv
 - Category: Dapp
 - Status: Shipped
 - Live: https://naro-mu.vercel.app/
-- Case study: https://www.dean-fi.my/#/work/naro
+- Case study: https://www.dean-fi.my/#works/naro
 - Production app: https://naroradar.com/
 - Roles: UI/UX Designer, Frontend Developer
 - Tools: codex, figma
@@ -97,7 +97,7 @@ BNB Testnet wallet connection: Connecting a wallet runs on BNB Smart Chain Testn
 - Category: Website
 - Status: Live
 - Live: https://aseanlabs.io/
-- Case study: https://www.dean-fi.my/#/work/aseanlabs
+- Case study: https://www.dean-fi.my/#works/aseanlabs
 - Roles: UI/UX Designer, Frontend Developer, Creative Designer
 - Tools: claude, gemini
 - Tech stack: Next.js, React, Tailwind CSS, WebGL

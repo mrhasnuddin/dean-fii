@@ -2,7 +2,7 @@
 
 > AI-native designer who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.
 
-Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend developer. The site is an interactive 3D hardware-wallet-style device: its screen holds the works, events, about and contact; a plain List view shows the same content as a normal page. Site: https://www.dean-fi.my/
+Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend developer. The site is Dean’s desk in 3D, lit by the time of day in Kuala Lumpur: a hardware-wallet-style device on it holds the works, events and about pages, a box of cartridges the archive, a paper sheet the process, and a badge the contact details. Browsers without 3D get the same content as a plain page. Site: https://www.dean-fi.my/
 
 ## Key Facts
 - Model: Solo AI-native UI/UX design and frontend engineering (design goes straight to production with no handoff)
@@ -18,11 +18,11 @@ Dean Studio is the portfolio of Dean, an AI-native UI/UX designer and frontend d
 - Tools: Figma, Photoshop, Gemini, Claude, Codex
 
 ## Selected works
-- [Kairma](https://www.kairma.ai/) ([Case study](https://www.dean-fi.my/#/work/kairma)): Landing Page. Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis.
-- [Hevium](https://hevium.xyz/) ([Case study](https://www.dean-fi.my/#/work/hevium)): Landing Page. Next.js, React, Three.js, Rapier3D, GSAP.
-- [Stashcube](https://stashcube.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/stashcube)): Web App. Next.js, React, Turbopack, Tailwind CSS, MCP.
-- [NARO](https://naro-mu.vercel.app/) ([Case study](https://www.dean-fi.my/#/work/naro)): Dapp. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
-- [ASEAN Labs](https://aseanlabs.io/) ([Case study](https://www.dean-fi.my/#/work/aseanlabs)): Website. Next.js, React, Tailwind CSS, WebGL.
+- [Kairma](https://www.kairma.ai/) ([Case study](https://www.dean-fi.my/#works/kairma)): Landing Page. Next.js, React, Turbopack, Tailwind CSS, GSAP, Lenis.
+- [Hevium](https://hevium.xyz/) ([Case study](https://www.dean-fi.my/#works/hevium)): Landing Page. Next.js, React, Three.js, Rapier3D, GSAP.
+- [Stashcube](https://stashcube.vercel.app/) ([Case study](https://www.dean-fi.my/#works/stashcube)): Web App. Next.js, React, Turbopack, Tailwind CSS, MCP.
+- [NARO](https://naro-mu.vercel.app/) ([Case study](https://www.dean-fi.my/#works/naro)): Dapp. React, Vite, Three.js, ethers.js. Mobile app prototype on BSC Testnet (production app: https://naroradar.com/).
+- [ASEAN Labs](https://aseanlabs.io/) ([Case study](https://www.dean-fi.my/#works/aseanlabs)): Website. Next.js, React, Tailwind CSS, WebGL.
 
 ## Selected archive
 - [ENI Network](https://eni.top/): Website. Next.js, React, Tailwind CSS, Framer Motion, TanStack Query, viem. Early-team UI/UX and frontend pages for a modular Layer 1 blockchain.

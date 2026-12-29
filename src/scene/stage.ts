@@ -49,6 +49,8 @@ export interface Stage {
   ready: Promise<void>;
   /** Run or pause the render loop (list view pauses it: no 3D is shown). */
   setActive(on: boolean): void;
+  /** At most this many frames a second; 0 for as many as the display shows. */
+  pace(fps: number): void;
   wallet: Wallet;
   cable: Cable;
   /** The Motion page's memory card, a child of the bottom slot (scene/memorySequence.ts). */
@@ -91,8 +93,9 @@ function gpuTier(renderer: THREE.WebGLRenderer): GpuTier {
   return /swiftshader|llvmpipe|software|basic render/i.test(name) ? 'low' : 'high';
 }
 
-/** `studioEnv`: the baked environment (loadBakedEnvironment); null generates it here, which is slow. */
-export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, studioEnv: THREE.Texture | null): Stage {
+/** `studioEnv`: the baked environment (loadBakedEnvironment); null generates it here, which is slow.
+ * `desk`: for the 2027 desk, which uses neither card and fills the scene in steps: the shaders wait until it is `built`. */
+export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, studioEnv: THREE.Texture | null, desk?: { built: Promise<void> }): Stage {
   // alpha: the page's radial glow (site.css .stage) shows through behind the wallet.
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -138,11 +141,11 @@ export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, stu
   motion.subscribe((r) => (cable.reducedMotion = r));
 
   // The memory card waits out of sight; it is a child of the bottom slot, so it turns with the wallet.
-  const memoryCard = createMemoryCard(env);
+  const memoryCard = desk ? new THREE.Group() : createMemoryCard(env);
   memoryCard.visible = false;
   wallet.memorySlot.add(memoryCard);
 
-  const card = createKeyCard(env);
+  const card = desk ? ({ group: new THREE.Group() } as KeyCard) : createKeyCard(env);
   card.group.visible = false;
   scene.add(card.group);
 
@@ -378,7 +381,11 @@ export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, stu
     renderer.setAnimationLoop(compiled && active && !document.hidden ? frame : null);
     clock.getDelta();
   };
-  function frame() {
+  let gap = 0; // ms between frames, at least
+  let drawn = 0;
+  function frame(now: number) {
+    if (now - drawn < gap) return;
+    drawn = now;
     const dt = Math.min(clock.getDelta(), 0.1);
     followStep(dt);
     frameCbs.forEach((cb) => cb(dt));
@@ -399,7 +406,7 @@ export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, stu
   const idle = () =>
     new Promise<void>((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 2000 }) : setTimeout(r, 100)));
   const settled = ready.then(() => new Promise<void>((r) => setTimeout(r, 2500))).then(idle);
-  queueMicrotask(() => {
+  void (desk?.built ?? Promise.resolve()).then(() => {
     resize();
     performance.mark('stage:compile-start');
     scene.remove(card.group);
@@ -412,7 +419,7 @@ export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, stu
         clock.getDelta();
         compiled = true;
         loop();
-        return settled.then(() => renderer.compileAsync(scene, camera)).catch(() => {});
+        if (!desk) return settled.then(() => renderer.compileAsync(scene, camera)).catch(() => {});
       });
   });
   // Pause rendering while the tab is hidden; resume without a time jump (the cable re-hangs on big dt).
@@ -466,6 +473,7 @@ export function createStage(canvas: HTMLCanvasElement, cssHost: HTMLElement, stu
       active = on;
       loop();
     },
+    pace: (fps) => (gap = fps && 1000 / fps - 4), // a little early, or a display's own rhythm would skip one more
     focus: {
       enabled: FOCUS_ON,
       set: (k) => (focusScroll = k),

@@ -1,0 +1,139 @@
+/* The device's screen on the 2027 desk: 360 × 480 CSS px, shown about 1.3 times that size when the camera is in. */
+.ds, .sheet { --paper: #ece5d6; --ink: #1b1a18; --soft: #5a554c; --rule: #1b1a1826; }
+.ds { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 500 13px/1.4 var(--font-mono); text-align: left; }
+.ds :is(h2, h3, h4, p, dl, dd, ul) { margin: 0; padding: 0; }
+.ds a, .ds button { color: inherit; font: inherit; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.ds :focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.ds-logo { display: block; background: currentColor; mask: var(--u) center / contain no-repeat; }
+
+/* A new page's lines rise in one after another; the tabs and footer only do so when the screen wakes. */
+@keyframes ds-rise { from { opacity: 0; transform: translateY(8px); } }
+.ds-rest, .ds.wake :is(.ds-tabs, .ds-progress, .ds-strip, .ds-foot), .ds-page > section:first-child > *, .ds-page > section:not(:first-child) { animation: ds-rise 380ms var(--ease-out) var(--hold, 0ms) backwards; }
+.ds-row { animation: ds-rise 380ms var(--ease-out) calc(var(--hold, 0ms) + 60ms + var(--i) * 34ms) backwards; }
+.ds-page > section:first-child > :nth-child(2) { animation-delay: calc(var(--hold, 0ms) + 50ms); }
+.ds-page > section:first-child > :nth-child(3) { animation-delay: calc(var(--hold, 0ms) + 100ms); }
+.ds-page > section:first-child > :nth-child(n + 4) { animation-delay: calc(var(--hold, 0ms) + 150ms); }
+
+/* At rest */
+.ds-rest { flex: 1; display: grid; grid-template-rows: 1fr auto; place-items: center; }
+.ds-rest svg { width: 150px; fill: var(--ink); }
+.ds-rest p { width: 324px; padding: 13px 0 15px; border-top: 1px solid var(--rule); text-align: center; font-size: 14px; }
+.ds-star { transform-box: fill-box; transform-origin: center; animation: ds-star 4.5s ease-in-out infinite; }
+@keyframes ds-star { 50% { transform: scale(.72) rotate(45deg); } }
+
+/* The tabs stand under the device's three keys, 0.165 W apart (74.7 px). */
+.ds-tabs { flex: none; height: 34px; display: grid; grid-template-columns: repeat(3, 75px); justify-content: center; align-items: center; justify-items: center; font-size: 13px; }
+.ds-tabs > * { padding: 3px 10px; border-radius: 4px; }
+.ds-tabs [aria-current] { background: var(--ink); color: var(--paper); }
+.ds-progress { flex: none; height: 3px; margin: 11px 18px 5px; border-radius: 2px; overflow: hidden; background: var(--rule); }
+.ds-progress i { display: block; height: 100%; background: var(--ink); transform-origin: 0 0; }
+.ds-progress + .ds-strip { border-top: 0; }
+.ds-strip { flex: none; height: 34px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; border-block: 1px solid var(--rule); font-size: 12.5px; }
+.ds-strip b { font-weight: 700; }
+.ds-parts { padding: 0 8px; }
+.ds-parts button { height: 100%; padding: 0 10px; color: var(--soft); position: relative; }
+.ds-parts [aria-current=true] { color: var(--ink); font-weight: 700; }
+.ds-parts [aria-current=true]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: var(--ink); }
+.ds-foot { flex: none; height: 44px; display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--rule); }
+.ds-foot > * { display: grid; place-content: center; grid-auto-flow: column; gap: 7px; }
+.ds-foot > span { color: var(--soft); font-size: 12.5px; }
+.ds-foot .ds-open { background: var(--ink); color: var(--paper); }
+
+.ds-scroll { flex: 1; min-height: 0; position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y;
+  will-change: transform; } /* its own layer: without one Chrome loses it inside the tilted 3D screen, and the mouse wheel does nothing */
+.ds-scroll::-webkit-scrollbar { display: none; }
+
+/* Works */
+.ds-list { display: flex; flex-direction: column; }
+.ds a.ds-row { flex: 1 0 56px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); }
+.ds-row small { font-size: 12.5px; }
+.ds-row.on { background: var(--ink); color: var(--paper); }
+.ds a.ds-more { border-bottom: 0; }
+.ds-more b { display: flex; align-items: center; gap: 12px; }
+.ds-row b { font: var(--display-weight) 21px/1 var(--font-display); letter-spacing: -.015em; }
+.ds-more path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* A project */
+.ds-page { padding: 22px 18px 26px; user-select: text; }
+.ds .ds-page { outline: 0; } /* focus lands here only so the arrow keys and screen readers start at the page */
+.ds-page h2 { display: grid; place-items: center; }
+.ds-link { padding-top: 12px !important; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.ds-link a, .ds-facts a { border-bottom: 1px solid currentColor; }
+.ds-status { display: inline-flex; align-items: center; gap: 6px; color: var(--soft); }
+.ds-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
+.ds-status[data-live=true]::before { border: 0; background: #2f8f4e; }
+.ds-figure { height: 196px; margin: 14px 0 0; }
+/* About the project rather than its story, so it is folded away in a dotted group of its own. Not a button to look at: no fill. */
+.ds-facts { margin: 18px 0 16px; border: 1.5px dotted #1b1a1880; border-radius: 8px; font-size: 12.5px; }
+.ds-facts summary { display: flex; justify-content: space-between; align-items: center; padding: 11px 13px; color: var(--soft); list-style: none; cursor: pointer; border-radius: 7px; }
+.ds-facts summary::-webkit-details-marker { display: none; }
+.ds-facts summary::after { content: ''; width: 6px; height: 6px; margin: -3px 3px 0 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform 200ms var(--ease-out); }
+.ds-facts[open] summary::after { transform: translateY(3px) rotate(225deg); }
+@media (hover: hover) { .ds-facts summary:hover { color: var(--ink); } }
+.ds-facts dl { padding: 0 13px 6px; }
+.ds-facts[open] dl { animation: ds-rise 260ms var(--ease-out); }
+.ds-facts dl > div { display: grid; grid-template-columns: 92px 1fr; padding: 7px 0; border-top: 1.5px dotted #1b1a1838; }
+.ds-facts dt { color: var(--soft); }
+.ds-tool { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; }
+.ds-tool img { filter: grayscale(1) contrast(1.2); }
+.ds-text { font: 400 14.5px/1.55 var(--font-ui); text-wrap: pretty; }
+.ds-page h3 { margin: 34px 0 14px; font: var(--display-weight) 26px/1.1 var(--font-display); letter-spacing: -.02em; }
+.ds-page h4 { margin: 12px 0 5px; font: 700 16.5px/1.25 var(--font-display); }
+.ds-hl + .ds-hl { margin-top: 28px; }
+.ds-hl :is(video, img) { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 5px; background: #1b1a1814; }
+.ds-swatches { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
+.ds-swatches button { width: 100%; text-align: left; font-size: 12px; line-height: 1.35; }
+.ds-swatches i { display: block; height: 38px; margin-bottom: 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px #0002; }
+.ds-swatches :is(span, small) { display: block; font-size: 12px; }
+.ds-swatches small { color: var(--soft); }
+.ds-page h4:not(:first-child) { margin-top: 16px; }
+.ds-faces { font: 400 14.5px/1.6 var(--font-ui); }
+
+/* Several events were in one city, so each row also says which one it was. */
+.ds-row b > span { display: block; margin-top: 5px; font: 450 12px/1.1 var(--font-ui); letter-spacing: 0; opacity: .72; }
+.ds a.ds-row:has(b > span) { flex-basis: 62px; }
+
+/* An event, and About */
+:is(.ds-event, .ds-about) h2 { display: block; font: var(--display-weight) 27px/1.12 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.ds-event .ds-link { justify-content: space-between; padding: 10px 0 14px !important; font-size: 12.5px; }
+.ds-event .ds-link span { color: var(--soft); }
+.ds-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 5px; background: #1b1a1814; }
+.ds-photo + .ds-text { margin-top: 14px; }
+.ds-event > section + section { margin-top: 18px; }
+.ds-photo + .ds-photo { margin-top: 10px; }
+.ds-event h3 { margin-top: 26px; }
+.ds-orgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.ds-orgs a { flex: 1 1 130px; max-width: calc(50% - 4px); height: 52px; padding: 0 16px; display: grid; place-items: center; border-radius: 6px; background: #f7f3ea; box-shadow: inset 0 0 0 1px var(--rule); transition: transform 160ms var(--ease-out); }
+.ds-orgs a:active { transform: scale(.97); }
+.ds-orgs [data-tile=dark] { background: #1b1a18; }
+.ds-orgs [data-tile=white] { background: #fff; }
+.ds-orgs img { display: block; max-width: 100%; height: 20px; object-fit: contain; }
+.ds-orgs [data-mark] img { height: 34px; }
+.ds-about h2 { margin-bottom: 12px; }
+.ds-about .ds-text + .ds-text { margin-top: 10px; }
+.ds-about h4 { font-size: 15px; }
+.ds-kit { list-style: none; border-top: 1px solid var(--rule); }
+.ds-kit li { display: flex; align-items: center; gap: 12px; height: 42px; border-bottom: 1px solid var(--rule); font: 500 14px/1 var(--font-ui); }
+.ds-kit img { width: 20px; height: 20px; object-fit: contain; }
+
+/* The Keep: shades of the ink on the paper, and Kairma's crimson for what moves. */
+.ds-figure svg { display: block; width: 100%; height: 100%; }
+.ds-figure .iso-halo, .ds-figure .iso-face-text { display: none; }
+.ds-figure .iso-fill, .ds-figure .iso-top { fill: #f5f0e4; }
+.ds-figure .iso-shade { fill: #ddd4c1; }
+.ds-figure .iso-shade[data-shade="0"] { fill: #cabfa8; }
+.ds-figure .iso-shade[data-shade="1"] { fill: #d3c9b4; }
+.ds-figure .iso-line { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .75; }
+.ds-figure .iso-line[data-tone=lo] { opacity: .3; }
+.ds-figure .iso-line[data-tone=faint] { opacity: .15; }
+.ds-figure .iso-dots circle { fill: var(--ink); opacity: .5; }
+.ds-figure .k-void { fill: #1b1a18cc; }
+.ds-figure .k-lamp, .ds-figure [data-lit] :is(.iso-fill, .iso-top) { fill: #d9553f; }
+.ds-figure [data-lit] .iso-shade { fill: #b33a26; }
+.ds-figure [data-lit] .iso-line { stroke: #6d1d10; }
+
+@media (prefers-reduced-motion: reduce) { .ds * { animation: none !important; } .ds-facts summary::after { transition: none; } }
+/* Stashcube's packs are drawn for a wide page: smaller type so three still fit across the glass. */
+.ds .sc-pack-title { font-size: 11px; letter-spacing: -.02em; }
+.ds .sc-pack-scrim { padding: 6px; }
+.ds .sc-pack-meta { display: none; }

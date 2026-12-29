@@ -52,6 +52,8 @@ function reviewCapture(): Plugin {
 
 // 5173 is DeanFi2's dev server; DeanFi3 gets its own port.
 export default defineConfig({
+  // classic.html: the site before 2027, for browsers without 3D (see createStage in src/lab/desk.ts).
+  build: { rolldownOptions: { input: ['index.html', 'classic.html'] } },
   plugins: [reviewCapture()],
   server: { port: 5180, strictPort: true },
   // Preview (the production build) may be shared through a Cloudflare quick tunnel. The dev server

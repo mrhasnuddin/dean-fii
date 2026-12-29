@@ -1,0 +1,16 @@
+/* The process sheet, once it is off the desk (deskPlan.ts). One pen on paper; the step it is on is filled in, its words left in the colour of the paper. */
+#plan { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+[data-view=plan] #plan > * { pointer-events: auto; }
+.plan { position: absolute; left: 0; top: 0; visibility: hidden; transform-origin: 0 0; box-shadow: 0 30px 80px #000a, 0 4px 14px #0006; }
+.paper { background: var(--paper); isolation: isolate; }
+.sheet-light { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; mix-blend-mode: multiply; pointer-events: none; }
+.plan svg { display: block; fill: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.plan path { transition: fill 200ms, stroke 200ms; }
+.plan :is(.line, .box) { fill: transparent; stroke: currentColor; }
+.plan .on .box { fill: currentColor; }
+.plan .on .line { stroke: var(--paper); }
+.plan .on .solid { fill: var(--paper); }
+.plan button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.plan button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.note > * { animation: ds-rise 260ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .note > * { animation: none; } .plan path { transition: none; } }
