@@ -82,7 +82,7 @@ body > header > *, body > footer, #spots, #spots > *, #carts, #close, #plan > bu
 .lifted :is(#spots, .scrub), .lifted > footer, .lifted > header > :not(.burger) { opacity: 0; }
 /* Rows of the badge's contact page. Each is cut to the badge's angle, so focus shows as a tint: an outline would be cut off. */
 #reach > * { transition: background-color 160ms; }
-#spots :is(#reach > *, #lamp > *, #turn, #watch, #crown):focus-visible, #stopwatch > :focus-visible { outline: 0; background-color: #fff4; }
+#spots :is(#reach > *, #lamp > *, #turn, #watch, #crown, #knob):focus-visible, #stopwatch > :focus-visible { outline: 0; background-color: #fff4; }
 @media (hover: hover) { #spots #reach > :hover { background-color: #ffffff1f; } }
 #reach b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-weight: 500; white-space: nowrap; border-radius: 99px; background: #fff; color: #17181c; text-shadow: none; }
 #reach b:not(:empty) { padding: 5px 12px; }

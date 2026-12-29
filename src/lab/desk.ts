@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { contact, emailAddress, mailtoHref, whatsappDisplay, whatsappHref } from '../content/contact';
 import { archiveWorks, isArchive } from '../content/portfolio';
+import { KNOB } from '../device/sideParts';
 import { loadBakedEnvironment } from '../device/studioEnvironment';
 import { BODY } from '../device/walletRefine';
 import { motion } from '../motion';
@@ -699,7 +700,7 @@ if (!lampWanted) setTimeout(needLampPlate, 4000); // ready before anyone reaches
 
 // ---------------------------------------------------------------- moving in on the device or the archive's box, or picking up the sheet
 // The address says where you are: #works, #events and #about are the device's keys, #works/kairma a project, #archive the
-// box of cartridges, #process the paper sheet, #badge and #watch those two, nothing the desk. So the browser's own Back button works, and any page can be linked to. An archived project's cartridge is in the
+// box of cartridges, #process the paper sheet, #badge and #watch those two, #404 and #blocks a game on the device, nothing the desk. A path this site doesn't have leads to the game. So the browser's own Back button works, and any page can be linked to. An archived project's cartridge is in the
 // device exactly while the address is that project's.
 const glass = createDeskScreen();
 screen.el.append(glass.el);
@@ -728,13 +729,14 @@ const zoomed = () => document.body.classList.contains('zoomed');
 const go = (hash: string) => void (location.hash = hash);
 const BEFORE: Record<string, string> = { work: 'works', stage: 'events', about: 'about', tools: 'about', contact: 'badge' };
 function route() {
+  if (!/^\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', `/${location.search}${location.hash || '#404'}`);
   const [, old, item = ''] = location.hash.match(/^#\/(work|stage|about|tools|contact)(\/[\w-]+)?$/) ?? []; // a link to the site before 2027
   if (old) history.replaceState(null, '', BEFORE[old] ? `#${BEFORE[old]}${item}` : location.pathname);
   if (old === 'contact' && !side) changePage();
   const [, tab, id = ''] = location.hash.match(/^#(works|events|about)(?:\/([\w-]+))?$/) ?? [];
-  const to = !tab ? 'rest' : (tab === 'works' && isWork(id)) || (tab === 'events' && isEvent(id)) ? id : tab;
+  const to = location.hash === '#404' ? 'lost' : location.hash === '#blocks' ? 'blocks' : !tab ? 'rest' : (tab === 'works' && isWork(id)) || (tab === 'events' && isEvent(id)) ? id : tab;
   const [was, calm] = [view, motion.reduced()];
-  view = location.hash === '#archive' ? 'box' : location.hash === '#process' ? 'plan' : location.hash === '#badge' ? 'badge' : location.hash === '#watch' ? 'watch' : tab ? 'device' : 'desk';
+  view = location.hash === '#archive' ? 'box' : location.hash === '#process' ? 'plan' : location.hash === '#badge' ? 'badge' : location.hash === '#watch' ? 'watch' : to !== 'rest' ? 'device' : 'desk';
   const moves = view !== was;
   if (moves && view === 'box' && !isArchive(glass.shown())) from = glass.shown() === 'works' ? 'works' : '';
   document.body.classList.toggle('zoomed', view !== 'desk');
@@ -754,7 +756,7 @@ function route() {
   reading?.kill();
   const read = (hold: number) => {
     glass.show(to, hold);
-    if (view === 'device') glass.el.querySelector<HTMLElement>('.ds-page, .ds-row.on')?.focus({ preventScroll: true });
+    if (view === 'device') glass.el.querySelector<HTMLElement>('.ds-page, .ds-row.on, .ds-game')?.focus({ preventScroll: true });
   };
   if (plugs) reading = gsap.delayedCall(1.4, read, [260]); // on the cartridge's own clock, so a slow machine keeps them together
   else read(moves && !calm ? 430 : 0);
@@ -799,7 +801,7 @@ addEventListener('keydown', (e) => {
     next.focus();
   } else if (view === 'plan') {
     if (plan.key(e.key)) e.preventDefault();
-  } else if (view === 'device' && glass.key(e.key)) e.preventDefault();
+  } else if (view === 'device' && glass.key(e.key, e.repeat)) e.preventDefault();
 });
 // The device's own keys: the three tabs, back, and the coin (open, or the next page).
 const finger = new THREE.Raycaster();
@@ -807,7 +809,15 @@ const { meshes, nodes } = wallet.runtime;
 const DEVICE_KEYS: Record<string, () => void> = {
   'tab-01': () => go('works'), 'tab-02': () => go('events'), 'tab-03': () => go('about'), 'key-back': back,
   'key-confirm': () => glass.el.querySelector<HTMLElement>('.ds-open')?.click(),
+  'volume-knob': turnKnob,
 };
+/** The gold knob on its side: an easter egg, from the desk too. */
+const knobKey = $('#knob');
+function turnKnob() {
+  if (!motion.reduced()) gsap.to(meshes['volume-knob'].rotation, { y: '+=0.9', duration: 0.45, ease: 'power2.out' });
+  go('blocks');
+}
+knobKey.addEventListener('click', turnKnob);
 const metal = wallet.root.userData.materials as { champagne: THREE.Material; polymer: THREE.Material };
 /** The open tab's key stays down, and is the champagne one. */
 function pressTab(tab: Tab) {
@@ -874,6 +884,7 @@ resetKey.addEventListener('click', () => { [counted, since] = [0, since && perfo
 
 const rect = (o: THREE.Object3D, w: number, h: number, z: number) => [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => o.localToWorld(new THREE.Vector3((x * w) / 2, (y * h) / 2, z)));
 const outline = rect(rig, BODY.w, BODY.h, BODY.t / 2);
+const knobAt = (([inner, outer, half]) => [[half, inner], [half, outer], [-half, outer], [-half, inner]].map(([x, y]) => nodes['volume-knob'].localToWorld(new THREE.Vector3(x, y, KNOB.r))))(layout === 'wide' ? [-0.01, 0.11, 0.085] : [-0.04, 0.15, 0.1]); // more room for a thumb, as on the watch's crown
 const boxAt = rect(crate, BOX.w, BOX.h, BOX.tall);
 const sheetAt = plan.corners();
 const cartsAt = links.map((_, i) => carts.corners(i));
@@ -1001,6 +1012,7 @@ stage.onFrame((dt) => {
     cover(enter, outline);
     cover($('#watch'), watchBox);
     cover(crownKey, crownAt.desk);
+    cover(knobKey, knobAt);
     cover($('#unroll'), sheetAt);
     cover($('#unbox'), boxAt);
   } else if (view === 'plan') spots.leave.copy(plan.corners()[3]);

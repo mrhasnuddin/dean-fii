@@ -10,18 +10,19 @@ import { mountAseanlabsSvgs } from '../figures/aseanlabsSvgs';
 import { mountStashcubePacks } from '../figures/stashcubePacks';
 import { motion } from '../motion';
 import { copyText } from '../ui/clipboard';
+import { gameHtml, isGame, mountGame } from './deskGame';
 import { mountKeep } from './deskKeep';
 
 /** The device's three keys, in order, and the pages they open. */
 export const TABS = ['works', 'events', 'about'] as const;
 export type Tab = (typeof TABS)[number];
 const TAB_NAMES: Record<Tab, string> = { works: 'Works', events: 'Events', about: 'About' };
-/** What the screen shows: the mark, a tab, or the id of a work or an event. */
-export type Shown = 'rest' | Tab | (string & {});
+/** What the screen shows: the mark, the game (at a lost address, or found), a tab, or the id of a work or an event. */
+export type Shown = 'rest' | 'lost' | 'blocks' | Tab | (string & {});
 export const isWork = (id: string) => works.some((p) => p.id === id);
 export const isEvent = (id: string) => events.some((e) => e.id === id);
-/** The key that stands for a page; none at rest. */
-export const tabOf = (shown: Shown): Tab | null => (shown === 'rest' ? null : isEvent(shown) ? 'events' : isWork(shown) ? 'works' : (shown as Tab));
+/** The key that stands for a page; none at rest or in the game. */
+export const tabOf = (shown: Shown): Tab | null => (shown === 'rest' || isGame(shown) ? null : isEvent(shown) ? 'events' : isWork(shown) ? 'works' : (shown as Tab));
 
 /** Each project's own logo, drawn in the screen's ink: file, and its size in a row (sized by eye to look equally big). */
 export const LOGOS: Record<string, [file: string, w: number, h: number]> = {
@@ -133,6 +134,7 @@ export function createDeskScreen() {
   let shown: Shown = 'rest';
   const sel = { works: 0, events: 0 }; // the row each list was left at
   let undo: (() => void)[] = [];
+  let game: ReturnType<typeof mountGame>;
   const time = () => clock.format(new Date());
 
   /** The tabs stand right under the device's three keys. */
@@ -207,6 +209,11 @@ export function createDeskScreen() {
     shown = next;
     el.style.setProperty('--hold', `${hold}ms`);
     if (next === 'rest') el.innerHTML = REST;
+    else if (isGame(next)) {
+      el.innerHTML = status('Lost blocks') + gameHtml(next) + foot('#', '', '<button type="button" class="ds-open">Play</button>');
+      game = mountGame(el, next);
+      undo.push(game.destroy);
+    }
     else if (isList(next)) {
       el.innerHTML = tabs(next) + status(TAB_NAMES[next]) + `<nav class="ds-scroll ds-list" aria-label="${TAB_NAMES[next]}">${LISTS[next].rows}</nav>` + foot('#', '', '<a class="ds-open">Open <span aria-hidden="true">›</span></a>');
       select(sel[next]);
@@ -241,7 +248,8 @@ export function createDeskScreen() {
   });
 
   /** A key press while the screen is up. True if it was used. */
-  function key(name: string): boolean {
+  function key(name: string, again = false): boolean {
+    if (isGame(shown)) return game.key(name, again);
     const step = name === 'ArrowDown' ? 1 : name === 'ArrowUp' ? -1 : 0;
     const page = isWork(shown) || isEvent(shown);
     if (isList(shown) && step) select(sel[shown] + step);
