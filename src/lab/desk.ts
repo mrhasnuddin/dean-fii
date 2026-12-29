@@ -25,7 +25,7 @@ import { BOX, createCarts } from './deskCarts';
 import { createPlan, printPlan } from './deskPlan';
 import { createDeskScreen, isEvent, isWork, TABS, type Tab } from './deskScreen';
 import { sound } from './deskSound';
-import { createWatchFace } from './deskWatchFace';
+import { createWatchFace, SPLIT, STOP } from './deskWatchFace';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 // A little more contrast and colour than three's plain AgX, for everything drawn here.
@@ -121,8 +121,11 @@ const { group: card, screen: page } = createBadge(badgeFront, badgeBack, layout 
 // The archive's six cartridges, live over their baked box.
 const crate = desk.getObjectByName('box')!;
 const carts = createCarts(scene, crate, wallet.memorySlot, () => { renderer.shadowMap.needsUpdate = true; });
+const wrist = desk.getObjectByName('watch-head')!; // the watch without its strap
 const shiny: [THREE.MeshStandardMaterial, number][] = [];
-for (const live of [wallet.root, card, lead, ...carts.groups]) live.traverse((o) => {
+const metals = new Set<THREE.MeshStandardMaterial>(); // the watch's
+wrist.traverse((o) => { if (o instanceof THREE.Mesh) metals.add(o.material); });
+for (const live of [wallet.root, card, lead, wrist, ...carts.groups]) live.traverse((o) => {
   if (!(o instanceof THREE.Mesh)) return;
   o.castShadow = o.receiveShadow = true;
   for (const m of [o.material].flat()) if (m instanceof THREE.MeshStandardMaterial && !shiny.some(([s]) => s === m)) {
@@ -248,6 +251,7 @@ badge.updateWorldMatrix(true, true);
 scene.attach(badge);
 const flat: THREE.BufferGeometry[] = [];
 const solid: THREE.BufferGeometry[] = [];
+const worn: THREE.BufferGeometry[] = []; // the watch's head: live, but in the baked pictures too, so it counts for what they could see
 desk.updateMatrixWorld(true);
 const touch = ['power', 'half', 'up', 'down'].map((k) => desk.getObjectByName(`lamp-${k}`) as THREE.Mesh); // the lamp's buttons, live
 const touchAt = touch.map(({ position: p, parent }, i) => { // each one's share of the strip they sit on
@@ -258,7 +262,9 @@ desk.traverse((o) => {
   if (!(o instanceof THREE.Mesh) || touch.includes(o)) return;
   const g = o.geometry.index ? o.geometry.clone() : o.geometry.clone().setIndex([...Array(o.geometry.attributes.position.count).keys()]);
   for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
-  (/^(desk-top|mat)/.test(o.material.name || '') || o.name === 'desk-top' ? flat : solid).push(g.applyMatrix4(o.matrixWorld));
+  let up: THREE.Object3D | null = o;
+  while (up && up !== wrist) up = up.parent;
+  (up ? worn : /^(desk-top|mat)/.test(o.material.name || '') || o.name === 'desk-top' ? flat : solid).push(g.applyMatrix4(o.matrixWorld));
 });
 const inks = touch.map((o) => {
   scene.attach(o);
@@ -267,7 +273,7 @@ const inks = touch.map((o) => {
 const shapes = [flat, solid].map((set) => new THREE.Mesh(mergeGeometries(set), deskMat));
 shapes[1].castShadow = true;
 {
-  const hull = new THREE.Scene().add(...shapes);
+  const hull = new THREE.Scene().add(...shapes, new THREE.Mesh(mergeGeometries(worn)));
   hull.overrideMaterial = new THREE.MeshBasicMaterial();
   renderer.setRenderTarget(seen);
   renderer.render(hull, cam);
@@ -277,21 +283,31 @@ shapes[1].castShadow = true;
   renderer.setRenderTarget(null);
 }
 scene.add(...shapes);
+scene.attach(wrist);
 
 // ---------------------------------------------------------------- the watch's face
 await breathe();
 const watchFace = createWatchFace();
 let watchLit: THREE.MeshBasicMaterial;
+let hundredths: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
 const watchAt: THREE.Vector3[] = [];
 {
   // Added over the baked black glass, so the glass keeps its reflections.
   const face = new THREE.Mesh(new THREE.CircleGeometry(WATCH.face.r, 64), watchLit = new THREE.MeshBasicMaterial({ map: watchFace.texture, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false }));
-  desk.getObjectByName('watch-head')!.add(face);
+  wrist.add(face);
+  const u = WATCH.face.r / 256; // the picture's units
+  hundredths = new THREE.Mesh(new THREE.PlaneGeometry(SPLIT.w * u, SPLIT.h * u), watchLit.clone());
+  hundredths.material.map = watchFace.split;
+  hundredths.position.set((SPLIT.x + SPLIT.w / 2 - 256) * u, (256 - SPLIT.y - SPLIT.h / 2) * u, 0.0002);
+  hundredths.visible = false;
+  face.add(hundredths);
   face.position.z = WATCH.face.z;
   face.updateWorldMatrix(true, false);
   watchAt.push(...[[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => face.localToWorld(new THREE.Vector3(x * WATCH.face.r, y * WATCH.face.r, 0))));
-  scene.attach(face);
 }
+let stopping = false; // the stopwatch is on the face, not the time
+let [counted, since] = [0, 0]; // ms up to its last stop, and when it was started again (0: it stands still)
+const elapsed = () => counted + (since && performance.now() - since);
 // Selangor's weather (Shah Alam, its capital), from MET Norway's open data (CC BY 4.0: credit "MET Norway" on the site, see the plan).
 let weather = '';
 async function askWeather() {
@@ -331,8 +347,20 @@ async function askPrayers() {
   } catch { /* asked again in five minutes; until then the line stays off the watch */ }
 }
 let faceShown = '';
+let csShown = -1;
 /** Redraws the watch when its minute, its colon or its readings change. */
 function runWatch() {
+  if (stopping) {
+    const ms = elapsed();
+    const now = `${Math.floor(ms / 1000)} ${!!since} ${!!ms}`;
+    if (faceShown !== now) watchFace.drawStop(ms, !!since);
+    faceShown = now;
+    const cs = Math.floor(ms / 10);
+    if (csShown !== cs) watchFace.drawSplit(ms);
+    csShown = cs;
+    hundredths.material.color.copy(watchLit.color);
+    return;
+  }
   const real = deskTime();
   const time = clock(picked ?? real.hour);
   const colon = motion.reduced() || Date.now() % 1000 < 500;
@@ -514,24 +542,15 @@ function changePage() {
   turnCard.setAttribute('aria-pressed', String(!!side));
   reach.hidden = true;
   said.textContent = '';
-  gsap.to(page.page, { value: side, duration: motion.reduced() ? 0 : 1.25, ease: 'sine.inOut', overwrite: true, onUpdate: moveIn, onComplete: () => { moveIn(); reach.hidden = !side; } });
+  gsap.to(page.page, { value: side, duration: motion.reduced() ? 0 : 1.25, ease: 'sine.inOut', overwrite: true, onComplete: () => { reach.hidden = !side; } });
 }
-/** On small screens the contact page would be too small to read, or cut off: move in on the badge while it shows. */
-function moveIn() {
-  const [w, h, k] = [innerWidth, innerHeight, page.page.value];
-  camera.clearViewOffset();
-  const p = cardAt.map((v) => at.copy(v).project(camera).toArray()).map(([x, y]) => [((x + 1) / 2) * w, ((1 - y) / 2) * h]);
-  const wide = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-  const [[left, right], [, bottom]] = [0, 1].map((i) => [Math.min(...p.map((q) => q[i])), Math.max(...p.map((q) => q[i]))]);
-  const s = wide < 230 ? Math.max(1, Math.min(300, 0.8 * w) / wide) : 1;
-  const x = THREE.MathUtils.clamp(s > 1 ? (left + right - w / s) / 2 : 0, right + 12 - w / s, left - 12);
-  const y = s > 1 ? Math.max(0, bottom + 24 - h / s) : 0;
-  if (!k || (s === 1 && !x)) return;
-  const size = 1 + (1 / s - 1) * k;
-  camera.setViewOffset(w, h, x * k, y * k, w * size, h * size);
+/** Where it lies on the desk the badge is too small to read, or cut off: then the first press moves in on it, and the next turns it. */
+let tight = layout === 'tall';
+function isTight() {
+  const p = cardAt.map((v) => at.copy(v).project(camera).toArray()).map(([x, y]) => [((x + 1) / 2) * innerWidth, ((1 - y) / 2) * innerHeight]);
+  return Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) < 230 || p.some(([x, y]) => x < 0 || y > innerHeight);
 }
-addEventListener('resize', moveIn);
-turnCard.addEventListener('click', changePage);
+turnCard.addEventListener('click', () => (view === 'desk' && tight ? go('badge') : changePage()));
 rows[0].addEventListener('click', async () => {
   said.textContent = (await copyText(emailAddress())) ? 'Copied' : emailAddress();
 });
@@ -627,6 +646,7 @@ function relight() {
   paintLamp();
 }
 let level = 1; // how light the room is, about
+const closeUp = { badge: 0, watch: 0 }; // how far in the view is on these: up close they are as bright as by day
 /** Everything that depends on both the hour and how far on the lamp is. */
 function paintLamp() {
   deskMat.uniforms.lampOn.value = deskMat.uniforms.lamp.value ? lampOn : 0;
@@ -635,13 +655,14 @@ function paintLamp() {
   fill.intensity = 2.2;
   level = Math.max(light.sky.r, light.sky.g, light.sky.b) + 0.22 * Math.max(light.sun.r, light.sun.g) + 0.2 * lampOn;
   for (const [m, base] of shiny) m.envMapIntensity = base * THREE.MathUtils.clamp(level * 1.1, 0.16, 1);
+  for (const m of metals) m.envMapIntensity = THREE.MathUtils.lerp(m.envMapIntensity, 1, closeUp.watch); // or its crown could not be seen at night
   paintKeys();
   // Like phones, the screens follow the room. In the dark the device turns its front light up and leads; the badge and
   // the watch turn down, and go warmer, as behind a blue-light filter.
   const dark = (glow.dark.value = 1 - THREE.MathUtils.smoothstep(level + 0.25 * lampOn, 0.05, 0.7));
   const down = Math.sqrt(dark);
-  cardLight.setRGB(1, 0.96 - 0.05 * down, 0.9 - 0.14 * down).multiplyScalar(THREE.MathUtils.lerp(0.62, 0.32, down));
-  watchLit.color.setScalar(THREE.MathUtils.lerp(0.85, 0.4, down));
+  cardLight.setRGB(1, 0.96 - 0.05 * down, 0.9 - 0.14 * down).multiplyScalar(THREE.MathUtils.lerp(THREE.MathUtils.lerp(0.62, 0.32, down), 0.8, closeUp.badge));
+  watchLit.color.setScalar(THREE.MathUtils.lerp(0.85, 0.4, down * (1 - closeUp.watch)));
   rays.material.uniforms.tint.value.copy(light.sun).multiplyScalar(0.075 * light.rays);
   dust.material.color.copy(light.sun).multiplyScalar(0.5 * light.rays);
   const shade = light.sky.clone().add(new THREE.Color('#ffc88c').multiplyScalar(0.42 * lampOn)).add(new THREE.Color('#ffe9cd').multiplyScalar(THREE.MathUtils.lerp(0.12, 1.1, dark)));
@@ -678,7 +699,7 @@ if (!lampWanted) setTimeout(needLampPlate, 4000); // ready before anyone reaches
 
 // ---------------------------------------------------------------- moving in on the device or the archive's box, or picking up the sheet
 // The address says where you are: #works, #events and #about are the device's keys, #works/kairma a project, #archive the
-// box of cartridges, #process the paper sheet, nothing the desk. So the browser's own Back button works, and any page can be linked to. An archived project's cartridge is in the
+// box of cartridges, #process the paper sheet, #badge and #watch those two, nothing the desk. So the browser's own Back button works, and any page can be linked to. An archived project's cartridge is in the
 // device exactly while the address is that project's.
 const glass = createDeskScreen();
 screen.el.append(glass.el);
@@ -687,6 +708,7 @@ const soft = $('#soft');
 const label = (name: string) => $(`[data-spot=${name}]`);
 const archiveLabel = label('archive');
 const shelf = $('#carts');
+const stopwatch = $('#stopwatch');
 const menu = $('#menu');
 const links = archiveWorks.map((p) => {
   const a = document.createElement('a');
@@ -696,7 +718,7 @@ const links = archiveWorks.map((p) => {
   shelf.lastElementChild!.before(a);
   return a;
 });
-const near = { device: 0, box: 0, plan: 0 }; // 0 at the desk, 1 square on to it
+const near = { device: 0, box: 0, plan: 0, badge: 0, watch: 0 }; // 0 at the desk, 1 square on to it
 let view: 'desk' | keyof typeof near = 'desk';
 let from = ''; // where Back leads out of the box: the desk, or the list it was opened from
 let trip: gsap.core.Timeline | null = null;
@@ -704,7 +726,7 @@ let reading: gsap.core.Tween | null = null;
 let started = false;
 const zoomed = () => document.body.classList.contains('zoomed');
 const go = (hash: string) => void (location.hash = hash);
-const BEFORE: Record<string, string> = { work: 'works', stage: 'events', about: 'about', tools: 'about', contact: '' };
+const BEFORE: Record<string, string> = { work: 'works', stage: 'events', about: 'about', tools: 'about', contact: 'badge' };
 function route() {
   const [, old, item = ''] = location.hash.match(/^#\/(work|stage|about|tools|contact)(\/[\w-]+)?$/) ?? []; // a link to the site before 2027
   if (old) history.replaceState(null, '', BEFORE[old] ? `#${BEFORE[old]}${item}` : location.pathname);
@@ -712,7 +734,7 @@ function route() {
   const [, tab, id = ''] = location.hash.match(/^#(works|events|about)(?:\/([\w-]+))?$/) ?? [];
   const to = !tab ? 'rest' : (tab === 'works' && isWork(id)) || (tab === 'events' && isEvent(id)) ? id : tab;
   const [was, calm] = [view, motion.reduced()];
-  view = location.hash === '#archive' ? 'box' : location.hash === '#process' ? 'plan' : tab ? 'device' : 'desk';
+  view = location.hash === '#archive' ? 'box' : location.hash === '#process' ? 'plan' : location.hash === '#badge' ? 'badge' : location.hash === '#watch' ? 'watch' : tab ? 'device' : 'desk';
   const moves = view !== was;
   if (moves && view === 'box' && !isArchive(glass.shown())) from = glass.shown() === 'works' ? 'works' : '';
   document.body.classList.toggle('zoomed', view !== 'desk');
@@ -721,8 +743,11 @@ function route() {
   glass.el.inert = view !== 'device';
   shelf.inert = view !== 'box';
   $('#plan').inert = view !== 'plan';
+  const small = view === 'badge' || view === 'watch';
+  $('#close').inert = !small;
+  stopwatch.hidden = view !== 'watch' || !stopping;
   if (tab) pressTab(tab as Tab);
-  if (view !== 'desk' && side) changePage(); // the badge goes back to its front, and the view with it
+  if (side && (view === 'desk' ? was === 'badge' : view !== 'badge')) changePage(); // the badge goes back to its front
   const cart = isArchive(to) ? to : null;
   const plugs = started && !calm && moves && cart !== null; // seen going in, so the screen and the camera wait for it
   carts.dock(cart, moves ? 0.25 : 0, !started);
@@ -734,8 +759,8 @@ function route() {
   if (plugs) reading = gsap.delayedCall(1.4, read, [260]); // on the cartridge's own clock, so a slow machine keeps them together
   else read(moves && !calm ? 430 : 0);
   if (moves && view === 'box') links[Math.max(0, archiveWorks.findIndex((p) => p.id === last))].focus({ preventScroll: true });
-  if (moves && view === 'plan') label('leave').focus({ preventScroll: true });
-  if (moves && view === 'desk') label(was === 'box' ? 'archive' : was === 'plan' ? 'process' : tabNow === 'about' ? 'about' : 'works').focus({ preventScroll: true });
+  if (moves && (view === 'plan' || small)) label(small ? 'out' : 'leave').focus({ preventScroll: true });
+  if (moves && view === 'desk') (was === 'badge' ? turnCard : was === 'watch' ? $('#watch') : label(was === 'box' ? 'archive' : was === 'plan' ? 'process' : tabNow === 'about' ? 'about' : 'works')).focus({ preventScroll: true });
   if (cart) last = cart;
   if (moves) {
     trip?.kill();
@@ -743,7 +768,7 @@ function route() {
     trip = gsap.timeline();
     go('device', plugs ? 1.15 : 0);
     go('box', view === 'box' && was === 'device' ? 0.3 : 0);
-    go('plan', 0);
+    for (const key of ['plan', 'badge', 'watch'] as const) go(key, 0);
     if (!calm && (view === 'plan' || was === 'plan')) trip.add(() => sound.play('paper'), view === 'plan' ? 0.08 : 0.62); // while it is on the desk: first on the way up, last on the way back
   }
   started = true;
@@ -751,17 +776,17 @@ function route() {
 let last = ''; // the cartridge used last
 let tabNow: Tab = 'works'; // the device rests with its first key down
 addEventListener('hashchange', route);
-for (const [b, to] of [[enter, 'works'], [label('works'), 'works'], [label('about'), 'about'], [$('#unbox'), 'archive'], [archiveLabel, 'archive'], [$('#unroll'), 'process'], [label('process'), 'process']] as const) b.addEventListener('click', () => go(to));
+for (const [b, to] of [[enter, 'works'], [label('works'), 'works'], [label('about'), 'about'], [$('#unbox'), 'archive'], [archiveLabel, 'archive'], [$('#unroll'), 'process'], [label('process'), 'process'], [$('#watch'), 'watch']] as const) b.addEventListener('click', () => go(to));
 const menuOpen = () => menu.matches(':popover-open');
 menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.hidePopover(); });
 document.addEventListener('click', (e) => {
   if (!(e.target as Element).closest('[data-contact]')) return;
   menu.hidePopover();
-  if (zoomed()) go(''); // the badge is on the desk
+  if (view !== 'badge' && (tight || zoomed())) go(tight ? 'badge' : ''); // the badge is on the desk
   if (!side) changePage(); // its second page
 });
-const back = () => go(view === 'box' ? from : view === 'plan' ? '' : carts.docked() ? 'archive' : isWork(glass.shown()) ? 'works' : isEvent(glass.shown()) ? 'events' : '');
-for (const name of ['back', 'leave']) label(name).addEventListener('click', back);
+const back = () => go(view === 'box' ? from : view !== 'device' ? '' : carts.docked() ? 'archive' : isWork(glass.shown()) ? 'works' : isEvent(glass.shown()) ? 'events' : '');
+for (const name of ['back', 'leave', 'out']) label(name).addEventListener('click', back);
 addEventListener('keydown', (e) => {
   if (!zoomed() || menuOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Escape') {
@@ -774,7 +799,7 @@ addEventListener('keydown', (e) => {
     next.focus();
   } else if (view === 'plan') {
     if (plan.key(e.key)) e.preventDefault();
-  } else if (glass.key(e.key)) e.preventDefault();
+  } else if (view === 'device' && glass.key(e.key)) e.preventDefault();
 });
 // The device's own keys: the three tabs, back, and the coin (open, or the next page).
 const finger = new THREE.Raycaster();
@@ -814,9 +839,32 @@ soft.addEventListener('click', (e) => {
   DEVICE_KEYS[id]();
 });
 
+// The watch: its crown changes the time for a stopwatch and back, from the desk too, and the stopwatch has two buttons on
+// the glass. Only those stop it or put it back: it runs on behind the time, and wherever the view goes.
+const crownKey = $('#crown');
+const [resetKey, runKey] = [...stopwatch.children] as HTMLElement[];
+const crown = wrist.getObjectByName('watch-crown')!;
+function showStop(on: boolean) {
+  stopping = hundredths.visible = on;
+  crownKey.setAttribute('aria-pressed', String(on));
+  stopwatch.hidden = view !== 'watch' || !on;
+  faceShown = '';
+}
+showStop(false);
+crownKey.addEventListener('click', () => {
+  showStop(!stopping);
+  const [x, y] = [-0.009 * Math.cos(WATCH.crown), -0.009 * Math.sin(WATCH.crown)];
+  if (!motion.reduced()) gsap.timeline().to(crown.position, { x, y, duration: 0.06, ease: 'power2.out' }).to(crown.position, { x: 0, y: 0, duration: 0.18, ease: 'power3.out' });
+});
+runKey.addEventListener('click', () => {
+  [counted, since] = [elapsed(), since ? 0 : performance.now()];
+  runKey.ariaLabel = since ? 'Stop' : 'Start';
+});
+resetKey.addEventListener('click', () => { [counted, since] = [0, since && performance.now()]; });
+
 { // the menu's sound switch
   const setting = $('[data-sound]');
-  const say = () => { setting.querySelector('span')!.textContent = sound.enabled() ? 'On' : 'Off'; };
+  const say = () => { setting.setAttribute('aria-pressed', String(sound.enabled())); };
   setting.addEventListener('click', () => {
     sound.set(!sound.enabled());
     say();
@@ -829,10 +877,22 @@ const outline = rect(rig, BODY.w, BODY.h, BODY.t / 2);
 const boxAt = rect(crate, BOX.w, BOX.h, BOX.tall);
 const sheetAt = plan.corners();
 const cartsAt = links.map((_, i) => carts.corners(i));
+const faceTop = WATCH.face.z;
+const watchBox = rect(wrist, 0.66, 0.72, faceTop);
+/** A part of the watch's face, given in its picture's units, as page corners. */
+const onFace = (x: number, y: number, w: number, h: number) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(([u, v]) => wrist.localToWorld(new THREE.Vector3((u / 256 - 1) * WATCH.face.r, (1 - v / 256) * WATCH.face.r, faceTop)));
+const between = (STOP.reset + STOP.run) / 2;
+const crownBox = (inner: number, outer: number, half: number) => [[inner, half], [outer, half], [outer, -half], [inner, -half]].map(([x, y]) => wrist.localToWorld(new THREE.Vector3(x, y, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), WATCH.crown).setZ(0.078)));
+const crownAt = { near: crownBox(0.235, 0.365, 0.085), desk: layout === 'wide' ? crownBox(0.225, 0.375, 0.09) : crownBox(0.18, 0.43, 0.13) }; // on a phone's desk it is small: more room for a thumb
+const stopAt = [
+  onFace(between - 130, STOP.y - 62, 130, 124), onFace(between, STOP.y - 62, 130, 124),
+];
 /** What the view can move in on: its middle, which way it faces, the size to fit in the window, and its outline. */
 const TARGETS = {
   box: { mid: crate.localToWorld(new THREE.Vector3(0, 0, BOX.foam.top)), square: crate.getWorldQuaternion(new THREE.Quaternion()), w: BOX.w * PLACES[layout].box[3], h: BOX.h * PLACES[layout].box[3], edge: boxAt },
   device: { mid: screenObj.getWorldPosition(new THREE.Vector3()), square: screenObj.getWorldQuaternion(new THREE.Quaternion()), w: 0.795, h: 1.06, edge: outline },
+  badge: { mid: card.getWorldPosition(new THREE.Vector3()), square: card.getWorldQuaternion(new THREE.Quaternion()), w: BADGE.w * PLACES[layout].badge[3], h: BADGE.h * PLACES[layout].badge[3], edge: cardAt },
+  watch: { mid: wrist.localToWorld(new THREE.Vector3(0, 0, faceTop)), square: wrist.getWorldQuaternion(new THREE.Quaternion()), w: 0.66 * PLACES[layout].watch[3], h: 0.72 * PLACES[layout].watch[3], edge: watchBox },
 };
 const toMid = new THREE.Vector3();
 const turn = new THREE.Quaternion();
@@ -850,8 +910,10 @@ function approach() {
     const mid = head + (innerHeight - head - foot - need * px) * 0.4 + (VIEW.above + VIEW.device / 2) * px;
     camera.position.set(camera.position.x, VIEW.middle + (mid - innerHeight / 2) / px, innerHeight / px / tan);
   }
+  camera.updateMatrixWorld();
+  tight = isTight();
   const share = innerHeight < 560 ? 0.95 : 0.76; // of the page's height; a phone fills its width instead
-  for (const name of ['box', 'device'] as const) {
+  for (const name of ['box', 'device', 'badge', 'watch'] as const) {
     const k = near[name];
     if (!k) continue;
     const { mid, square, w, h } = TARGETS[name];
@@ -862,7 +924,11 @@ function approach() {
     camera.position.copy(mid).sub(toMid.applyQuaternion(camera.quaternion));
   }
   camera.updateMatrixWorld();
-  const lead = near.plan ? 'plan' : near.box > near.device ? 'box' : 'device';
+  const lead = near.plan ? 'plan' : (['device', 'box', 'badge', 'watch'] as const).reduce((a, b) => (near[b] > near[a] ? b : a));
+  if (closeUp.badge !== near.badge || closeUp.watch !== near.watch) {
+    Object.assign(closeUp, { badge: near.badge, watch: near.watch });
+    paintLamp();
+  }
   const clear = THREE.MathUtils.smoothstep(near[lead], 0.45, 1);
   soft.style.opacity = String(clear);
   overlay.style.opacity = String(1 - 0.6 * near.device);
@@ -893,6 +959,7 @@ const spots: Record<string, THREE.Vector3> = {};
   spots.back = by('box', -0.485, -0.52);
   spots.process = desk.localToWorld(layout === 'wide' ? new THREE.Vector3(0.62, 0.46, 0.05) : new THREE.Vector3(-0.9, 0.82, 0.05));
   spots.leave = new THREE.Vector3();
+  spots.out = new THREE.Vector3();
   spots.works = rig.localToWorld(layout === 'wide' ? new THREE.Vector3(0.56, 0.12, 0) : new THREE.Vector3(0.58, -0.3, 0));
 }
 const spotsBar = $('#spots');
@@ -901,6 +968,7 @@ stage.onFrame((dt) => {
   approach();
   plan.pose(near.plan, camera, innerWidth, innerHeight);
   label('leave').style.opacity = near.plan > 0.9 ? '' : '0'; // Back comes when the sheet has
+  label('out').style.opacity = near.badge > 0.9 || near.watch > 0.9 ? '' : '0';
   document.body.classList.toggle('lifted', near.plan > 0.12);
   if (!motion.reduced()) t += dt;
   const want = lampWanted && deskMat.uniforms.lamp.value ? amount() : 0;
@@ -931,10 +999,20 @@ stage.onFrame((dt) => {
   if (near.plan) lightSheet();
   if (view === 'desk') {
     cover(enter, outline);
+    cover($('#watch'), watchBox);
+    cover(crownKey, crownAt.desk);
     cover($('#unroll'), sheetAt);
     cover($('#unbox'), boxAt);
   } else if (view === 'plan') spots.leave.copy(plan.corners()[3]);
   else if (view === 'box') links.forEach((a, i) => cover(a, cartsAt[i]));
+  else if (view !== 'device') {
+    const [upper, , , lower] = TARGETS[view].edge;
+    spots.out.copy(lower).lerp(upper, -0.03); // just below the corner
+    if (view === 'watch') {
+      cover(crownKey, crownAt.near);
+      [resetKey, runKey].forEach((b, i) => cover(b, stopAt[i]));
+    }
+  }
   const lit = (b: Element) => b.matches(':focus-visible, :active') || (canHover.matches && b.matches(':hover'));
   const waves = view === 'desk' && (lit($('#unbox')) || lit(archiveLabel)) ? 0.4 : 0;
   carts.peek((id) => (view === 'box' ? Number(lit(links[archiveWorks.findIndex((p) => p.id === id)])) : waves), dt);
@@ -943,9 +1021,11 @@ stage.onFrame((dt) => {
   if (!reach.hidden) rows.forEach((row, i) => cover(row, rowsAt[i]));
   for (const b of document.querySelectorAll<HTMLElement>('[data-spot]')) {
     at.copy(spots[b.dataset.spot!]).project(camera);
-    if (!spotsBar.contains(b) || !(near.device || near.box)) b.hidden = Math.abs(at.x) > 1.2 || at.y < -1 || (1 - at.y) * innerHeight < 120; // just past the side it still fits, held at the edge; else its object is out of view or behind the header, as when moved in on the badge; moved in elsewhere they are all invisible, and must be able to take the focus back
-    const x = THREE.MathUtils.clamp(((at.x + 1) / 2) * innerWidth, 12, innerWidth - b.offsetWidth - 12);
-    const css = `translate(${x.toFixed(1)}px, ${Math.min(((1 - at.y) / 2) * innerHeight, innerHeight - b.offsetHeight - 6).toFixed(1)}px)`;
+    if (b.dataset.spot !== 'out' && (!spotsBar.contains(b) || !(near.device || near.box || near.badge || near.watch))) b.hidden = Math.abs(at.x) > 1.2 || at.y < -1 || (1 - at.y) * innerHeight < 120; // just past the side it still fits, held at the edge; else its object is out of view or behind the header; moved in on something they are all invisible, and must be able to take the focus back
+    const [y, lowest] = [((1 - at.y) / 2) * innerHeight, innerHeight - b.offsetHeight - 6];
+    const beside = b.dataset.spot === 'out' && y > lowest ? b.offsetWidth + 14 : 0; // no room under it: next to it
+    const x = THREE.MathUtils.clamp(((at.x + 1) / 2) * innerWidth - beside, 12, innerWidth - b.offsetWidth - 12);
+    const css = `translate(${x.toFixed(1)}px, ${Math.min(y, lowest).toFixed(1)}px)`;
     if (b.style.transform !== css) b.style.transform = css;
   }
 });

@@ -184,7 +184,7 @@ const crate = prop('box');
   for (const s of [-1, 1]) add(lathe([[0, 0.003], [0.005, 0.0026], [0.0066, 0], [0, 0]], fine(48)).rotateX(Math.PI / 2), brass, s * 0.144, (front - h) / 2, tall, crate); // its two pins
 }
 
-// ---------------------------------------------------------------- the watch: its face is live (desk.ts draws the time)
+// ---------------------------------------------------------------- the watch: the page draws its head live, as the view moves in on it (desk.ts)
 const watch = prop('watch');
 // It rests on its own closed strap, as in Dean's photo: twelve o'clock up, the loop behind it.
 const head = new THREE.Group();
@@ -192,12 +192,12 @@ head.name = 'watch-head'; // desk.ts hangs the live face on it
 head.position.z = 0.16;
 head.rotation.x = 0.36;
 watch.add(head);
-const pvd = std('watch-bezel', { color: '#2b2c30', metalness: 1, roughness: 0.25 });
+const pvd = std('watch-bezel', { color: '#62646c', metalness: 1, roughness: 0.26, envMapIntensity: 0.8 }); // the head's are for the page, which shows it live; render.py has its own
 // Bottom to top, so the faces point out: underside, side, polished chamfer, then the flat. No numbers or marks on it: Dean wants it clean.
-add(lathe([[0, 0.024], [0.2, 0.024], [0.258, 0.04], [0.282, 0.066], [0.285, 0.094], [0.2835, 0.1], [0.279, 0.104], [0.279, 0.109], [0.2835, 0.112], [0.2825, 0.117], [0.264, 0.1335], [0.262, 0.1345], [0.2, 0.1345]], fine(192)).rotateX(Math.PI / 2), pvd, 0, 0, 0, head);
-const ring = add(new THREE.RingGeometry(WATCH.face.r, 0.262, fine(192)), std('watch-ring', { color: '#36373c', roughness: 0.25 }), 0, 0, 0.1352, head);
+add(lathe([[0, 0.024], [0.2, 0.024], [0.258, 0.04], [0.282, 0.066], [0.285, 0.094], [0.2835, 0.1], [0.279, 0.104], [0.279, 0.109], [0.2835, 0.112], [0.2825, 0.117], [0.264, 0.1335], [0.262, 0.1345], [0.2, 0.1345]], 192).rotateX(Math.PI / 2), pvd, 0, 0, 0, head);
+const ring = add(new THREE.RingGeometry(WATCH.face.r, 0.262, 192), std('watch-ring', { color: '#36373c', metalness: 1, roughness: 0.3, envMapIntensity: 0.8 }), 0, 0, 0.1352, head);
 ring.name = 'watch-ring';
-add(new THREE.CircleGeometry(WATCH.face.r + 0.001, fine(144)), std('watch-glass', { color: '#050506' }), 0, 0, 0.1349, head);
+add(new THREE.CircleGeometry(WATCH.face.r + 0.001, 144), std('watch-glass', { color: '#050506' }), 0, 0, 0.1349, head);
 // Four short lugs, running from the case to the strap.
 for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
   const horn = new THREE.Shape(([[0.245, 0.12], [0.215, 0.222], [0.19, 0.292], [0.176, 0.32], [0.166, 0.326], [0.144, 0.326], [0.14, 0.32], [0.143, 0.296], [0.158, 0.25], [0.15, 0.12]] as const).map(([x, y]) => new THREE.Vector2(x * sx, y * sy)));
@@ -215,8 +215,9 @@ const gear = new THREE.Shape(Array.from({ length: 128 }, (_, i) => {
   const r = i % 4 < 2 ? 0.0385 : 0.0355;
   return new THREE.Vector2(r * Math.cos((i * Math.PI) / 64), r * Math.sin((i * Math.PI) / 64));
 }));
-const two = caseSide(0.56);
-add(new THREE.CylinderGeometry(0.02, 0.024, 0.04, fine(48)).rotateZ(-Math.PI / 2), pvd, 0.29, 0, 0, two);
+const two = caseSide(WATCH.crown);
+two.name = 'watch-crown';
+add(new THREE.CylinderGeometry(0.02, 0.024, 0.04, 48).rotateZ(-Math.PI / 2), pvd, 0.29, 0, 0, two);
 add(new THREE.ExtrudeGeometry(gear, { depth: 0.028, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005, bevelOffset: -0.005, bevelSegments: 2 }).rotateY(Math.PI / 2), pvd, 0.296, 0, 0, two);
 const four = caseSide(-0.5);
 add(new RoundedBoxGeometry(0.02, 0.15, 0.03, 3, 0.009), pvd, 0.281, 0, 0, four);
@@ -258,7 +259,7 @@ const over = Array.from({ length: 60 }, (_, i) => {
 const long = spline([...under.getPoints(24), ...[0.25, 0.5, 0.75].map((k) => V(floor + (over[0].x - floor) * k, 0.014)), ...over]);
 console.assert(long.getLength() > LONG, 'the strap runs out of path');
 
-const rubber = std('watch-strap', { color: '#1b1c1f', roughness: 0.6 }); // one material: render.py restyles by name
+const rubber = std('watch-strap', { color: '#0f1013', roughness: 0.6 }); // one material: render.py restyles by name
 const hole = std('watch-hole', { color: '#020203', roughness: 1 });
 const band = (path: THREE.SplineCurve, len: number, side: 1 | -1, tipped: boolean) => {
   const ROWS = 200;

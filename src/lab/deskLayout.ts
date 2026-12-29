@@ -14,7 +14,7 @@ type Place = [x: number, y: number, turn: number, scale: number];
 export type PropName = 'badge' | 'box' | 'watch' | 'pencil' | 'lamp' | 'plan';
 export const PLACES: Record<Layout, Record<PropName, Place>> = {
   wide: {
-    badge: [-1.42, -0.28, 0.2, 0.94], box: [1.15, -0.57, -0.1, 1], watch: [-0.79, 0.38, -0.12, 0.95],
+    badge: [-1.42, -0.28, 0.2, 0.94], box: [1.15, -0.57, -0.1, 1], watch: [-0.92, 0.57, -0.12, 0.95],
     pencil: [-2.04, -1.48, -0.98, 1], lamp: [1.45, 0.62, -0.61, 1],
     plan: [0.86, 1.1, 0.13, 1],
   },
@@ -104,8 +104,8 @@ export function layCable(anchor: THREE.Object3D, desk: THREE.Object3D, layout: L
   return mesh;
 }
 
-/** The watch, a round Xiaomi Watch S3: the case's radius, and its screen (W, in the watch's own space). */
-export const WATCH = { r: 0.285, face: { r: 0.222, z: 0.136 } } as const;
+/** The watch, a round Xiaomi Watch S3: the case's radius, its screen (W, in the watch's own space), and the angle its crown is at. */
+export const WATCH = { r: 0.285, face: { r: 0.222, z: 0.136 }, crown: 0.56 } as const;
 
 // ---------------------------------------------------------------- light
 /** Where the sun stands, from the desk: `az` from the desk's right going anticlockwise, `el` above the desk top. Degrees. */

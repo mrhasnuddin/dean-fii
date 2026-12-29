@@ -24,7 +24,7 @@ const DEAN = {
   jobTitle: 'AI-native designer and frontend developer',
   roles: ['AI Native UI/UX Designer', 'Frontend Developer', 'Creative Designer'],
   bio: [
-    'An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds that are easy to understand.',
+    'An AI-native designer who also ships the frontend, so design goes straight into the build with no handoff in between. UI/UX and creative design for user interfaces, landing pages and frontend builds, all led by Dean’s own taste.',
     'An experienced Web3 and blockchain speaker and presenter who also teaches Web3 topics.',
   ],
   knowsAbout: [

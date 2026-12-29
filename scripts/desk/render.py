@@ -11,7 +11,7 @@ The page adds them up in linear light, so each is saved as light / range in sRGB
 2. Move them to .cache/desk as desk-wide.glb, desk-tall.glb, desk-scene.json.
 3. blender -b --factory-startup -P scripts/desk/render.py -- --layout wide [--passes room,sun,lamp --scale .5 --samples 64]
 
-The device, its cable and the badge are live on the page. Here they are in the scene to cast shadows and bounce light, but the camera does not see them.
+The device, its cable, the badge and the watch's head are live on the page. Here they are in the scene to cast shadows and bounce light, but the camera does not see them.
 """
 import argparse, json, math, os, sys, time
 import bpy
@@ -232,7 +232,7 @@ def under(name):
     return [root, *root.children_recursive]
 
 
-unseen = under('device') + under('desk-cable') + under('badge-card')
+unseen = under('device') + under('desk-cable') + under('badge-card') + under('watch-head')
 for o in unseen:
     o.visible_camera = False
 for key in ('power', 'half', 'up', 'down'):
