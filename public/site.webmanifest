@@ -1,7 +1,7 @@
 {
   "name": "Dean Studio",
   "short_name": "Dean Studio",
-  "description": "Dean Studio: AI-native designer who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.",
+  "description": "Dean Studio: AI Native Product Designer (UIUX) who also ships the frontend, with no handoff between design and build. UI/UX and creative design that make Web3 products easy to understand.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
