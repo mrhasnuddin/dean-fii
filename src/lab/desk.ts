@@ -726,12 +726,23 @@ let trip: gsap.core.Timeline | null = null;
 let reading: gsap.core.Tween | null = null;
 let started = false;
 const zoomed = () => document.body.classList.contains('zoomed');
-const go = (hash: string) => void (location.hash = hash);
+const go = (hash: string) => {
+  if (hash) {
+    location.hash = hash;
+  } else if (location.hash || location.href.endsWith('#')) {
+    history.pushState(null, '', `${location.pathname}${location.search}`);
+    route();
+  }
+};
 const BEFORE: Record<string, string> = { work: 'works', stage: 'events', about: 'about', tools: 'about', contact: 'badge' };
+let routedHref = '';
 function route() {
   if (!/^\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', `/${location.search}${location.hash || '#404'}`);
   const [, old, item = ''] = location.hash.match(/^#\/(work|stage|about|tools|contact)(\/[\w-]+)?$/) ?? []; // a link to the site before 2027
   if (old) history.replaceState(null, '', BEFORE[old] ? `#${BEFORE[old]}${item}` : location.pathname);
+  if (!location.hash && location.href.endsWith('#')) history.replaceState(null, '', `${location.pathname}${location.search}`);
+  if (started && location.href === routedHref) return;
+  routedHref = location.href;
   if (old === 'contact' && !side) changePage();
   const [, tab, id = ''] = location.hash.match(/^#(works|events|about)(?:\/([\w-]+))?$/) ?? [];
   const to = location.hash === '#404' ? 'lost' : location.hash === '#blocks' ? 'blocks' : !tab ? 'rest' : (tab === 'works' && isWork(id)) || (tab === 'events' && isEvent(id)) ? id : tab;
@@ -778,6 +789,7 @@ function route() {
 let last = ''; // the cartridge used last
 let tabNow: Tab = 'works'; // the device rests with its first key down
 addEventListener('hashchange', route);
+addEventListener('popstate', route);
 for (const [b, to] of [[enter, 'works'], [label('works'), 'works'], [label('about'), 'about'], [$('#unbox'), 'archive'], [archiveLabel, 'archive'], [$('#unroll'), 'process'], [label('process'), 'process'], [$('#watch'), 'watch']] as const) b.addEventListener('click', () => go(to));
 const menuOpen = () => menu.matches(':popover-open');
 menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.hidePopover(); });
@@ -1063,7 +1075,7 @@ const wake = () => {
   clearTimeout(doze);
   doze = window.setTimeout(() => stage.pace(motion.reduced() ? 4 : phone ? 20 : 30), 4000); // longer than any move takes
 };
-for (const e of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'hashchange', 'resize', 'input']) addEventListener(e, wake, { capture: true, passive: true });
+for (const e of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'hashchange', 'popstate', 'resize', 'input']) addEventListener(e, wake, { capture: true, passive: true });
 wake();
 route();
 {
