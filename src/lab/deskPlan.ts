@@ -127,7 +127,7 @@ function draw(layout: Layout) {
     rule(`M${s.gap * 4.5} ${s.block}H${W - s.gap * 4.5}`),
     ...(s.cell ? [rule(`M${s.cell} ${s.block + 22}V${H - 34}`)] : []),
     { d: write('Process', tx, ty, size, roll), line: s.pen.box * 1.15 },
-    { d: signature(s.sign[0], s.sign[1], s.sign[2]), ink: BLUE },
+    { d: signature(s.sign[0], s.sign[1], s.sign[2]), line: s.sign[2] * 2.95, ink: BLUE },
     { d: write('2026-2027', s.date[0], s.date[1], s.date[2], roll, { tilt: -0.15 }), line: s.pen.small, ink: BLUE },
   ];
   /** What a step says, in the space at the foot of the sheet. */
