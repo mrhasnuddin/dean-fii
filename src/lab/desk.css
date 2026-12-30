@@ -19,14 +19,15 @@ body.desk > header, body.desk > footer { position: fixed; left: 0; right: 0; pad
 body.desk > :is(header, footer) { z-index: 1; pointer-events: none; } /* over the objects' tap areas, and only its own buttons take a tap */
 body.desk > :is(header, footer) :is(a, button) { pointer-events: auto; }
 body > header { top: 0; pointer-events: none; } body > header > * { pointer-events: auto; } body > footer { bottom: 0; pointer-events: none; } body > footer a { pointer-events: auto; }
-body > header h1, .tag { margin: 0; font: var(--display-weight) 22px/1 var(--font-display); letter-spacing: -.015em; }
-.tag { font-size: 17px; }
+body > header h1 { margin: 0; font: var(--display-weight) 22px/1 var(--font-display); letter-spacing: -.015em; }
+body.desk > footer { grid-template-columns: 1fr; }
+@media (min-width: 761px) { body > header h1 { position: absolute; clip-path: inset(50%); } } /* the badge says it; still read out, and by search engines */
 .social { display: flex; justify-content: flex-end; gap: 6px; margin: 0 -11px; }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: inherit; transition: color 160ms, transform 160ms var(--ease-out); }
 .social svg { width: 21px; height: 21px; fill: currentColor; filter: drop-shadow(0 1px 4px #0008); }
 .social a:active { transform: scale(.94); }
 @media (hover: hover) { .social a:hover { color: var(--champagne-light); } }
-body > header > :last-child { justify-self: end; }
+body > header > :last-child { justify-self: end; grid-column: -2; }
 .plain, .burger { justify-self: start; margin: -12px 0; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-shadow: inherit; cursor: pointer; }
 /* The menu button is the same champagne part as the desk's labels; its two lines cross when the menu is open. */
 .burger { display: flex; align-items: center; gap: 11px; }
@@ -95,8 +96,6 @@ body > header > *, body > footer, #spots, #spots > *, #carts, #close, #plan > bu
 body:not(.ready) :is(#spots, .scrub) { opacity: 0; visibility: hidden; } /* the labels come when they can be pressed */
 body.relayout :is(#still, #webgl, #css3d, #spots, #plan) { opacity: 0; transition: none; }
 button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
-@media (max-width: 1000px) { .scrub { bottom: 62px; } }
-@media (max-aspect-ratio: 9/10) { .film { background: linear-gradient(#000d, #000a 54px, #0000 124px, #0000 calc(100% - 100px), #000b); } } /* the desk runs on behind the name and the tagline */
-@media (max-width: 760px) { body.desk > header, body.desk > footer { padding: 18px; } .scrub { display: none; } body.desk > footer { grid-template-columns: 1fr; } body > footer > :not(.tag) { display: none; } .tag { text-align: center; } body.desk > header { grid-template-columns: 1fr auto; } body.desk > header > :first-child { display: none; } body > header h1 { font-size: 18px; } #menu { inset: 66px 12px auto auto; } .scrub { left: 14px; bottom: 48px; } }
-@media (max-height: 480px) { .tag { visibility: hidden; } } /* a phone on its side: the objects need the room */
+@media (max-aspect-ratio: 9/10) { .film { background: linear-gradient(#000d, #000a 54px, #0000 124px, #0000 calc(100% - 100px), #000b); } } /* the desk runs on behind the name and the contact links */
+@media (max-width: 760px) { body.desk > header { padding: 18px; } .film { background: linear-gradient(#000d, #000a 54px, #0000 124px); } .scrub { display: none; } body.desk > footer { display: none; } body.desk > header { grid-template-columns: 1fr auto; } body.desk > header > :first-child { display: none; } body > header h1 { font-size: 18px; } #menu { inset: 66px 12px auto auto; } .scrub { left: 14px; bottom: 48px; } }
 @media (prefers-reduced-motion: reduce) { :is(#spots, #carts, #plan, #close) i, #menu, .burger i, .burger i::before, .burger i::after, .social a { transition: none; } #menu .sheet > * { animation: none !important; } }

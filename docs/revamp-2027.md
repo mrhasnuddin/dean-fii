@@ -170,16 +170,16 @@ Dean's direction: crisp like Lightspeed, no pixel filter on pictures, logos or t
 
 | Part | Keep | Change |
 |---|---|---|
-| Type | Apfel Grotezk, Geist, JetBrains Mono | None: `docs/design-tokens.md` applies everywhere (Dean, 2026-12-25). Geist for header and labels; Apfel for the name, tagline, menu and titles; mono for the device screen and readouts |
+| Type | Apfel Grotezk, Geist, JetBrains Mono | None: `docs/design-tokens.md` applies everywhere (Dean, 2026-12-25). Geist for header and labels; Apfel for the name (phones), slogan, menu and titles; mono for the device screen and readouts |
 | Colour | Near-black, bone, champagne | Add room tones: walnut, brass, mat graphite, window blue. The interface itself stays neutral, the room supplies the colour |
-| Header | Logo | Three items: Contact · name · Menu |
-| Footer (new, desk only) | | Clock GMT+8 · tagline · social icons |
+| Header | Logo | Contact and Menu. The name is on the badge, so it shows here on phones only, where Contact is in the menu; wide screens keep it for screen readers and search engines (Dean, 2026-12-30) |
+| Footer (new, desk only) | | Social icons only, none on phones. The slogan stands on the device's resting screen: it seemed to float in the footer (Dean, 2026-12-30) |
 | Buttons | One filled champagne button | Used only on inner pages; on the desk, labels with a small + |
 | Surfaces | Solid near-black pages | Menu is a small sheet built like the device |
 | Page details | | Each page borrows its object: About as the badge, the contact page as the key card |
 | Motion | Current easing | Add one signature move, the push-in; everything else quiets down |
 
-Tagline candidate, already Dean's own line: "AI speeds up the work. A human still steers it."
+Slogan, Dean's own line: "AI speeds up the work. A human still steers it."
 
 Leaves the hero: scroll cue, Share, Device / List switch, settings eye, control callouts, big corner title, side paragraph (it moves to About and stays in the page's meta text).
 

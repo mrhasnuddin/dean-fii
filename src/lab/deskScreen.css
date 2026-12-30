@@ -17,7 +17,7 @@
 /* At rest */
 .ds-rest { flex: 1; display: grid; grid-template-rows: 1fr auto; place-items: center; }
 .ds-rest svg { width: 150px; fill: var(--ink); }
-.ds-rest p { width: 324px; padding: 13px 0 15px; border-top: 1px solid var(--rule); text-align: center; font-size: 14px; }
+.ds-rest p { width: 324px; padding: 18px 0 21px; border-top: 1px solid var(--rule); text-align: center; font: var(--display-weight) 25px/1.18 var(--font-display); letter-spacing: -.015em; }
 .ds-star { transform-box: fill-box; transform-origin: center; animation: ds-star 4.5s ease-in-out infinite; }
 @keyframes ds-star { 50% { transform: scale(.72) rotate(45deg); } }
 
