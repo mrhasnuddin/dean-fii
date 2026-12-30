@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.dean-fi.my" }],
+      "destination": "https://0xdean.dev/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/",
