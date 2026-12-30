@@ -26,7 +26,7 @@ From client brief to production handoff or live launch, with AI agents doing the
 - Final approval: Sent to the team lead or PM for final sign-off before handoff or launch.
 - Sent to dev: Production-ready frontend handed off to engineers for backend integration.
 - Ship: Approved, verified, and deployed live directly to production.
-Closing principle: "AI speeds up the work. A human still steers it."
+Closing principle: "AI doesn't have taste. Humans do."
 
 ## Works
 

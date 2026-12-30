@@ -43,7 +43,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
 
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 
-const REST = `<div class="ds-rest"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${D_PATH}"/><path class="ds-star" d="${STAR_PATH}"/></svg><p>AI speeds up the work.<br>A human still steers it.</p></div>`;
+const REST = `<div class="ds-rest"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${D_PATH}"/><path class="ds-star" d="${STAR_PATH}"/></svg><p>AI doesn't have taste.<br>Humans do.</p></div>`;
 
 const CARTRIDGE = '<svg viewBox="0 0 18 22" width="16" height="20" aria-hidden="true"><path d="M4 8V3l2-2h8v7M1 8h16v13H1zM4 11.5h10v5H4z"/></svg>';
 /** The two tabs that are lists: their rows, and what the footer says about row i. */

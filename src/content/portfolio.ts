@@ -134,7 +134,7 @@ export const profile = {
       { title: 'Sent to dev', text: 'Production-ready frontend handed off to engineers for backend integration.' },
       { title: 'Ship', text: 'Approved, verified, and deployed live directly to production.' },
     ],
-    closing: 'AI speeds up the work. A human still steers it.',
+    closing: "AI doesn't have taste. Humans do.",
   },
   toolGroups: [
     { title: 'Web Design & Creative', tools: ['figma', 'photoshop'] as ToolId[] },

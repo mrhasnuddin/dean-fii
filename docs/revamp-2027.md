@@ -179,7 +179,7 @@ Dean's direction: crisp like Lightspeed, no pixel filter on pictures, logos or t
 | Page details | | Each page borrows its object: About as the badge, the contact page as the key card |
 | Motion | Current easing | Add one signature move, the push-in; everything else quiets down |
 
-Slogan, Dean's own line: "AI speeds up the work. A human still steers it."
+Slogan, Dean's own line (new 2026-12-30): "AI doesn't have taste. Humans do."
 
 Leaves the hero: scroll cue, Share, Device / List switch, settings eye, control callouts, big corner title, side paragraph (it moves to About and stays in the page's meta text).
 
